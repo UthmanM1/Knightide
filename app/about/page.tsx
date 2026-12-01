@@ -20,7 +20,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Knightide"
         title="Technology should strengthen human agency"
-        description="Knightide exists to make credible training, qualified support and thoughtful athletic technology easier to access — without hiding how guidance, permissions or limitations work."
+        description="Knightide exists to make credible training, qualified support and thoughtful athletic technology easier to access, without hiding how guidance, permissions or limitations work."
         meta="Independent purpose · Safety-first practice · Access by design"
         ctas={[
           { label: "Explore training", href: "/training" },

@@ -2,7 +2,7 @@ import PageTitle from "@/components/app/PageTitle";
 import ToggleList from "@/components/app/ToggleList";
 import { getMember } from "@/lib/member";
 
-export const metadata = { title: "Accessibility — Knightide" };
+export const metadata = { title: "Accessibility | Knightide" };
 const ROWS = [
   { col: "reduced_motion", label: "Reduced motion", desc: "Turns off animations and transitions across the member area" },
   { col: "high_contrast", label: "High contrast", desc: "Brighter text and stronger borders across the member area" },

@@ -3,7 +3,7 @@ import PageTitle from "@/components/app/PageTitle";
 import { SignOutButton } from "@/components/app/Actions";
 import { getMember } from "@/lib/member";
 
-export const metadata = { title: "Settings — Knightide" };
+export const metadata = { title: "Settings | Knightide" };
 const items = [
   ["Account and sessions", "Password, sign out everywhere, delete account", "/app/account"],
   ["Devices and sync", "Linked devices", "/app/devices"],

@@ -11,7 +11,7 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 
 export const metadata: Metadata = {
-  title: "Knightide — Premium training, on your terms",
+  title: "Knightide | Premium training, on your terms",
   description:
     "Knightide brings qualified Human Trainer coaching, transparent AI Trainer assistance, immersive events and connected progress into one safety-first membership.",
 };

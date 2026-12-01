@@ -5,7 +5,7 @@ import AccessPanel from "@/components/auth/AccessPanel";
 import CheckoutForm from "@/components/CheckoutForm";
 import { VerifyKeyForm } from "@/components/VerifyActions";
 
-export const metadata = { title: "Sign in or subscribe — Knightide" };
+export const metadata = { title: "Sign in or subscribe | Knightide" };
 
 export default function AccessPage({ searchParams }: { searchParams: { plan?: string } }) {
   const plan = searchParams.plan === "flex" ? "flex" : "complete";

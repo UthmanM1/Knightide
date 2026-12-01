@@ -3,7 +3,7 @@ import { RevokeConsentButton } from "@/components/app/Actions";
 import { fmtDate, getMember } from "@/lib/member";
 import Link from "next/link";
 
-export const metadata = { title: "Privacy — Knightide" };
+export const metadata = { title: "Privacy | Knightide" };
 const TYPES = [["camera", "Camera"], ["microphone", "Microphone"], ["motion", "Motion sensors"], ["spatial", "Spatial / XR sensors"]];
 
 export default async function PrivacyControls() {

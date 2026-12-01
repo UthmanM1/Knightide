@@ -47,7 +47,7 @@ export default function SupportTopicPage() {
             </p>
             {submitted ? (
               <p className="mt-4 text-sm text-lime-400">
-                Thanks — we&apos;ve received your message and sent a confirmation email.
+                Thanks! We&apos;ve received your message and sent a confirmation email.
               </p>
             ) : (
               <form

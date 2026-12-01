@@ -186,10 +186,10 @@ export default function HomePage() {
         <div className="grid lg:grid-cols-2">
           <div className="section order-2 lg:order-1">
             <span className="eyebrow">AI Trainer</span>
-            <h2 className="mt-4 text-3xl sm:text-4xl">A simulated robot demonstration — never a hidden observer</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">A simulated robot demonstration, never a hidden observer</h2>
             <p className="mt-4 max-w-lg text-sm text-mist-300">
               Follow clearly labeled AI Trainer demonstrations. If you opt in, camera-assisted
-              movement checks can compare visible movement landmarks for general form cues —
+              movement checks can compare visible movement landmarks for general form cues,
               not identity, diagnosis or perfect accuracy.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -238,7 +238,7 @@ export default function HomePage() {
               <h2 className="mt-4 text-3xl sm:text-4xl">Feel the energy, your way</h2>
               <p className="mt-4 text-sm text-mist-300">
                 Tickets, member access, broadcast and replay across boxing, MMA, Taekwondo and
-                physical-training showcases — with captions and moderated chat.
+                physical-training showcases, with captions and moderated chat.
               </p>
               <Link href="/events" className="btn-primary mt-5 inline-flex">Browse events</Link>
             </div>
@@ -304,7 +304,7 @@ export default function HomePage() {
                 added two drills to your plan.
               </div>
               <div className="mt-3 rounded-md bg-lime-500 p-4 text-sm text-ink-950">
-                Thank you &mdash; I&rsquo;ll work through them before our review.
+                Thank you, I&rsquo;ll work through them before our review.
               </div>
               <div className="mt-4 flex items-center gap-3 rounded-md border border-ink-700 p-3 text-sm text-mist-500">
                 Write a message&hellip;
@@ -371,9 +371,9 @@ export default function HomePage() {
             description="Knightide surfaces progress evidence without turning training into surveillance. Review completed work, effort notes, trainer feedback and the permissions used in each session."
           />
           <div className="card mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <Stat value="—" label="Sessions completed" note="Shown once you have training history" />
-            <Stat value="—" label="Active training" note="Tracked automatically as you train" />
-            <Stat value="—" label="Trainer reviews" note="Human feedback stored in your plan" />
+            <Stat value="-" label="Sessions completed" note="Shown once you have training history" />
+            <Stat value="-" label="Active training" note="Tracked automatically as you train" />
+            <Stat value="-" label="Trainer reviews" note="Human feedback stored in your plan" />
             <Stat value="0" label="Identity profiles" note="Camera checks do not identify you" />
           </div>
         </div>

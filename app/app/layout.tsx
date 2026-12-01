@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import Sidebar from "@/components/app/Sidebar";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Member area — Knightide", robots: { index: false, follow: false } };
+export const metadata = { title: "Member area | Knightide", robots: { index: false, follow: false } };
 
 export default async function MemberLayout({ children }: { children: React.ReactNode }) {
   const supabase = createClient();

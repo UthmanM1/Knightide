@@ -2,7 +2,7 @@ import PageTitle from "@/components/app/PageTitle";
 import ToggleList from "@/components/app/ToggleList";
 import { getMember } from "@/lib/member";
 
-export const metadata = { title: "Notifications — Knightide" };
+export const metadata = { title: "Notifications | Knightide" };
 const ROWS = [
   { col: "training_email", label: "Training: email", desc: "Plan updates and trainer messages" },
   { col: "training_push", label: "Training: push", desc: "Reminders on your devices" },

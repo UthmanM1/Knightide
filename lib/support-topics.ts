@@ -24,7 +24,7 @@ export const supportTopics: SupportTopic[] = base.map((t) => ({
   faqs: [
     {
       question: `How do I get help with ${t.title.toLowerCase()}?`,
-      answer: `Use the contact form below and our team will reply. This is placeholder FAQ content — real questions and answers load from the support_topics table.`,
+      answer: `Use the contact form below and our team will reply. This is placeholder FAQ content. Real questions and answers load from the support_topics table.`,
     },
   ],
 }));

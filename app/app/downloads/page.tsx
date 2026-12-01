@@ -2,7 +2,7 @@ import PageTitle from "@/components/app/PageTitle";
 import { WaitlistForm } from "@/components/app/Actions";
 import { getMember } from "@/lib/member";
 
-export const metadata = { title: "Downloads — Knightide" };
+export const metadata = { title: "Downloads | Knightide" };
 
 export default async function Downloads() {
   await getMember();

@@ -3,7 +3,7 @@ import { BillingButton } from "@/components/app/Actions";
 import { stripe } from "@/lib/stripe";
 import { fmtDate, fmtMoney, getMember, PLAN_NAMES } from "@/lib/member";
 
-export const metadata = { title: "Membership — Knightide" };
+export const metadata = { title: "Membership | Knightide" };
 
 export default async function MembershipPage() {
   const { supabase } = await getMember();
@@ -21,7 +21,7 @@ export default async function MembershipPage() {
       <PageTitle title="Membership" description="Your plan, billing date and payment history." />
       <div className="card border-amber-500/60">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div><div className="eyebrow">Current plan</div><h2 className="mt-1 font-display text-2xl">{PLAN_NAMES[sub?.plan_id ?? ""] ?? "—"} monthly</h2></div>
+          <div><div className="eyebrow">Current plan</div><h2 className="mt-1 font-display text-2xl">{PLAN_NAMES[sub?.plan_id ?? ""] ?? "-"} monthly</h2></div>
           <span className="rounded-full border border-ink-500 px-3 py-1 text-xs font-semibold uppercase text-mist-100">{status}</span>
         </div>
         <p className="mt-4 text-sm text-mist-300">
@@ -41,7 +41,7 @@ export default async function MembershipPage() {
                   <td className="px-4 py-3 text-mist-300">{fmtDate(new Date(i.created * 1000).toISOString())}</td>
                   <td className="px-4 py-3 text-mist-100">{fmtMoney(i.amount_paid, i.currency)}</td>
                   <td className="px-4 py-3 capitalize text-mist-300">{i.status}</td>
-                  <td className="px-4 py-3">{i.hosted_invoice_url ? <a className="text-lime-500 hover:text-lime-400" href={i.hosted_invoice_url} target="_blank" rel="noopener noreferrer">{i.number ?? "View"}</a> : "—"}</td>
+                  <td className="px-4 py-3">{i.hosted_invoice_url ? <a className="text-lime-500 hover:text-lime-400" href={i.hosted_invoice_url} target="_blank" rel="noopener noreferrer">{i.number ?? "View"}</a> : "-"}</td>
                 </tr>
               ))}
             </tbody>

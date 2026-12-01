@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         <div className="section-inner max-w-3xl">
           {/* TODO: read the real last-updated date from the content file */}
           <Pill>Privacy &middot; Last updated date loads here</Pill>
-          <h1 className="mt-4 text-4xl sm:text-5xl">Understand what Knightide uses — and what it does not</h1>
+          <h1 className="mt-4 text-4xl sm:text-5xl">Understand what Knightide uses, and what it does not</h1>
           <p className="mt-5 text-base text-mist-300">
             This readable overview explains camera, microphone, motion/spatial sensors,
             account data, connected devices, analytics and partnership enquiries. Detailed

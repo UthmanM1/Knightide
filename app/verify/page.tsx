@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, Key, Shield } from "@/components/icons";
 import { ResendVerificationButton, VerifyKeyForm } from "@/components/VerifyActions";
 
-export const metadata = { title: "Verify your account — Knightide" };
+export const metadata = { title: "Verify your account | Knightide" };
 
 export default function VerifyPage() {
   return (

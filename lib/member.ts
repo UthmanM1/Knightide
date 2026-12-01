@@ -9,7 +9,7 @@ export async function getMember() {
 }
 
 export const fmtDate = (d?: string | null, withTime = false) =>
-  d ? new Date(d).toLocaleString("en-GB", withTime ? { dateStyle: "medium", timeStyle: "short" } : { dateStyle: "medium" }) : "—";
+  d ? new Date(d).toLocaleString("en-GB", withTime ? { dateStyle: "medium", timeStyle: "short" } : { dateStyle: "medium" }) : "-";
 export const fmtMoney = (pence: number, currency = "gbp") =>
   new Intl.NumberFormat("en-GB", { style: "currency", currency: currency.toUpperCase() }).format(pence / 100);
 export const PLAN_NAMES: Record<string, string> = { complete: "Complete", flex: "Flex" };

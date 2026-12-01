@@ -7,7 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { decryptKey } from "@/lib/keys";
 import { AutoRefresh, CopyKeyButton, ResendLinkButton } from "@/components/SuccessActions";
 
-export const metadata = { title: "Subscription confirmed — Knightide", referrer: "no-referrer" as const };
+export const metadata = { title: "Subscription confirmed | Knightide", referrer: "no-referrer" as const };
 export const dynamic = "force-dynamic";
 
 const PLAN_NAMES: Record<string, string> = { complete: "Complete", flex: "Flex" };

@@ -215,7 +215,7 @@ export default function HumanAiPage() {
 
       <CTABand
         eyebrow="Guidance without ambiguity"
-        title="Choose who — or what — guides each session"
+        title="Choose who (or what) guides each session"
         description="Subscribe to compare Human Trainer options, explore AI Trainer demonstrations and set camera, sensor and accessibility preferences before training begins."
         ctas={[
           { label: "Subscribe now", href: "/access#subscribe", variant: "amber" },

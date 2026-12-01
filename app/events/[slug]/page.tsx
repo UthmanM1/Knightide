@@ -135,7 +135,7 @@ export default function EventDetailPage() {
       <Modal open={assistOpen} onClose={() => setAssistOpen(false)} title="Request assistance">
         {submitted ? (
           <p className="text-sm text-mist-300">
-            Thanks — your request has been sent to our events team. We&apos;ll reply by email.
+            Thanks! Your request has been sent to our events team. We&apos;ll reply by email.
           </p>
         ) : (
           <form

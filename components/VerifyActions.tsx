@@ -45,7 +45,7 @@ export function VerifyKeyForm() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Could not verify");
-      push("Verified — continuing to onboarding");
+      push("Verified. Continuing to onboarding");
       window.location.href = "/onboarding";
     } catch (e) {
       setError((e as Error).message);

@@ -18,7 +18,7 @@ const recovery = [
   "Restart the Knightide app, not the whole session if avoidable",
   "Re-run camera framing or XR boundary calibration",
   "Switch to screen, text, audio or non-sensor mode",
-  "Contact Support with device and app version — never your password or full key",
+  "Contact Support with device and app version, never your password or full key",
 ];
 
 export default function DevicesPage() {
