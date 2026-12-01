@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { Move } from "@/lib/xr/sessions";
 
 // A simple articulated 3D trainer built from primitives and animated procedurally,
@@ -157,101 +158,312 @@ export function blendPose(a: Pose, b: Pose, k: number): Pose {
   };
 }
 
+// ── Materials ────────────────────────────────────────────────────────────
+// Pearl armour plates over a gunmetal frame, carbon details, brand-gold trim
+// and lime "energy" lines that glow without needing post-processing.
+function materials() {
+  return {
+    shell: new THREE.MeshPhysicalMaterial({ color: 0xeef1ea, roughness: 0.3, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12 }),
+    frame: new THREE.MeshStandardMaterial({ color: 0x23282a, roughness: 0.32, metalness: 0.9 }),
+    carbon: new THREE.MeshStandardMaterial({ color: 0x0e1110, roughness: 0.55, metalness: 0.5 }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xd9a55a, roughness: 0.28, metalness: 1 }),
+    glass: new THREE.MeshPhysicalMaterial({ color: 0x050706, roughness: 0.04, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.02 }),
+    glow: new THREE.MeshBasicMaterial({ color: 0xc8f31d, toneMapped: false }),
+    core: new THREE.MeshBasicMaterial({ color: 0xc8f31d, toneMapped: false, transparent: true, opacity: 1 }),
+  };
+}
+type Mats = ReturnType<typeof materials>;
+
+const V2 = (r: number, y: number) => new THREE.Vector2(r, y);
+
+// Smooth, muscle-like solid of revolution running from the joint (y=0) down to -len.
+function muscle(len: number, radii: number[], mat: THREE.Material, squashZ = 1, segments = 28) {
+  const ctrl = radii.map((r, i) => V2(r, -(len * i) / (radii.length - 1)));
+  const pts = [V2(0, 0), ...new THREE.SplineCurve(ctrl).getPoints(20), V2(0, -len)];
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, segments), mat);
+  m.scale.z = squashZ;
+  m.castShadow = true;
+  return m;
+}
+
+// Ring around the vertical (limb) axis.
+function band(r: number, tube: number, mat: THREE.Material, y = 0, squashZ = 1) {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 8, 40), mat);
+  m.rotation.x = Math.PI / 2;
+  m.position.y = y;
+  m.scale.y = squashZ; // torus local y becomes world z after rotation
+  return m;
+}
+
+function sphere(r: number, mat: THREE.Material, sx = 1, sy = 1, sz = 1, opts?: { phiStart?: number; phiLength?: number; thetaStart?: number; thetaLength?: number }) {
+  const g = new THREE.SphereGeometry(r, 32, 20, opts?.phiStart, opts?.phiLength, opts?.thetaStart, opts?.thetaLength);
+  const m = new THREE.Mesh(g, mat);
+  m.scale.set(sx, sy, sz);
+  m.castShadow = true;
+  return m;
+}
+
+function rbox(w: number, h: number, d: number, radius: number, mat: THREE.Material) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, radius), mat);
+  m.castShadow = true;
+  return m;
+}
+
+// Mechanical joint: gunmetal ball with a glowing ring.
+function jointNode(r: number, mats: Mats, ringAxis: "x" | "y" | "z" = "x") {
+  const g = new THREE.Group();
+  g.add(sphere(r, mats.frame));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 1.02, r * 0.12, 8, 32), mats.glow);
+  if (ringAxis === "x") ring.rotation.y = Math.PI / 2;
+  if (ringAxis === "y") ring.rotation.x = Math.PI / 2;
+  g.add(ring);
+  return g;
+}
+
 export class Trainer {
   readonly root = new THREE.Group();
   private hips = new THREE.Group();
   private spine = new THREE.Group();
   private chest = new THREE.Group();
   private sides: [Side, Side];
+  private coreMat: THREE.MeshBasicMaterial;
+  private coreHalo: THREE.Mesh;
   readonly chair: THREE.Group;
 
   constructor() {
-    const body = new THREE.MeshStandardMaterial({ color: 0xc9d0c1, roughness: 0.45, metalness: 0.35 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x262c22, roughness: 0.7, metalness: 0.1 });
-    const joint = new THREE.MeshStandardMaterial({ color: 0xc8f31d, emissive: 0x5a7a00, emissiveIntensity: 0.6, roughness: 0.4 });
-
-    const limb = (len: number, r: number, mat = body) => {
-      const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len - 2 * r, 6, 12), mat);
-      m.position.y = -len / 2;
-      m.castShadow = true;
-      return m;
-    };
-    const ball = (r: number) => {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), joint);
-      m.castShadow = true;
-      return m;
-    };
-
+    const M = materials();
+    this.coreMat = M.core;
     this.root.add(this.hips);
-    const pelvis = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.14, 0.17), dark);
-    pelvis.castShadow = true;
-    this.hips.add(pelvis);
 
+    // ── Pelvis ──
+    const briefs = sphere(0.165, M.shell, 1, 0.62, 0.72, { thetaStart: Math.PI * 0.45, thetaLength: Math.PI * 0.55 });
+    briefs.position.y = 0.04;
+    this.hips.add(briefs);
+    const belt = band(0.128, 0.014, M.gold, 0.035, 0.8);
+    this.hips.add(belt);
+    const buckle = rbox(0.07, 0.04, 0.02, 0.008, M.frame);
+    buckle.position.set(0, 0.035, 0.105);
+    this.hips.add(buckle);
+    const buckleGlow = rbox(0.04, 0.008, 0.005, 0.002, M.glow);
+    buckleGlow.position.set(0, 0.035, 0.116);
+    this.hips.add(buckleGlow);
+
+    // ── Waist and abs ──
     this.hips.add(this.spine);
-    const abdomen = limb(0.22, 0.11, dark);
-    abdomen.position.y = 0.12;
-    this.spine.add(abdomen);
+    const waist = muscle(0.26, [0.105, 0.098, 0.11, 0.13], M.carbon, 0.72);
+    waist.rotation.x = Math.PI; // grow upwards from the hips
+    waist.position.y = 0.0;
+    this.spine.add(waist);
+    for (let row = 0; row < 3; row++) {
+      for (const s of [-1, 1]) {
+        const ab = rbox(0.056, 0.05, 0.03, 0.012, M.shell);
+        ab.position.set(0.033 * s, 0.07 + row * 0.058, 0.07 - row * 0.002);
+        ab.rotation.y = 0.18 * s;
+        this.spine.add(ab);
+      }
+    }
+    const obliqueLine = (s: number) => {
+      const l = rbox(0.008, 0.17, 0.008, 0.003, M.glow);
+      l.position.set(0.098 * s, 0.13, 0.03);
+      l.rotation.z = -0.12 * s;
+      return l;
+    };
+    this.spine.add(obliqueLine(1), obliqueLine(-1));
+
+    // ── Chest: V-taper ──
     this.chest.position.y = 0.24;
     this.spine.add(this.chest);
-    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.16, 6, 14), body);
-    torso.scale.set(1.15, 1, 0.75);
-    torso.position.y = 0.14;
+    const torsoPts = [V2(0, 0), ...new THREE.SplineCurve([V2(0.12, 0), V2(0.15, 0.1), V2(0.175, 0.22), V2(0.165, 0.3), V2(0.11, 0.36), V2(0.06, 0.375)]).getPoints(24), V2(0, 0.375)];
+    const torso = new THREE.Mesh(new THREE.LatheGeometry(torsoPts, 36), M.frame);
+    torso.scale.set(1.2, 1, 0.68);
     torso.castShadow = true;
     this.chest.add(torso);
-    const neck = limb(0.1, 0.045);
-    neck.position.y = 0.4;
-    this.chest.add(neck);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 18), body);
-    head.scale.set(0.9, 1.08, 0.95);
-    head.position.y = 0.47;
-    head.castShadow = true;
-    this.chest.add(head);
-    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.04, 0.05), joint);
-    visor.position.set(0, 0.49, 0.085);
-    this.chest.add(visor);
+    // Front chest plate with a centre groove to define the pecs.
+    const chestPlate = sphere(0.17, M.shell, 1.22, 0.92, 0.82, { phiStart: 0, phiLength: Math.PI, thetaStart: Math.PI * 0.08, thetaLength: Math.PI * 0.58 });
+    chestPlate.position.y = 0.2;
+    this.chest.add(chestPlate);
+    const groove = rbox(0.012, 0.15, 0.02, 0.004, M.carbon);
+    groove.position.set(0, 0.25, 0.128);
+    this.chest.add(groove);
+    for (const s of [-1, 1]) {
+      const lat = sphere(0.1, M.frame, 0.5, 1.25, 0.6);
+      lat.position.set(0.15 * s, 0.17, -0.045);
+      lat.rotation.z = 0.25 * s;
+      this.chest.add(lat);
+      const trap = sphere(0.072, M.shell, 1.35, 0.5, 0.85);
+      trap.position.set(0.085 * s, 0.34, -0.025);
+      trap.rotation.z = -0.35 * s;
+      this.chest.add(trap);
+      const sternLine = rbox(0.007, 0.1, 0.007, 0.003, M.glow);
+      sternLine.position.set(0.11 * s, 0.11, 0.102);
+      sternLine.rotation.z = 0.5 * s;
+      this.chest.add(sternLine);
+    }
+    // Power core
+    const coreRing = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.008, 10, 36), M.gold);
+    coreRing.position.set(0, 0.17, 0.138);
+    this.chest.add(coreRing);
+    const core = new THREE.Mesh(new THREE.CircleGeometry(0.027, 32), M.core);
+    core.position.set(0, 0.17, 0.14);
+    this.chest.add(core);
+    this.coreHalo = new THREE.Mesh(new THREE.CircleGeometry(0.06, 32), new THREE.MeshBasicMaterial({ color: 0xc8f31d, transparent: true, opacity: 0.18, toneMapped: false, depthWrite: false }));
+    this.coreHalo.position.set(0, 0.17, 0.137);
+    this.chest.add(this.coreHalo);
+    // Back: carbon spine plate with glowing vents
+    const backPlate = rbox(0.12, 0.26, 0.04, 0.015, M.carbon);
+    backPlate.position.set(0, 0.2, -0.105);
+    this.chest.add(backPlate);
+    for (let i = 0; i < 3; i++) {
+      const vent = rbox(0.07, 0.008, 0.005, 0.002, M.glow);
+      vent.position.set(0, 0.14 + i * 0.05, -0.128);
+      this.chest.add(vent);
+    }
+    const collar = band(0.07, 0.012, M.gold, 0.37, 0.85);
+    this.chest.add(collar);
 
+    // ── Neck and helmet ──
+    const neck = muscle(0.1, [0.045, 0.05, 0.055], M.frame);
+    neck.rotation.x = Math.PI;
+    neck.position.y = 0.36;
+    this.chest.add(neck);
+    for (const s of [-1, 1]) {
+      const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.09, 10), M.gold);
+      piston.position.set(0.04 * s, 0.41, 0.015);
+      piston.rotation.z = 0.25 * s;
+      this.chest.add(piston);
+    }
+    const head = new THREE.Group();
+    head.position.y = 0.5;
+    this.chest.add(head);
+    const helmet = sphere(0.108, M.shell, 0.92, 1.12, 1.02);
+    head.add(helmet);
+    const jaw = sphere(0.085, M.frame, 0.95, 0.7, 1.05);
+    jaw.position.set(0, -0.06, 0.012);
+    head.add(jaw);
+    const visor = sphere(0.104, M.glass, 0.95, 0.62, 1.04, { phiStart: Math.PI * 0.12, phiLength: Math.PI * 0.76, thetaStart: Math.PI * 0.32, thetaLength: Math.PI * 0.3 });
+    visor.position.set(0, 0.005, 0.008);
+    head.add(visor);
+    const eyeLine = new THREE.Mesh(new THREE.TorusGeometry(0.113, 0.005, 6, 48, Math.PI * 0.55), M.glow);
+    eyeLine.rotation.set(Math.PI / 2, 0, Math.PI * 0.225 + Math.PI);
+    eyeLine.scale.set(0.97, 1.06, 1);
+    eyeLine.position.set(0, 0.012, 0.004);
+    head.add(eyeLine);
+    const crest = rbox(0.016, 0.03, 0.15, 0.008, M.gold);
+    crest.position.set(0, 0.112, -0.035);
+    head.add(crest);
+    for (const s of [-1, 1]) {
+      const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.03, 24), M.frame);
+      ear.rotation.z = Math.PI / 2;
+      ear.position.set(0.098 * s, -0.005, -0.005);
+      head.add(ear);
+      const earGlow = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.004, 6, 24), M.glow);
+      earGlow.rotation.y = Math.PI / 2;
+      earGlow.position.set(0.114 * s, -0.005, -0.005);
+      head.add(earGlow);
+    }
+
+    // ── Limbs ──
     const makeSide = (s: 1 | -1): Side => {
       const shoulder = new THREE.Group();
-      shoulder.position.set(0.21 * s, 0.3, 0);
-      shoulder.add(ball(0.055));
-      shoulder.add(limb(UPPER_ARM, 0.045));
+      shoulder.position.set(0.215 * s, 0.31, 0);
       this.chest.add(shoulder);
+      shoulder.add(jointNode(0.052, M, "x"));
+      const pauldron = sphere(0.082, M.shell, 1.05, 0.95, 1, { thetaLength: Math.PI * 0.55 });
+      pauldron.position.y = 0.012;
+      pauldron.rotation.z = -0.25 * s;
+      shoulder.add(pauldron);
+      const pauldronTrim = band(0.074, 0.006, M.glow, -0.012);
+      pauldronTrim.rotation.z = -0.25 * s;
+      shoulder.add(pauldronTrim);
+      shoulder.add(muscle(UPPER_ARM, [0.05, 0.058, 0.054, 0.04], M.shell, 0.95));
+      const tricep = muscle(UPPER_ARM * 0.7, [0.03, 0.045, 0.03], M.frame);
+      tricep.position.set(0, -0.04, -0.022);
+      shoulder.add(tricep);
+
       const elbow = new THREE.Group();
       elbow.position.y = -UPPER_ARM;
-      elbow.add(ball(0.045));
-      elbow.add(limb(FOREARM, 0.038));
-      const hand = ball(0.045);
-      hand.position.y = -FOREARM - 0.03;
-      elbow.add(hand);
       shoulder.add(elbow);
+      elbow.add(jointNode(0.04, M, "x"));
+      elbow.add(muscle(FOREARM, [0.046, 0.05, 0.04, 0.032], M.frame, 0.9));
+      const forearmGuard = muscle(FOREARM * 0.75, [0.04, 0.047, 0.036], M.shell, 0.85);
+      forearmGuard.position.set(0, -0.03, 0.006);
+      elbow.add(forearmGuard);
+      elbow.add(band(0.035, 0.008, M.gold, -FOREARM + 0.03, 0.9));
+      elbow.add(band(0.037, 0.003, M.glow, -FOREARM + 0.05, 0.9));
+      const hand = new THREE.Group();
+      hand.position.y = -FOREARM - 0.045;
+      hand.add(rbox(0.05, 0.075, 0.07, 0.018, M.frame));
+      const knuckles = rbox(0.054, 0.03, 0.072, 0.012, M.shell);
+      knuckles.position.y = -0.035;
+      hand.add(knuckles);
+      const thumb = rbox(0.02, 0.045, 0.022, 0.008, M.frame);
+      thumb.position.set(-0.03 * s, -0.005, 0.025);
+      thumb.rotation.z = 0.3 * s;
+      hand.add(thumb);
+      elbow.add(hand);
 
       const hip = new THREE.Group();
       hip.position.set(0.1 * s, -0.04, 0);
-      hip.add(ball(0.065));
-      hip.add(limb(THIGH, 0.065));
       this.hips.add(hip);
+      hip.add(jointNode(0.062, M, "x"));
+      hip.add(muscle(THIGH, [0.08, 0.095, 0.088, 0.07, 0.056], M.shell, 0.92));
+      const hamstring = muscle(THIGH * 0.8, [0.05, 0.068, 0.045], M.frame);
+      hamstring.position.set(0, -0.05, -0.03);
+      hip.add(hamstring);
+      const thighLine = rbox(0.007, THIGH * 0.62, 0.007, 0.003, M.glow);
+      thighLine.position.set(0.081 * s, -THIGH * 0.45, 0.01);
+      thighLine.rotation.z = 0.06 * s;
+      hip.add(thighLine);
+
       const knee = new THREE.Group();
       knee.position.y = -THIGH;
-      knee.add(ball(0.055));
-      knee.add(limb(SHIN, 0.05));
-      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.1, FOOT, 0.24), dark);
-      foot.position.set(0, -SHIN - FOOT / 2 + 0.01, 0.05);
-      foot.castShadow = true;
-      knee.add(foot);
       hip.add(knee);
+      knee.add(jointNode(0.05, M, "x"));
+      const kneecap = sphere(0.045, M.gold, 0.9, 1.1, 0.7, { thetaLength: Math.PI * 0.75 });
+      kneecap.rotation.x = Math.PI / 2;
+      kneecap.position.set(0, 0, 0.035);
+      knee.add(kneecap);
+      knee.add(muscle(SHIN, [0.052, 0.064, 0.056, 0.042, 0.034], M.frame, 0.95));
+      const calf = muscle(SHIN * 0.6, [0.04, 0.062, 0.04], M.shell);
+      calf.position.set(0, -0.04, -0.016);
+      knee.add(calf);
+      const shinGuard = rbox(0.05, SHIN * 0.62, 0.025, 0.012, M.shell);
+      shinGuard.position.set(0, -SHIN * 0.45, 0.045);
+      knee.add(shinGuard);
+      const shinLine = rbox(0.006, SHIN * 0.5, 0.006, 0.003, M.glow);
+      shinLine.position.set(0, -SHIN * 0.45, 0.059);
+      knee.add(shinLine);
+
+      // Athletic shoe
+      const foot = new THREE.Group();
+      foot.position.set(0, -SHIN - FOOT / 2 + 0.01, 0.045);
+      const upper = rbox(0.095, FOOT * 0.9, 0.24, 0.025, M.shell);
+      upper.position.y = 0.006;
+      foot.add(upper);
+      const sole = rbox(0.1, FOOT * 0.38, 0.25, 0.012, M.carbon);
+      sole.position.y = -FOOT * 0.36;
+      foot.add(sole);
+      const soleLine = rbox(0.102, 0.005, 0.2, 0.002, M.glow);
+      soleLine.position.set(0, -FOOT * 0.18, 0.01);
+      foot.add(soleLine);
+      const ankle = band(0.04, 0.008, M.gold, 0.03);
+      ankle.position.z = -0.045;
+      foot.add(ankle);
+      foot.traverse((o) => { (o as THREE.Mesh).castShadow = true; });
+      knee.add(foot);
       return { shoulder, elbow, hip, knee };
     };
     this.sides = [makeSide(1), makeSide(-1)];
 
-    // Chair for seated sessions (hidden otherwise).
+    // ── Chair for seated sessions (hidden otherwise) ──
     this.chair = new THREE.Group();
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.05, 0.44), dark);
+    const seat = rbox(0.46, 0.05, 0.44, 0.015, M.carbon);
     seat.position.set(0, SEAT_HIP - 0.1, -0.12);
-    const back = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.5, 0.04), dark);
+    const back = rbox(0.46, 0.5, 0.04, 0.015, M.carbon);
     back.position.set(0, SEAT_HIP + 0.15, -0.34);
     this.chair.add(seat, back);
     for (const [x, z] of [[-0.2, 0.06], [0.2, 0.06], [-0.2, -0.32], [0.2, -0.32]]) {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.04, SEAT_HIP - 0.12, 0.04), dark);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, SEAT_HIP - 0.12, 10), M.frame);
       leg.position.set(x, (SEAT_HIP - 0.12) / 2, z);
       this.chair.add(leg);
     }
@@ -259,6 +471,15 @@ export class Trainer {
     this.root.add(this.chair);
 
     this.apply(zero());
+  }
+
+  // Gentle pulse on the chest core; brighter while a step is running.
+  animate(time: number, active: boolean) {
+    const k = 0.5 + 0.5 * Math.sin(time * (active ? 4 : 1.6));
+    this.coreMat.opacity = 0.75 + 0.25 * k;
+    const s = 1 + (active ? 0.35 : 0.15) * k;
+    this.coreHalo.scale.set(s, s, 1);
+    (this.coreHalo.material as THREE.MeshBasicMaterial).opacity = 0.12 + 0.12 * k;
   }
 
   apply(p: Pose) {

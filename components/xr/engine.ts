@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { XRSessionPlan } from "@/lib/xr/sessions";
 import { Trainer, poseFor, blendPose, type Pose } from "./trainer";
 
@@ -66,6 +67,7 @@ export class SessionEngine {
   private raycaster = new THREE.Raycaster();
   private clock = new THREE.Clock();
   private controllers: THREE.Group[] = [];
+  private envMap: THREE.Texture | null = null;
 
   private stepIndex = 0;
   private stepElapsed = 0;
@@ -88,15 +90,18 @@ export class SessionEngine {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setSize(w, h);
     this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.05;
     this.renderer.xr.enabled = true;
     this.renderer.xr.setReferenceSpaceType("local-floor");
     container.appendChild(this.renderer.domElement);
     this.renderer.domElement.style.touchAction = "none";
 
     this.camera = new THREE.PerspectiveCamera(60, w / h, 0.05, 100);
-    this.camera.position.set(0.6, 1.55, 0.4);
+    this.camera.position.set(0.75, 1.45, -0.35);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-    this.controls.target.set(-0.2, 1.05, TRAINER_Z + 0.4);
+    this.controls.target.set(-0.25, 1.0, TRAINER_Z + 0.35);
     this.controls.enableDamping = true;
     this.controls.minDistance = 1.2;
     this.controls.maxDistance = 6;
@@ -141,16 +146,27 @@ export class SessionEngine {
   private buildEnvironment() {
     this.scene.background = new THREE.Color(0x07090a);
     this.scene.fog = new THREE.Fog(0x07090a, 8, 22);
-    this.scene.add(new THREE.HemisphereLight(0xf4f6f0, 0x1a1f17, 1.1));
-    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-    sun.position.set(2, 5, 2);
+    // Studio reflections so the armour reads as glossy and metallic.
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    this.scene.environment = this.envMap;
+    this.scene.environmentIntensity = 0.55;
+
+    this.scene.add(new THREE.HemisphereLight(0xf4f6f0, 0x1a1f17, 0.35));
+    const sun = new THREE.DirectionalLight(0xfff6e8, 2.2);
+    sun.position.set(1.5, 4.5, 1.5);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
     sun.shadow.camera.left = -3; sun.shadow.camera.right = 3; sun.shadow.camera.top = 3; sun.shadow.camera.bottom = -3;
     this.scene.add(sun);
-    const rim = new THREE.DirectionalLight(0xc8f31d, 0.5);
-    rim.position.set(-3, 2, -5);
-    this.scene.add(rim);
+    // Rim lights in brand colours outline the silhouette.
+    const rimLime = new THREE.DirectionalLight(0xc8f31d, 1.6);
+    rimLime.position.set(-2.5, 2.2, TRAINER_Z - 3);
+    this.scene.add(rimLime);
+    const rimGold = new THREE.DirectionalLight(0xd9a55a, 1.3);
+    rimGold.position.set(2.5, 1.8, TRAINER_Z - 2.5);
+    this.scene.add(rimGold);
 
     // Floor, grid and stage: hidden in AR so the real room shows through.
     const floor = new THREE.Mesh(new THREE.CircleGeometry(12, 64), new THREE.MeshStandardMaterial({ color: 0x0c100c, roughness: 1 }));
@@ -165,6 +181,14 @@ export class SessionEngine {
     stage.position.set(0, 0.002, TRAINER_Z);
     stage.receiveShadow = true;
     this.env.add(stage);
+    const stageGlow = new THREE.Mesh(new THREE.RingGeometry(0.88, 0.9, 96), new THREE.MeshBasicMaterial({ color: 0xc8f31d, toneMapped: false, side: THREE.DoubleSide }));
+    stageGlow.rotation.x = -Math.PI / 2;
+    stageGlow.position.set(0, 0.004, TRAINER_Z);
+    this.env.add(stageGlow);
+    const stageInner = new THREE.Mesh(new THREE.RingGeometry(0.6, 0.605, 96), new THREE.MeshBasicMaterial({ color: 0xd9a55a, transparent: true, opacity: 0.6, toneMapped: false, side: THREE.DoubleSide }));
+    stageInner.rotation.x = -Math.PI / 2;
+    stageInner.position.set(0, 0.004, TRAINER_Z);
+    this.env.add(stageInner);
     this.scene.add(this.env);
 
     // Shadow catcher so the trainer still grounds in AR.
@@ -382,6 +406,7 @@ export class SessionEngine {
     }
     this.lastPose = pose;
     this.trainer.apply(pose);
+    this.trainer.animate(this.clock.elapsedTime, !this.paused && !this.done);
 
     // Keep the panel facing the user's head in XR.
     if (this.inXR) {
@@ -481,6 +506,7 @@ export class SessionEngine {
       (Array.isArray(mat) ? mat : mat ? [mat] : []).forEach((x) => x.dispose());
     });
     this.panelTex.dispose();
+    this.envMap?.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }
