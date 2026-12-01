@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { notFound, useParams } from "next/navigation";
 import FAQAccordion from "@/components/ui/FAQAccordion";
-import FormField from "@/components/ui/FormField";
+import ContactForm from "@/components/ContactForm";
 import { getSupportTopic } from "@/lib/support-topics";
 import { useToast } from "@/components/ui/Toast";
 
@@ -50,31 +50,17 @@ export default function SupportTopicPage() {
                 Thanks! We&apos;ve received your message and sent a confirmation email.
               </p>
             ) : (
-              <form
-                className="mt-4 space-y-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  // TODO: POST to support_tickets, email support@knightide.com, send confirmation
-                  setSubmitted(true);
-                  push("Message sent to support@knightide.com");
-                }}
-              >
-                <FormField id="topic-name" label="Name">
-                  <input id="topic-name" required className="w-full rounded-sm border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-mist-100" />
-                </FormField>
-                <FormField id="topic-email" label="Email">
-                  <input id="topic-email" type="email" required className="w-full rounded-sm border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-mist-100" />
-                </FormField>
-                <FormField id="topic-order" label="Order reference (optional)">
-                  <input id="topic-order" className="w-full rounded-sm border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-mist-100" />
-                </FormField>
-                <FormField id="topic-message" label="Message">
-                  <textarea id="topic-message" required rows={4} className="w-full rounded-sm border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-mist-100" />
-                </FormField>
-                <button type="submit" className="btn-primary w-full">
-                  Send message
-                </button>
-              </form>
+              <div className="mt-4">
+                <ContactForm
+                  kind="support"
+                  context={topic.title}
+                  idPrefix="topic"
+                  onSent={() => {
+                    setSubmitted(true);
+                    push("Message sent to Knightide Support");
+                  }}
+                />
+              </div>
             )}
           </div>
         </div>

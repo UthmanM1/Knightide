@@ -51,3 +51,41 @@ export function paymentFailedEmail(portalUrl: string) {
     text: `Your Knightide payment failed. Update your card: ${portalUrl}`,
   };
 }
+
+const nl2br = (s: string) => esc(s).replace(/\n/g, "<br>");
+
+export type ContactDetails = {
+  kind: "support" | "event";
+  name: string;
+  email: string;
+  message: string;
+  context: string; // support topic title or event title
+  order?: string;
+  contactMethod?: string;
+};
+
+// Sent to the team inbox. Reply-to is the visitor, so "Reply" in your mail app answers them directly.
+export function contactStaffEmail(d: ContactDetails) {
+  const label = d.kind === "event" ? "Event assistance request" : "Support message";
+  const rows: [string, string][] = [
+    ["From", `${d.name} <${d.email}>`],
+    [d.kind === "event" ? "Event" : "Topic", d.context],
+    ...(d.order ? [["Order reference", d.order] as [string, string]] : []),
+    ...(d.contactMethod ? [["Preferred contact", d.contactMethod] as [string, string]] : []),
+  ];
+  const table = rows.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#8A948E;font-size:13px;vertical-align:top">${esc(k)}</td><td style="padding:4px 0;color:#E8ECE9;font-size:13px">${esc(v)}</td></tr>`).join("");
+  const html = layout(label, `<table cellpadding="0" cellspacing="0">${table}</table>
+<div style="margin-top:16px;padding:16px;background:#080A09;border:1px solid #26302B;border-radius:4px;color:#C5CCC8;line-height:1.6;font-size:14px">${nl2br(d.message)}</div>
+<p style="font-size:13px;color:#8A948E;margin-top:16px">Reply to this email to answer ${esc(d.name)} directly.</p>`);
+  const text = `${label}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${d.message}`;
+  return { subject: `[${d.kind === "event" ? "Event" : "Support"}] ${d.context}: ${d.name}`, html, text };
+}
+
+// Confirmation sent to the visitor.
+export function contactConfirmationEmail(d: ContactDetails) {
+  const html = layout("We received your message", `<p style="color:#C5CCC8;line-height:1.6">Hi ${esc(d.name)}, thanks for contacting Knightide about <strong style="color:#fff">${esc(d.context)}</strong>. Our team will reply to this email address.</p>
+<p style="color:#8A948E;font-size:13px;margin-top:16px">Your message:</p>
+<div style="padding:16px;background:#080A09;border:1px solid #26302B;border-radius:4px;color:#C5CCC8;line-height:1.6;font-size:14px">${nl2br(d.message)}</div>`);
+  const text = `Hi ${d.name}, thanks for contacting Knightide about ${d.context}. Our team will reply to this email address.\n\nYour message:\n${d.message}`;
+  return { subject: "We received your message", html, text };
+}

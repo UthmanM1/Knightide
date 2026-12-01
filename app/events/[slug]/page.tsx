@@ -7,7 +7,7 @@ import Media from "@/components/Media";
 import CTABand from "@/components/CTABand";
 import { Checklist, Pill } from "@/components/Bits";
 import Modal from "@/components/ui/Modal";
-import FormField from "@/components/ui/FormField";
+import ContactForm from "@/components/ContactForm";
 import { getEventBySlug } from "@/lib/events";
 
 export default function EventDetailPage() {
@@ -138,33 +138,7 @@ export default function EventDetailPage() {
             Thanks! Your request has been sent to our events team. We&apos;ll reply by email.
           </p>
         ) : (
-          <form
-            className="space-y-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              // TODO: POST to assistance_requests, email support@knightide.com
-              setSubmitted(true);
-            }}
-          >
-            <FormField id="assist-name" label="Name">
-              <input id="assist-name" required className="w-full rounded-sm border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-mist-100" />
-            </FormField>
-            <FormField id="assist-email" label="Email">
-              <input id="assist-email" type="email" required className="w-full rounded-sm border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-mist-100" />
-            </FormField>
-            <FormField id="assist-need" label="What do you need?">
-              <textarea id="assist-need" required rows={3} className="w-full rounded-sm border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-mist-100" />
-            </FormField>
-            <FormField id="assist-contact" label="Preferred contact method">
-              <select id="assist-contact" className="w-full rounded-sm border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-mist-100">
-                <option>Email</option>
-                <option>Phone</option>
-              </select>
-            </FormField>
-            <button type="submit" className="btn-primary w-full">
-              Send request
-            </button>
-          </form>
+          <ContactForm kind="event" context={event.title} idPrefix="assist" onSent={() => setSubmitted(true)} />
         )}
       </Modal>
     </div>
