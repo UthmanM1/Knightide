@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { safeNext } from "@/lib/site";
+import SocialSignIn from "@/components/auth/SocialSignIn";
 
 type Tab = "signin" | "create" | "reset";
 const input =
@@ -137,6 +138,11 @@ export default function AccessPanel() {
 
   return (
     <div className="card">
+      {params.get("error") === "oauth" && (
+        <p role="alert" className="mb-4 rounded-sm border border-danger-text/40 px-3 py-2 text-xs text-danger-text">
+          Sign-in with Google or Apple didn&apos;t finish. Please try again or use your email.
+        </p>
+      )}
       {params.get("error") === "link" && (
         <p role="alert" className="mb-4 rounded-sm border border-danger-text/40 px-3 py-2 text-xs text-danger-text">
           That link has expired or was already used. Request a new one from your email options below.
@@ -150,6 +156,7 @@ export default function AccessPanel() {
           </button>
         ))}
       </div>
+      {tab !== "reset" && <div className="mb-5"><SocialSignIn next={next} /></div>}
       {tab === "signin" && <SignIn next={next} goReset={() => setTab("reset")} />}
       {tab === "create" && <Create />}
       {tab === "reset" && <Reset />}

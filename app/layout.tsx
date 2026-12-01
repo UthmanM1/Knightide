@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ToastProvider } from "@/components/ui/Toast";
+import RegisterSW from "@/components/pwa/RegisterSW";
 import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
@@ -14,7 +15,12 @@ export const metadata: Metadata = {
   title: "Knightide | Premium training, on your terms",
   description:
     "Knightide brings qualified Human Trainer coaching, transparent AI Trainer assistance, immersive events and connected progress into one safety-first membership.",
+  applicationName: "Knightide",
+  appleWebApp: { capable: true, title: "Knightide", statusBarStyle: "black-translucent" },
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };
+
+export const viewport: Viewport = { themeColor: "#07090a", colorScheme: "dark" };
 
 export default function RootLayout({
   children,
@@ -30,6 +36,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <RegisterSW />
         <ToastProvider>
           <Header />
           <main id="main-content">{children}</main>

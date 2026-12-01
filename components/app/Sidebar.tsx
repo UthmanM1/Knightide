@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const main = [
-  ["Dashboard", "/app/dashboard"], ["Training", "/app/training"], ["Events", "/app/events"],
+  ["Dashboard", "/app/dashboard"], ["Training", "/app/training"], ["XR sessions", "/app/xr"], ["Events", "/app/events"],
   ["Membership", "/app/membership"], ["Communication", "/app/communication"],
 ];
 const utility = [

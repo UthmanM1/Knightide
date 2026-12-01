@@ -9,6 +9,7 @@ const primaryNav = [
   { label: "Human + AI", href: "/human-ai" },
   { label: "Events", href: "/events" },
   { label: "Membership", href: "/membership" },
+  { label: "Try XR", href: "/xr" },
   { label: "Devices/Downloads", href: "/devices" },
   { label: "Partnerships", href: "/partnerships" },
 ];
