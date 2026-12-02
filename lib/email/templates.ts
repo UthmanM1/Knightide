@@ -89,3 +89,12 @@ export function contactConfirmationEmail(d: ContactDetails) {
   const text = `Hi ${d.name}, thanks for contacting Knightide about ${d.context}. Our team will reply to this email address.\n\nYour message:\n${d.message}`;
   return { subject: "We received your message", html, text };
 }
+
+export function coachInviteEmail(opts: { coachName: string; acceptUrl: string }) {
+  const html = layout(`${opts.coachName} invited you to train`, `<p style="color:#C5CCC8;line-height:1.6">${esc(opts.coachName)} is a verified Knightide Human Trainer and would like to set sessions for you and see how they go.</p>
+<p style="color:#C5CCC8;line-height:1.6">If you accept, they'll see the sessions you complete, your rep counts and your check-in notes. They never see camera video. You can end the connection at any time.</p>
+${button(opts.acceptUrl, "Review invitation")}
+<p style="font-size:13px;color:#8A948E">You'll need to sign in to Knightide (or join) to accept. If you weren't expecting this, you can ignore it.</p>`);
+  const text = `${opts.coachName} invited you to train on Knightide.\n\nIf you accept, they'll see the sessions you complete, your rep counts and check-in notes (never camera video). You can end the connection at any time.\n\nReview invitation: ${opts.acceptUrl}`;
+  return { subject: `${opts.coachName} invited you to train on Knightide`, html, text };
+}

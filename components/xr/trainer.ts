@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import type { Move } from "@/lib/xr/sessions";
+import type { Move } from "@/lib/xr/moves";
 
-// A simple articulated 3D trainer built from primitives and animated procedurally,
+// An articulated 3D trainer built from primitives and animated procedurally,
 // so no motion-capture assets are needed. The figure faces +Z (towards the user).
 
 const THIGH = 0.45;
@@ -12,40 +12,52 @@ const UPPER_ARM = 0.3;
 const FOREARM = 0.28;
 const STAND_HIP = THIGH + SHIN + FOOT;
 const SEAT_HIP = 0.5;
+const SHOULDER_FROM_HIP = 0.24 + 0.31; // spine + chest offsets to the shoulder pivot
 
 type Side = { shoulder: THREE.Group; elbow: THREE.Group; hip: THREE.Group; knee: THREE.Group };
+type Pair = [number, number];
 
 export type Pose = {
   hipY: number;
   hipZ: number;
+  shiftX: number; // whole-body sideways travel (shuffles, footwork)
+  pitch: number; // whole-body rotation about X: +PI/2 = face down (floor work)
+  yaw: number; // whole-body turn: PI/2 shows floor work side-on
+  floor: number; // 0 = standing (feet grounded by leg maths), 1 = floor pose (auto-grounded)
   spineX: number; // forward lean
   spineY: number; // twist
   chest: number; // breathing scale
   // per side: [left(+x), right(-x)]
-  shoulderX: [number, number]; // negative = arm forward/up
-  shoulderZ: [number, number]; // abduction, positive = outward
-  elbowX: [number, number];
-  hipX: [number, number]; // negative = thigh forward
-  hipZ2: [number, number]; // leg abduction
-  kneeX: [number, number]; // positive = knee bend
+  shoulderX: Pair; // negative = arm forward/up
+  shoulderZ: Pair; // abduction, positive = outward
+  elbowX: Pair; // negative = elbow flexed
+  hipX: Pair; // negative = thigh forward
+  hipZ2: Pair; // leg abduction
+  kneeX: Pair; // positive = knee bend
 };
 
 const zero = (): Pose => ({
-  hipY: STAND_HIP, hipZ: 0, spineX: 0, spineY: 0, chest: 1,
+  hipY: STAND_HIP, hipZ: 0, shiftX: 0, pitch: 0, yaw: 0, floor: 0, spineX: 0, spineY: 0, chest: 1,
   shoulderX: [0, 0], shoulderZ: [0.12, 0.12], elbowX: [-0.15, -0.15],
   hipX: [0, 0], hipZ2: [0.04, 0.04], kneeX: [0, 0],
 });
 
 const TAU = Math.PI * 2;
 const wave = (t: number) => (1 - Math.cos(TAU * t)) / 2; // 0 -> 1 -> 0 over one cycle
+const smooth = (x: number) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
 
 // Seconds per repetition for each move.
 export const CYCLE: Record<Move, number> = {
-  breathe: 6, march: 1.2, armCircles: 1.6, squat: 3.2, jumpingJacks: 1.2, lunge: 5,
-  torsoTwist: 3.2, reachUp: 4, seatedArmRaise: 4, seatedMarch: 1.4, rest: 5,
+  breathe: 6, rest: 5, march: 1.2, armCircles: 1.6, squat: 3.2, jumpingJacks: 1.2, lunge: 5, torsoTwist: 3.2,
+  reachUp: 4, seatedArmRaise: 4, seatedMarch: 1.4, jumpSquat: 2.2, stepUp: 2.4, singleLegBalance: 6,
+  shoulderMobility: 4, pushup: 2.8, plank: 4, gluteBridge: 3.2, catCow: 5, readyStance: 1.4,
+  goalkeeperReady: 1.6, defensiveStance: 2.4, tripleThreat: 3, lateralShuffle: 2, sprintStart: 3.5,
+  agilityLadder: 0.6, dynamicBalance: 5, pointAndCall: 3, reactionReach: 3.2, spatialPositioning: 6,
+  boxingGuard: 1.1, boxingFootwork: 2.2, shadowBoxing: 2.4, taekwondoReady: 3, taekwondoBalance: 5,
 };
 
 export const isSeatedMove = (m: Move) => m === "seatedArmRaise" || m === "seatedMarch";
+export const isFloorMove = (m: Move) => m === "pushup" || m === "plank" || m === "gluteBridge" || m === "catCow";
 
 // Hip height that keeps the lowest foot on the floor.
 function groundHip(p: Pose) {
@@ -57,10 +69,38 @@ function groundHip(p: Pose) {
   return Math.max(leg(0), leg(1));
 }
 
+// Partial squat used by athletic stances (0..1 depth).
+function crouch(p: Pose, d: number) {
+  const a = 1.2 * d, b = 0.6 * d;
+  p.hipX = [p.hipX[0] - a, p.hipX[1] - a];
+  p.kneeX = [p.kneeX[0] + a + b, p.kneeX[1] + a + b];
+  p.spineX += 0.5 * d;
+  p.hipZ = -(THIGH * Math.sin(a) - SHIN * Math.sin(b));
+}
+
+function guard(p: Pose) {
+  p.shoulderX = [-0.85, -0.95];
+  p.shoulderZ = [0.3, 0.3];
+  p.elbowX = [-2.2, -2.3];
+  p.spineY = 0.3; // bladed stance, lead (left) side forward
+  p.hipX = [-0.18, 0.18];
+  p.kneeX = [0.35, 0.35];
+}
+
+// Two-link arm reaching the floor directly below a shoulder at height h (push-up support).
+function armToFloor(h: number) {
+  const L1 = UPPER_ARM, L2 = FOREARM + 0.06;
+  const d = Math.min(L1 + L2 - 0.001, Math.max(0.12, h - 0.02));
+  const inner = Math.acos((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2));
+  const phi = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d));
+  return { phi, bend: Math.PI - inner };
+}
+
 export function poseFor(move: Move, time: number, seated: boolean): Pose {
   const p = zero();
   const t = (time / CYCLE[move]) % 1;
   const w = wave(t);
+  const s1 = Math.sin(TAU * t);
 
   if (seated) {
     p.hipY = SEAT_HIP;
@@ -73,18 +113,20 @@ export function poseFor(move: Move, time: number, seated: boolean): Pose {
     case "rest": {
       p.chest = 1 + 0.03 * w;
       p.shoulderZ = [0.12 + 0.12 * w, 0.12 + 0.12 * w];
-      if (move === "rest") p.spineY = 0.08 * Math.sin(TAU * t);
+      if (move === "rest") p.spineY = 0.08 * s1;
       break;
     }
     case "march":
-    case "seatedMarch": {
-      const s = Math.sin(TAU * t);
-      const l = Math.max(0, s), r = Math.max(0, -s);
-      const lift = move === "march" ? 1.2 : 0.35;
+    case "seatedMarch":
+    case "stepUp":
+    case "agilityLadder": {
+      const l = Math.max(0, s1), r = Math.max(0, -s1);
+      const lift = move === "seatedMarch" ? 0.35 : move === "stepUp" ? 1.55 : move === "agilityLadder" ? 0.8 : 1.2;
       p.hipX = [p.hipX[0] - lift * l, p.hipX[1] - lift * r];
-      if (move === "march") p.kneeX = [1.4 * l, 1.4 * r];
-      p.shoulderX = [0.5 * s, -0.5 * s];
-      p.elbowX = [-0.6, -0.6];
+      if (move !== "seatedMarch") p.kneeX = [(lift + 0.2) * l, (lift + 0.2) * r];
+      p.shoulderX = [0.6 * s1, -0.6 * s1];
+      p.elbowX = [move === "agilityLadder" ? -1.4 : -0.6, move === "agilityLadder" ? -1.4 : -0.6];
+      if (move === "agilityLadder") { p.spineX = 0.15; p.shiftX = 0.25 * Math.sin(TAU * (time / 4)); }
       break;
     }
     case "armCircles": {
@@ -105,6 +147,16 @@ export function poseFor(move: Move, time: number, seated: boolean): Pose {
       p.hipZ = -(THIGH * Math.sin(a) - SHIN * Math.sin(b));
       break;
     }
+    case "jumpSquat": {
+      // Squat down (0-0.45), drive up into a jump (0.45-0.7), land softly (0.7-1).
+      const down = t < 0.45 ? smooth(t / 0.45) : t < 0.55 ? 1 - smooth((t - 0.45) / 0.1) : t > 0.75 ? smooth((t - 0.75) / 0.25) * 0.4 * (1 - smooth((t - 0.9) / 0.1)) : 0;
+      crouch(p, down);
+      const air = t > 0.5 && t < 0.75 ? Math.sin(Math.PI * (t - 0.5) / 0.25) : 0;
+      p.shoulderX = [-0.4 * down - 2.6 * air + 0.3, -0.4 * down - 2.6 * air + 0.3];
+      p.elbowX = [-0.2, -0.2];
+      p.hipY = groundHip(p) + 0.22 * air;
+      return p;
+    }
     case "jumpingJacks": {
       p.shoulderZ = [0.12 + 2.7 * w, 0.12 + 2.7 * w];
       p.elbowX = [0, 0];
@@ -122,7 +174,7 @@ export function poseFor(move: Move, time: number, seated: boolean): Pose {
       break;
     }
     case "torsoTwist": {
-      p.spineY = (seated ? 0.45 : 0.6) * Math.sin(TAU * t);
+      p.spineY = (seated ? 0.45 : 0.6) * s1;
       p.shoulderZ = [0.5, 0.5];
       p.shoulderX = [-0.9, -0.9];
       p.elbowX = [-1.6, -1.6];
@@ -136,22 +188,197 @@ export function poseFor(move: Move, time: number, seated: boolean): Pose {
       if (move === "reachUp") p.chest = 1 + 0.02 * w;
       break;
     }
+    case "shoulderMobility": {
+      p.shoulderZ = [0.12 + 2.8 * w, 0.12 + 2.8 * w];
+      p.shoulderX = [-0.2 * w, -0.2 * w];
+      p.elbowX = [-0.05, -0.05];
+      break;
+    }
+    case "singleLegBalance":
+    case "taekwondoBalance": {
+      p.hipX[0] = -1.45; p.kneeX[0] = 1.7;
+      p.kneeX[1] = 0.08;
+      if (move === "taekwondoBalance") {
+        // Chamber, then a slow front kick and back to chamber.
+        const kick = smooth(Math.max(0, Math.sin(Math.PI * t)) * 1.4 - 0.2);
+        p.hipX[0] = -1.45 - 0.15 * kick; p.kneeX[0] = 1.7 - 1.55 * kick;
+        p.shoulderX = [-0.9, -0.5]; p.shoulderZ = [0.35, 0.35]; p.elbowX = [-2.1, -1.6];
+        p.spineX = -0.08 * kick;
+      } else {
+        p.shoulderZ = [0.5 + 0.08 * s1, 0.5 - 0.08 * s1];
+        p.elbowX = [-0.2, -0.2];
+      }
+      break;
+    }
+    case "dynamicBalance": {
+      // Single-leg hinge: reach forward while the free leg extends behind.
+      const d = w;
+      p.spineX = 0.9 * d;
+      p.hipX[0] = 1.0 * d; p.kneeX[0] = 0.2 * d;
+      p.hipX[1] = -0.35 * d; p.kneeX[1] = 0.3 * d;
+      p.shoulderX = [-1.7 * d, -1.7 * d];
+      p.elbowX = [-0.1, -0.1];
+      p.hipZ = 0.12 * d;
+      break;
+    }
+    case "readyStance":
+    case "pointAndCall":
+    case "reactionReach": {
+      crouch(p, 0.38 + 0.03 * Math.abs(s1));
+      p.hipZ2 = [0.13, 0.13];
+      p.shoulderX = [-0.55, -0.55]; p.shoulderZ = [0.3, 0.3]; p.elbowX = [-1.3, -1.3];
+      if (move === "pointAndCall") {
+        const side = t < 0.5 ? 0 : 1;
+        const k = wave((t * 2) % 1);
+        p.shoulderX[side] = -0.55 - 0.95 * k; p.shoulderZ[side] = 0.3 + 0.6 * k; p.elbowX[side] = -1.3 + 1.25 * k;
+        p.spineY = (side === 0 ? 0.25 : -0.25) * k;
+      }
+      if (move === "reactionReach") {
+        const q = Math.floor(t * 4), k = wave((t * 4) % 1);
+        const side = q % 2 === 0 ? 0 : 1;
+        const high = q < 2;
+        p.shoulderX[side] = -0.55 - (high ? 2.3 : 1.0) * k; p.shoulderZ[side] = 0.3 + 0.5 * k; p.elbowX[side] = -1.3 + 1.2 * k;
+        p.shiftX = (side === 0 ? 0.12 : -0.12) * k;
+      }
+      break;
+    }
+    case "goalkeeperReady": {
+      crouch(p, 0.48);
+      p.hipZ2 = [0.2, 0.2];
+      p.shoulderX = [-0.5, -0.5]; p.shoulderZ = [0.95 + 0.05 * s1, 0.95 + 0.05 * s1]; p.elbowX = [-0.7, -0.7];
+      break;
+    }
+    case "defensiveStance":
+    case "lateralShuffle":
+    case "spatialPositioning": {
+      crouch(p, 0.5);
+      p.hipZ2 = [0.22, 0.22];
+      p.shoulderX = [-0.35, -0.35]; p.shoulderZ = [1.0, 1.0]; p.elbowX = [-0.4, -0.4];
+      if (move !== "defensiveStance") {
+        const travel = move === "lateralShuffle" ? 0.35 * s1 : 0.3 * Math.sin(TAU * t * 2);
+        p.shiftX = travel;
+        const step = Math.abs(Math.cos(TAU * t * (move === "lateralShuffle" ? 2 : 4)));
+        p.hipZ2 = [0.12 + 0.12 * step, 0.12 + 0.12 * step];
+        if (move === "spatialPositioning") p.hipZ += 0.25 * Math.sin(TAU * t);
+      } else {
+        p.shiftX = 0.08 * Math.sin(TAU * t);
+      }
+      break;
+    }
+    case "tripleThreat": {
+      crouch(p, 0.42);
+      p.hipX[0] -= 0.15; p.hipX[1] += 0.12;
+      p.spineY = -0.3; p.spineX += 0.1;
+      p.shoulderX = [-0.75, -0.55]; p.shoulderZ = [0.05, 0.4]; p.elbowX = [-1.35, -1.6];
+      p.spineY += 0.06 * s1;
+      break;
+    }
+    case "sprintStart": {
+      // Hold a staggered set position, then drive out for a few strides.
+      const set = t < 0.45;
+      if (set) {
+        p.spineX = 0.75;
+        p.hipX = [-1.1, 0.2]; p.kneeX = [1.5, 0.6];
+        p.shoulderX = [0.5, -1.1]; p.elbowX = [-1.5, -1.5];
+      } else {
+        const k = (t - 0.45) / 0.55, s = Math.sin(TAU * k * 3);
+        const l = Math.max(0, s), r = Math.max(0, -s);
+        p.spineX = 0.75 - 0.45 * smooth(k * 2);
+        p.hipX = [-1.3 * l + 0.3 * r, -1.3 * r + 0.3 * l]; p.kneeX = [1.6 * l + 0.4, 1.6 * r + 0.4];
+        p.shoulderX = [1.0 * s, -1.0 * s]; p.elbowX = [-1.6, -1.6];
+      }
+      break;
+    }
+    case "boxingGuard": {
+      guard(p);
+      crouch(p, 0.12 + 0.05 * Math.abs(s1));
+      break;
+    }
+    case "boxingFootwork": {
+      guard(p);
+      crouch(p, 0.14);
+      p.shiftX = 0.25 * Math.sin(TAU * t);
+      p.hipZ += 0.12 * Math.sin(TAU * t * 2);
+      break;
+    }
+    case "shadowBoxing": {
+      guard(p);
+      crouch(p, 0.14);
+      // jab, cross, lead hook, then reset to guard
+      const q = Math.floor(t * 4), k = wave((t * 4) % 1);
+      if (q === 0) { p.shoulderX[0] = -0.85 - 0.7 * k; p.elbowX[0] = -2.2 + 2.1 * k; p.shoulderZ[0] = 0.3 - 0.15 * k; }
+      if (q === 1) { p.shoulderX[1] = -0.95 - 0.6 * k; p.elbowX[1] = -2.3 + 2.2 * k; p.spineY = 0.3 - 0.65 * k; p.shoulderZ[1] = 0.3 - 0.2 * k; p.hipX[1] = 0.18 - 0.1 * k; }
+      if (q === 2) { p.shoulderZ[0] = 0.3 + 1.1 * k; p.shoulderX[0] = -0.85 - 0.2 * k; p.elbowX[0] = -2.2 + 0.6 * k; p.spineY = 0.3 + 0.35 * k; }
+      break;
+    }
+    case "taekwondoReady": {
+      p.hipZ2 = [0.14, 0.14];
+      crouch(p, 0.1);
+      p.shoulderX = [0.15, 0.15]; p.shoulderZ = [0.35, 0.35]; p.elbowX = [-1.55, -1.55];
+      p.chest = 1 + 0.02 * w;
+      break;
+    }
+    case "pushup": {
+      // High plank to chest-near-floor, side-on to the viewer.
+      const h = 0.62 - 0.36 * w;
+      const pitch = Math.PI / 2 - Math.asin(Math.min(0.99, (h - FOOT) / (STAND_HIP - FOOT + SHOULDER_FROM_HIP)));
+      const arm = armToFloor(h);
+      p.floor = 1; p.yaw = Math.PI / 2; p.pitch = pitch;
+      p.shoulderX = [-pitch + arm.phi, -pitch + arm.phi];
+      p.elbowX = [-arm.bend, -arm.bend];
+      p.shoulderZ = [0.15, 0.15];
+      p.hipZ2 = [0.05, 0.05];
+      return p;
+    }
+    case "plank": {
+      const pitch = Math.PI / 2 - Math.asin(0.3 / (STAND_HIP - FOOT + SHOULDER_FROM_HIP));
+      p.floor = 1; p.yaw = Math.PI / 2; p.pitch = pitch;
+      p.shoulderX = [-pitch, -pitch];
+      p.elbowX = [-Math.PI / 2, -Math.PI / 2];
+      p.shoulderZ = [0.1, 0.1];
+      p.chest = 1 + 0.015 * w;
+      return p;
+    }
+    case "catCow": {
+      p.floor = 1; p.yaw = Math.PI / 2; p.pitch = Math.PI / 2;
+      p.hipX = [-Math.PI / 2, -Math.PI / 2];
+      p.kneeX = [Math.PI / 2, Math.PI / 2];
+      p.shoulderX = [-Math.PI / 2 - 0.05, -Math.PI / 2 - 0.05];
+      p.elbowX = [0, 0];
+      p.spineX = -0.3 * s1; // round (cat) and arch (cow)
+      return p;
+    }
+    case "gluteBridge": {
+      // Lying on the back, feet planted. As the hips lift the torso tilts down towards the shoulders
+      // while the knee angle keeps the shins vertical, so the feet stay on the floor.
+      const k = w, top = 0.42, start = 0.95;
+      p.floor = 1; p.yaw = Math.PI / 2;
+      p.pitch = -Math.PI / 2 - top * k;
+      p.hipX = [-start * (1 - k), -start * (1 - k)];
+      p.kneeX = [Math.PI / 2 + start * (1 - k) + top * k, Math.PI / 2 + start * (1 - k) + top * k];
+      p.shoulderX = [0.15, 0.15];
+      p.shoulderZ = [0.25, 0.25];
+      p.elbowX = [0, 0];
+      return p;
+    }
   }
 
   if (!seated) {
     p.hipY = groundHip(p);
-    if (move === "jumpingJacks") p.hipY += 0.06 * Math.abs(Math.sin(TAU * t));
+    if (move === "jumpingJacks") p.hipY += 0.06 * Math.abs(s1);
+    if (move === "agilityLadder" || move === "boxingFootwork") p.hipY += 0.025 * Math.abs(Math.sin(TAU * t * 2));
   }
   return p;
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-const lerp2 = (a: [number, number], b: [number, number], k: number): [number, number] => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+const lerp2 = (a: Pair, b: Pair, k: number): Pair => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
 
 export function blendPose(a: Pose, b: Pose, k: number): Pose {
   return {
-    hipY: lerp(a.hipY, b.hipY, k), hipZ: lerp(a.hipZ, b.hipZ, k), spineX: lerp(a.spineX, b.spineX, k),
-    spineY: lerp(a.spineY, b.spineY, k), chest: lerp(a.chest, b.chest, k),
+    hipY: lerp(a.hipY, b.hipY, k), hipZ: lerp(a.hipZ, b.hipZ, k), shiftX: lerp(a.shiftX, b.shiftX, k),
+    pitch: lerp(a.pitch, b.pitch, k), yaw: lerp(a.yaw, b.yaw, k), floor: lerp(a.floor, b.floor, k),
+    spineX: lerp(a.spineX, b.spineX, k), spineY: lerp(a.spineY, b.spineY, k), chest: lerp(a.chest, b.chest, k),
     shoulderX: lerp2(a.shoulderX, b.shoulderX, k), shoulderZ: lerp2(a.shoulderZ, b.shoulderZ, k),
     elbowX: lerp2(a.elbowX, b.elbowX, k), hipX: lerp2(a.hipX, b.hipX, k), hipZ2: lerp2(a.hipZ2, b.hipZ2, k),
     kneeX: lerp2(a.kneeX, b.kneeX, k),
@@ -222,7 +449,9 @@ function jointNode(r: number, mats: Mats, ringAxis: "x" | "y" | "z" = "x") {
 
 export class Trainer {
   readonly root = new THREE.Group();
+  private body = new THREE.Group();
   private hips = new THREE.Group();
+  private box = new THREE.Box3();
   private spine = new THREE.Group();
   private chest = new THREE.Group();
   private sides: [Side, Side];
@@ -233,7 +462,8 @@ export class Trainer {
   constructor() {
     const M = materials();
     this.coreMat = M.core;
-    this.root.add(this.hips);
+    this.root.add(this.body);
+    this.body.add(this.hips);
 
     // ── Pelvis ──
     const briefs = sphere(0.165, M.shell, 1, 0.62, 0.72, { thetaStart: Math.PI * 0.45, thetaLength: Math.PI * 0.55 });
@@ -483,6 +713,8 @@ export class Trainer {
   }
 
   apply(p: Pose) {
+    this.body.rotation.set(p.pitch, p.yaw, 0, "YXZ");
+    this.body.position.set(p.shiftX, 0, 0);
     this.hips.position.set(0, p.hipY, p.hipZ);
     this.spine.rotation.set(p.spineX, p.spineY, 0);
     this.chest.scale.set(p.chest, 1, p.chest);
@@ -493,5 +725,16 @@ export class Trainer {
       side.hip.rotation.set(p.hipX[i], 0, p.hipZ2[i] * s, "ZXY");
       side.knee.rotation.set(p.kneeX[i], 0, 0);
     });
+    // Floor work: rest the lowest point on the floor and keep the body centred on the stage.
+    if (p.floor > 0.01) {
+      this.root.updateMatrixWorld(true);
+      this.box.setFromObject(this.body);
+      const inv = this.root.matrixWorld.clone().invert();
+      const min = this.box.min.clone().applyMatrix4(inv);
+      const max = this.box.max.clone().applyMatrix4(inv);
+      this.body.position.y -= min.y * p.floor;
+      this.body.position.x -= ((min.x + max.x) / 2 - p.shiftX) * p.floor;
+      this.body.position.z -= ((min.z + max.z) / 2) * p.floor;
+    }
   }
 }

@@ -25,6 +25,8 @@ export type PlayerState = {
 
 type Options = {
   onUpdate: (s: PlayerState) => void;
+  /** Called whenever the active step changes or the session finishes (index = steps.length). */
+  onStep?: (index: number, previous: number) => void;
   voice: boolean;
 };
 
@@ -82,6 +84,7 @@ export class SessionEngine {
   private lastUpdate = -1;
   private lastPanelKey = "";
   private disposed = false;
+  private trackingText: string | null = null;
 
   constructor(private container: HTMLElement, private plan: XRSessionPlan, private opts: Options) {
     const w = container.clientWidth || 800;
@@ -313,6 +316,7 @@ export class SessionEngine {
   }
 
   private goTo(i: number) {
+    const previous = this.stepIndex;
     this.fromPose = this.lastPose;
     this.blend = 0;
     this.stepIndex = i;
@@ -320,10 +324,13 @@ export class SessionEngine {
     this.moveTime = 0;
     this.done = false;
     if (!this.paused) this.announce();
+    this.trackingText = null;
+    this.opts.onStep?.(i, previous);
     this.emit(true);
   }
 
   private finish() {
+    this.opts.onStep?.(this.plan.steps.length, this.stepIndex);
     this.done = true;
     this.paused = true;
     this.stepElapsed = this.step.seconds;
@@ -341,6 +348,18 @@ export class SessionEngine {
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 1;
     window.speechSynthesis.speak(u);
+  }
+
+  /** Live AI Trainer readout shown on the panel (e.g. "Reps 6 / 12"). */
+  setTrackingText(text: string | null) {
+    if (text === this.trackingText) return;
+    this.trackingText = text;
+    this.drawPanel(true);
+  }
+
+  /** Speak a short coaching cue (respects the spoken-cues setting). */
+  cue(text: string) {
+    this.say(text);
   }
 
   setVoice(on: boolean) {
@@ -460,7 +479,12 @@ export class SessionEngine {
     ctx.fillStyle = "#c9d0c1";
     ctx.font = font(32, 400);
     const cue = this.done ? "Great work. Press Restart to go again, or Exit." : this.paused && !this.started ? `Press Start when you're ready. ${this.step.cue}` : this.step.cue;
-    wrap(ctx, cue, W - 80).slice(0, 3).forEach((l, i) => ctx.fillText(l, 40, 200 + i * 44));
+    wrap(ctx, cue, W - 80).slice(0, this.trackingText ? 2 : 3).forEach((l, i) => ctx.fillText(l, 40, 200 + i * 44));
+    if (this.trackingText && !this.done) {
+      ctx.fillStyle = "#c8f31d";
+      ctx.font = font(34, 700);
+      ctx.fillText(this.trackingText, 40, 300);
+    }
 
     // Progress bar
     const total = this.plan.steps.reduce((n, s) => n + s.seconds, 0);

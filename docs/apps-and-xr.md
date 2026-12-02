@@ -11,11 +11,12 @@ No app store accounts needed. Knightide is a Progressive Web App and uses WebXR.
   build assets and shows /offline without a connection. Bump `VERSION` in `sw.js` to force a refresh.
 
 ## XR sessions
-- Public demo: `/xr` (one session). Members: `/app/xr` (all sessions).
+- Public demo: `/xr` (three sessions). Members: `/app/xr` (all starter sessions plus sessions assigned by their trainer).
+- Guidance: Human Trainer, AI Trainer (camera pose tracking) or Both. See `docs/coaching.md`.
 - Headsets: Meta Quest Browser (VR + passthrough AR), Safari on Apple Vision Pro (VR),
   Chrome on Android XR (VR + AR). Desktop/phone/tablet run the same session on screen.
-- Sessions are defined in `lib/xr/sessions.ts`. Each step uses a `move` the 3D trainer can demonstrate:
-  breathe, march, armCircles, squat, jumpingJacks, lunge, torsoTwist, reachUp, seatedArmRaise, seatedMarch, rest.
+- Starter sessions are in `lib/xr/sessions.ts`; trainer-built sessions are stored in `xr_programs`.
+  Each step uses one of the 35 robot movements in `lib/xr/moves.ts` and, optionally, a catalogue exercise id.
 - Trainer: `components/xr/trainer.ts` (procedural, no 3D asset files). Engine: `components/xr/engine.ts`.
 - Input: mouse/touch/keyboard on screen; controllers, hand pinch and Vision Pro gaze-and-pinch in XR, all
   via the floating panel's Back / Start-Pause / Next / Exit buttons. Sessions pause automatically when the
