@@ -131,12 +131,12 @@ function CompletionForm({ plan, guidance, results, durationSeconds, signedIn, pa
   );
 }
 
-export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", hasCoach = false }: {
-  groups: SessionGroup[]; signedIn: boolean; initialGuidance?: Guidance; hasCoach?: boolean;
+export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", hasCoach = false, initialSlug }: {
+  groups: SessionGroup[]; signedIn: boolean; initialGuidance?: Guidance; hasCoach?: boolean; initialSlug?: string;
 }) {
   const support = useXRSupport();
   const all = useMemo(() => groups.flatMap((g) => g.sessions), [groups]);
-  const [plan, setPlan] = useState<XRSessionPlan>(all[0]);
+  const [plan, setPlan] = useState<XRSessionPlan>(() => all.find((s) => s.slug === initialSlug) ?? all[0]);
   const [guidance, setGuidanceState] = useState<Guidance>(initialGuidance);
   const [cameraOk, setCameraOk] = useState(false);
   const [ack, setAck] = useState(false);
