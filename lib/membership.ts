@@ -5,6 +5,7 @@ import { decryptKey, encryptKey, generateKey, hashKey } from "@/lib/keys";
 import { createEmailLink } from "@/lib/auth-links";
 import { sendEmail } from "@/lib/email/send";
 import { welcomeEmail } from "@/lib/email/templates";
+import { isTrainerSubscription } from "@/lib/trainer-plan";
 
 // One place for "who is a member and on what plan", shared by sign-up, checkout, the success page
 // and the Stripe webhook. Every function is idempotent, so running it twice (for example the
@@ -73,6 +74,8 @@ export function planFromSubscription(sub: Stripe.Subscription): string | null {
 
 /** Mirror a Stripe subscription into the database. A paid plan that ends drops the member back to Explorer. */
 export async function syncSubscription(sub: Stripe.Subscription, userIdHint?: string | null) {
+  // Trainer subscriptions are handled in lib/trainers.ts and never touch the member plan.
+  if (isTrainerSubscription(sub)) throw new Error(`Subscription ${sub.id} is a trainer subscription`);
   const db = createAdminClient();
   let userId = sub.metadata?.user_id ?? userIdHint ?? null;
   if (!userId) {
@@ -122,6 +125,7 @@ const fmtDay = (unix: number) => new Date(unix * 1000).toLocaleDateString("en-GB
  */
 export async function provisionCheckout(sessionOrId: string | Stripe.Checkout.Session) {
   const session = typeof sessionOrId === "string" ? await stripe.checkout.sessions.retrieve(sessionOrId) : sessionOrId;
+  if (session.metadata?.kind === "trainer") return null; // trainer sign-up, see lib/trainers.ts
   if (session.mode !== "subscription" || !session.subscription || session.status !== "complete") return null;
   if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") return null;
   const userId = session.metadata?.user_id ?? session.client_reference_id;
@@ -164,9 +168,10 @@ export async function findStripeHistory(userId: string, email: string | undefine
   let live: Stripe.Subscription | null = null;
   let hadAny = false;
   for (const customer of customers) {
-    const subs = await stripe.subscriptions.list({ customer, status: "all", limit: 20 });
-    if (subs.data.length) hadAny = true;
-    const l = subs.data.find((s) => LIVE_STATUSES.includes(s.status));
+    const all = await stripe.subscriptions.list({ customer, status: "all", limit: 20 });
+    const subs = all.data.filter((s) => !isTrainerSubscription(s)); // member plans only
+    if (subs.length) hadAny = true;
+    const l = subs.find((s) => LIVE_STATUSES.includes(s.status));
     if (l && !live) live = l;
   }
   return { live, hadAny, customerId: [...customers][0] ?? null };

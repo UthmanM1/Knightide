@@ -106,3 +106,39 @@ ${button(opts.acceptUrl, "Review invitation")}
   const text = `${opts.coachName} invited you to train on Knightide.\n\nIf you accept, they'll see the sessions you complete, your rep counts and check-in notes (never camera video). You can end the connection at any time.\n\nReview invitation: ${opts.acceptUrl}`;
   return { subject: `${opts.coachName} invited you to train on Knightide`, html, text };
 }
+
+export function trainerSubmittedEmail(opts: { name: string; coachUrl: string }) {
+  const html = layout("Application received", `
+<p style="color:#C5CCC8;line-height:1.6">Thanks ${esc(opts.name)}. Your payment went through and your Human Trainer application is now with the Knightide team.</p>
+<p style="color:#C5CCC8;line-height:1.6">We check your qualifications and insurance, usually within 2 working days. Coach tools unlock as soon as you're approved. If we can't verify you, we cancel your subscription and refund your first payment in full.</p>
+${button(opts.coachUrl, "View your application")}`);
+  const text = `Thanks ${opts.name}. Your payment went through and your Human Trainer application is with the Knightide team.\n\nWe check your qualifications and insurance, usually within 2 working days. Coach tools unlock as soon as you're approved. If we can't verify you, we cancel your subscription and refund your first payment in full.\n\nView your application: ${opts.coachUrl}`;
+  return { subject: "Your Knightide trainer application is in", html, text };
+}
+
+export function trainerApprovedEmail(opts: { name: string; coachUrl: string; note?: string | null }) {
+  const html = layout("You're approved", `
+<p style="color:#C5CCC8;line-height:1.6">Welcome to Knightide, ${esc(opts.name)}. Your qualifications are verified and your coach tools are open: build sessions with the 3D trainer and AI tracking, invite clients and see their results.</p>
+${opts.note ? `<p style="color:#C5CCC8;line-height:1.6">${esc(opts.note)}</p>` : ""}
+${button(opts.coachUrl, "Open coach tools")}`);
+  const text = `Welcome to Knightide, ${opts.name}. Your qualifications are verified and your coach tools are open.\n${opts.note ? `\n${opts.note}\n` : ""}\nOpen coach tools: ${opts.coachUrl}`;
+  return { subject: "You're approved as a Knightide Human Trainer", html, text };
+}
+
+export function trainerRejectedEmail(opts: { name: string; note?: string | null; refunded: boolean }) {
+  const html = layout("About your trainer application", `
+<p style="color:#C5CCC8;line-height:1.6">Thanks for applying, ${esc(opts.name)}. We weren't able to verify your application this time.</p>
+${opts.note ? `<p style="color:#C5CCC8;line-height:1.6">${esc(opts.note)}</p>` : ""}
+<p style="color:#C5CCC8;line-height:1.6">Your trainer subscription has been cancelled${opts.refunded ? " and your payment refunded in full. Refunds usually reach your account within 5 to 10 days" : ""}. You're welcome to apply again with updated details.</p>`);
+  const text = `Thanks for applying, ${opts.name}. We weren't able to verify your application this time.\n${opts.note ? `\n${opts.note}\n` : ""}\nYour trainer subscription has been cancelled${opts.refunded ? " and your payment refunded in full" : ""}. You're welcome to apply again with updated details.`;
+  return { subject: "Your Knightide trainer application", html, text };
+}
+
+export function trainerStaffEmail(opts: { name: string; email: string; disciplines: string[]; reviewUrl: string }) {
+  const html = layout("New trainer application", `
+<p style="color:#C5CCC8;line-height:1.6">${esc(opts.name)} (${esc(opts.email)}) has paid and is waiting for verification.</p>
+<p style="color:#C5CCC8;line-height:1.6">Disciplines: ${esc(opts.disciplines.join(", ") || "not given")}</p>
+${button(opts.reviewUrl, "Review application")}`);
+  const text = `${opts.name} (${opts.email}) has paid and is waiting for verification.\nDisciplines: ${opts.disciplines.join(", ") || "not given"}\nReview: ${opts.reviewUrl}`;
+  return { subject: `Trainer application: ${opts.name}`, html, text };
+}

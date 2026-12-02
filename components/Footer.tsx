@@ -38,6 +38,7 @@ export default function Footer() {
             <li><Link href="/membership" className="hover:text-mist-100">Membership</Link></li>
             <li><Link href="/devices" className="hover:text-mist-100">Devices/Downloads</Link></li>
             <li><Link href="/partnerships" className="hover:text-mist-100">Partnerships</Link></li>
+            <li><Link href="/trainers" className="hover:text-mist-100">Coach on Knightide</Link></li>
             <li><Link href="/about" className="hover:text-mist-100">About</Link></li>
           </ul>
         </div>

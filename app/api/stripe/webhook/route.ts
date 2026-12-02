@@ -6,6 +6,10 @@ import { sendEmail } from "@/lib/email/send";
 import { paymentFailedEmail } from "@/lib/email/templates";
 import { provisionCheckout, syncSubscription } from "@/lib/membership";
 import { siteUrl } from "@/lib/site";
+import { isTrainerSubscription, provisionTrainerCheckout, syncTrainerSubscription } from "@/lib/trainers";
+
+// Member plans and trainer subscriptions are kept apart.
+const syncAny = (sub: Stripe.Subscription) => (isTrainerSubscription(sub) ? syncTrainerSubscription(sub) : syncSubscription(sub));
 
 // Stripe webhook: keeps memberships in step with Stripe. Checkout and the success page also confirm
 // subscriptions directly (lib/membership.ts), so a delayed webhook never blocks a new member.
@@ -15,28 +19,32 @@ import { siteUrl } from "@/lib/site";
 async function handle(event: Stripe.Event) {
   switch (event.type) {
     case "checkout.session.completed": {
-      await provisionCheckout(event.data.object as Stripe.Checkout.Session);
+      const session = event.data.object as Stripe.Checkout.Session;
+      if (session.metadata?.kind === "trainer") await provisionTrainerCheckout(session);
+      else await provisionCheckout(session);
       break;
     }
 
     case "customer.subscription.created":
     case "customer.subscription.updated":
     case "customer.subscription.deleted": {
-      await syncSubscription(event.data.object as Stripe.Subscription);
+      await syncAny(event.data.object as Stripe.Subscription);
       break;
     }
 
     case "invoice.paid": {
       const invoice = event.data.object as Stripe.Invoice;
-      if (invoice.subscription) await syncSubscription(await stripe.subscriptions.retrieve(invoice.subscription as string));
+      if (invoice.subscription) await syncAny(await stripe.subscriptions.retrieve(invoice.subscription as string));
       break;
     }
 
     case "invoice.payment_failed": {
       const invoice = event.data.object as Stripe.Invoice;
-      if (invoice.subscription) await syncSubscription(await stripe.subscriptions.retrieve(invoice.subscription as string));
+      const sub = invoice.subscription ? await stripe.subscriptions.retrieve(invoice.subscription as string) : null;
+      if (sub) await syncAny(sub);
       if (invoice.customer && invoice.customer_email) {
-        const portal = await stripe.billingPortal.sessions.create({ customer: invoice.customer as string, return_url: `${siteUrl()}/app/membership` });
+        const back = sub && isTrainerSubscription(sub) ? "/app/coach" : "/app/membership";
+        const portal = await stripe.billingPortal.sessions.create({ customer: invoice.customer as string, return_url: `${siteUrl()}${back}` });
         const mail = paymentFailedEmail(portal.url);
         await sendEmail(invoice.customer_email, mail.subject, mail.html, mail.text);
       }
