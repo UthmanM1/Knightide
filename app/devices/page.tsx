@@ -12,6 +12,7 @@ const platforms = [
   { title: "Mobile", meta: "iPhone · Android · Coming soon", body: "The phone app is coming soon. For now, use Knightide in your phone's browser.", cta: "Open in browser", href: "/xr" },
   { title: "Tablet", meta: "iPad · Android tablets · Coming soon", body: "The tablet app is coming soon. For now, use Knightide in your tablet's browser.", cta: "Open in browser", href: "/xr" },
   { title: "VR / AR / XR", meta: "Meta Quest · Apple Vision Pro · Android XR", body: "Open in your headset browser for immersive guided sessions with a 3D trainer.", cta: "Try the XR demo", href: "/xr" },
+  { title: "Projector / TV", meta: "HDMI · USB-C · AirPlay · Chromecast", body: "Put the 3D trainer on the big screen for a class or your living room, with large timers you can read across the room.", cta: "How it works", href: "#projector" },
 ];
 
 const recovery = [
@@ -45,7 +46,7 @@ export default function DevicesPage() {
             title="One membership, the screens you choose"
             description="Compatibility depends on operating-system version, available storage and session features. Review requirements before downloading."
           />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {platforms.map((p) => (
               <div key={p.title} className="card">
                 <DevicesIcon className="h-6 w-6 text-lime-500" />
@@ -58,6 +59,27 @@ export default function DevicesPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="projector" className="section scroll-mt-28 border-t border-ink-800">
+        <div className="section-inner max-w-3xl">
+          <span className="eyebrow">Projector / TV</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl">Train on the big screen</h2>
+          <p className="mt-4 text-sm text-mist-300">
+            Run a session for a whole class on a gym projector, or train at home on your TV. The 3D trainer fills the
+            screen with a large timer, the move name, coaching cues and what&apos;s next, readable from the back of the room.
+          </p>
+          <ol className="mt-5 space-y-3 text-sm text-mist-400">
+            <li><strong className="text-mist-100">1. Connect:</strong> plug your laptop into the projector or TV (HDMI or USB-C), or cast to it with AirPlay or Chromecast.</li>
+            <li><strong className="text-mist-100">2. Start a session</strong> on your laptop, then choose <strong className="text-mist-100">Projector mode</strong> to go full screen, or <strong className="text-mist-100">Send to second screen</strong> to show the trainer on the projector while you keep the controls on your laptop.</li>
+            <li><strong className="text-mist-100">3. Control it from anywhere in the room</strong> with a presentation clicker or keyboard: next, back and pause (Page Up/Down, arrows, Space or B).</li>
+          </ol>
+          <p className="mt-4 text-xs text-mist-500">
+            Send to second screen works best in Chrome or Edge on a computer with the projector set as an extended display. With a mirrored
+            display or casting, use Projector mode. AI tracking still uses the camera on the device running the session; no video is sent to the projector.
+          </p>
+          <Link href="/xr" className="btn-primary mt-6 inline-flex">Try it with the free demo</Link>
         </div>
       </section>
 
