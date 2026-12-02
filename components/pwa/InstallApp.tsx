@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MOBILE_APP_AVAILABLE } from "@/lib/device";
 
 type PromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
@@ -35,12 +36,21 @@ export default function InstallApp({ className = "" }: { className?: string }) {
   useEffect(() => {
     setPlatform(detect());
     setInstalled(window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true);
-    const onPrompt = (e: Event) => { e.preventDefault(); setPrompt(e as PromptEvent); };
+    const onPrompt = (e: Event) => { e.preventDefault(); setPrompt(e as PromptEvent); }; // we show our own button
     const onInstalled = () => { setInstalled(true); setPrompt(null); };
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
     return () => { window.removeEventListener("beforeinstallprompt", onPrompt); window.removeEventListener("appinstalled", onInstalled); };
   }, []);
+
+  const mobile = platform === "ios" || platform === "android";
+  if (mobile && !MOBILE_APP_AVAILABLE && !installed) {
+    return (
+      <p className={`text-sm text-mist-300 ${className}`}>
+        The phone and tablet app is coming soon. Until then, use Knightide in your browser here, or install it on a computer or headset.
+      </p>
+    );
+  }
 
   if (installed) return <p className={`text-sm text-lime-400 ${className}`}>Knightide is installed on this device.</p>;
 

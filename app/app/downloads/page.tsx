@@ -13,8 +13,8 @@ export default async function Downloads() {
       <div className="card">
         <h2 className="font-display text-xl">Knightide app</h2>
         <p className="mt-2 text-sm text-mist-400">
-          Install Knightide on desktop, phone or tablet straight from your browser. It opens in its own window,
-          keeps you signed in and updates automatically. No app store needed.
+          Install Knightide on your computer straight from your browser. It opens in its own window,
+          keeps you signed in and updates automatically. No app store needed. The phone and tablet app is coming soon.
         </p>
         <InstallApp className="mt-4" />
       </div>

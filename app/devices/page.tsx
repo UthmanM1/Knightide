@@ -9,8 +9,8 @@ import { Devices as DevicesIcon, Camera, Mic, Storage } from "@/components/icons
 
 const platforms = [
   { title: "Desktop", meta: "Windows · macOS · Linux · ChromeOS", body: "Install from Chrome, Edge or Safari for full-screen sessions and device management.", cta: "Install", href: "#install", primary: true },
-  { title: "Mobile", meta: "iPhone · Android", body: "Add to your home screen for training, event access and notifications.", cta: "Install", href: "#install" },
-  { title: "Tablet", meta: "iPad · Android tablets", body: "Larger demonstrations, split captions and portable plans.", cta: "Install", href: "#install" },
+  { title: "Mobile", meta: "iPhone · Android · Coming soon", body: "The phone app is coming soon. For now, use Knightide in your phone's browser.", cta: "Open in browser", href: "/xr" },
+  { title: "Tablet", meta: "iPad · Android tablets · Coming soon", body: "The tablet app is coming soon. For now, use Knightide in your tablet's browser.", cta: "Open in browser", href: "/xr" },
   { title: "VR / AR / XR", meta: "Meta Quest · Apple Vision Pro · Android XR", body: "Open in your headset browser for immersive guided sessions with a 3D trainer.", cta: "Try the XR demo", href: "/xr" },
 ];
 
@@ -66,14 +66,13 @@ export default function DevicesPage() {
           <span className="eyebrow">Install</span>
           <h2 className="mt-4 text-3xl sm:text-4xl">Install Knightide from your browser</h2>
           <p className="mt-4 text-sm text-mist-300">
-            Knightide installs straight from this page on desktop, phone, tablet and headset. No app store needed.
+            Knightide installs straight from this page on desktop and headset. No app store needed. The phone and tablet app is coming soon.
             It opens in its own window, gets its own icon and updates automatically.
           </p>
           <ul className="mt-5 space-y-2 text-sm text-mist-400">
             <li><strong className="text-mist-100">Windows, Linux, ChromeOS:</strong> Chrome or Edge, then Install Knightide.</li>
             <li><strong className="text-mist-100">Mac:</strong> Chrome or Edge, or in Safari choose File, then Add to Dock.</li>
-            <li><strong className="text-mist-100">iPhone and iPad:</strong> Safari, tap Share, then Add to Home Screen.</li>
-            <li><strong className="text-mist-100">Android:</strong> Chrome menu, then Install app.</li>
+            <li><strong className="text-mist-100">iPhone, iPad and Android:</strong> app coming soon. Use Knightide in your browser for now.</li>
             <li><strong className="text-mist-100">Headsets:</strong> open knightide.com in the Meta Quest Browser, Safari on Apple Vision Pro or Chrome on Android XR, then choose Enter XR in a session.</li>
           </ul>
           <InstallApp className="mt-6" />
