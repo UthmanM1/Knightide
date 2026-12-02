@@ -26,7 +26,7 @@ export default function TrainingPage() {
       <PageHero
         eyebrow="Training"
         title="Train for your next milestone"
-        description="Choose structured gym, MMA, boxing and Taekwondo plans. Adapt each session, work with a qualified Human Trainer or follow a clearly labeled AI Trainer demonstration."
+        description="Choose structured gym, MMA, grappling, boxing and Taekwondo plans. Adapt each session, work with a qualified Human Trainer or follow a clearly labeled AI Trainer demonstration."
         meta="Readiness check before every session · Pause or stop anytime"
         ctas={[
           { label: "Explore sessions", href: "#plans" },

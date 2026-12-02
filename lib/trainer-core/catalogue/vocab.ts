@@ -1,8 +1,8 @@
 /** The closed vocabularies of the exercise catalogue; types derive from the arrays so they cannot drift. */
-export const DISCIPLINES = ['general_fitness', 'football', 'basketball', 'boxing', 'martial_arts', 'mobility_recovery', 'athletic_conditioning', 'shuttertack', 'mma'] as const;
+export const DISCIPLINES = ['general_fitness', 'football', 'basketball', 'boxing', 'martial_arts', 'mobility_recovery', 'athletic_conditioning', 'shuttertack', 'mma', 'grappling'] as const;
 export type Discipline = (typeof DISCIPLINES)[number];
 /** Disciplines whose movements are never automatically assessed or scored. */
-export const COMBAT_DISCIPLINES: readonly Discipline[] = ['boxing', 'martial_arts', 'mma'];
+export const COMBAT_DISCIPLINES: readonly Discipline[] = ['boxing', 'martial_arts', 'mma', 'grappling'];
 export const CATEGORIES = ['strength', 'core_stability', 'balance_coordination', 'mobility', 'recovery_breathing', 'speed_acceleration', 'agility_directional', 'power_plyometric', 'conditioning', 'reaction_responsiveness', 'stance_positioning', 'footwork', 'technique_demonstration'] as const;
 export type Category = (typeof CATEGORIES)[number];
 export const DIFFICULTIES = ['beginner', 'intermediate', 'advanced'] as const;

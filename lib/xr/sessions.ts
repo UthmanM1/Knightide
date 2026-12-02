@@ -136,6 +136,17 @@ export const XR_SESSIONS: XRSessionPlan[] = [
     ],
   }),
   starter({
+    slug: "grappling-foundations", title: "Grappling Foundations", discipline: "grappling", level: "Beginner", impact: "Moderate", seated: false,
+    space: "2 m × 2 m clear floor with a mat",
+    summary: "Solo grappling drills, no partner needed: stance, penetration steps, sprawls, bridge and roll, shrimping, sit-outs and technical stand-ups, plus core work the AI Trainer counts from your camera.",
+    steps: [
+      stepFrom("jumping_jacks", { seconds: 40 }), stepFrom("grappling_stance", { seconds: 40 }), stepFrom("grappling_penetration_step", { seconds: 50 }),
+      rest(20), stepFrom("mma_sprawl", { seconds: 40 }), stepFrom("grappling_technical_standup", { seconds: 50 }), rest(20),
+      stepFrom("grappling_bridge_roll", { seconds: 45 }), stepFrom("mma_hip_escape", { seconds: 45 }), stepFrom("grappling_sit_out", { seconds: 45 }),
+      rest(20), stepFrom("glute_bridge", { seconds: 50, reps: 12 }), stepFrom("plank", { seconds: 40, holdSeconds: 30 }),
+    ],
+  }),
+  starter({
     slug: "taekwondo-foundations", title: "Taekwondo Foundations", discipline: "martial_arts", level: "Beginner", impact: "Low", seated: false,
     space: "2 m × 2 m clear floor",
     summary: "Ready stance, balance and a slow chambered front kick. Hold support if you need it.",

@@ -55,10 +55,11 @@ export const CYCLE: Record<Move, number> = {
   agilityLadder: 0.6, dynamicBalance: 5, pointAndCall: 3, reactionReach: 3.2, spatialPositioning: 6,
   boxingGuard: 1.1, boxingFootwork: 2.2, shadowBoxing: 2.4, taekwondoReady: 3, taekwondoBalance: 5,
   mmaStance: 1.2, levelChange: 3, sprawl: 3.6, kneeStrike: 2.4, teep: 2.8, hipEscape: 3.2,
+  grapplingStance: 1.6, penetrationStep: 3.4, bridgeRoll: 4, technicalStandup: 5, sitOut: 4,
 };
 
 export const isSeatedMove = (m: Move) => m === "seatedArmRaise" || m === "seatedMarch";
-export const isFloorMove = (m: Move) => m === "pushup" || m === "plank" || m === "gluteBridge" || m === "catCow" || m === "hipEscape";
+export const isFloorMove = (m: Move) => m === "pushup" || m === "plank" || m === "gluteBridge" || m === "catCow" || m === "hipEscape" || m === "bridgeRoll" || m === "sitOut";
 
 // Hip height that keeps the lowest foot on the floor.
 function groundHip(p: Pose) {
@@ -95,6 +96,16 @@ function mmaStance(p: Pose, bounce: number) {
   p.shoulderX = [-0.95, -1.0];
   p.elbowX = [-1.9, -2.0];
   crouch(p, 0.26 + 0.04 * bounce);
+}
+
+// Grappling (wrestling) stance: square, low, hips back, hands out in front at chest height.
+function grapplingStance(p: Pose, hands: number) {
+  p.hipZ2 = [0.18, 0.18];
+  crouch(p, 0.5);
+  p.spineX += 0.2;
+  p.shoulderX = [-1.05 - 0.18 * hands, -1.05 + 0.18 * hands];
+  p.shoulderZ = [0.18, 0.18];
+  p.elbowX = [-1.45, -1.45];
 }
 
 // Two-link arm reaching the floor directly below a shoulder at height h (push-up support).
@@ -393,6 +404,75 @@ export function poseFor(move: Move, time: number, seated: boolean): Pose {
       p.hipX[other] = -1.0 - 0.15 * k;
       p.spineY = (side === 0 ? 0.6 : -0.6) * k;
       p.shoulderX = [-1.2, -1.2]; p.elbowX = [-1.8, -1.8]; p.shoulderZ = [0.4, 0.4];
+      return p;
+    }
+    case "grapplingStance": {
+      grapplingStance(p, s1); // hands fight in front while the stance stays low
+      break;
+    }
+    case "penetrationStep": {
+      // Lower the hips, drive the lead foot deep and drop the back knee towards the mat, then recover.
+      const k = t < 0.15 ? 0 : t < 0.45 ? smooth((t - 0.15) / 0.3) : t < 0.6 ? 1 : t < 0.9 ? 1 - smooth((t - 0.6) / 0.3) : 0;
+      grapplingStance(p, 0);
+      p.hipX[0] -= 0.55 * k; p.kneeX[0] += 0.35 * k;          // lead leg steps deep
+      p.hipX[1] += 0.65 * k; p.kneeX[1] += 0.75 * k;          // back knee drops towards the mat
+      p.spineX -= 0.05 * k;
+      p.shoulderX = [-1.05 - 0.35 * k, -1.05 - 0.35 * k];
+      p.elbowX = [-1.45 + 0.55 * k, -1.45 + 0.55 * k];
+      p.hipZ += 0.3 * k;
+      break;
+    }
+    case "bridgeRoll": {
+      // Glute bridge, then turn the hips and chest over one shoulder (upa), alternating sides.
+      const side = t < 0.5 ? 1 : -1;
+      const k = wave((t * 2) % 1), top = 0.42, start = 0.95;
+      p.floor = 1; p.yaw = Math.PI / 2;
+      p.pitch = -Math.PI / 2 - top * k;
+      p.hipX = [-start * (1 - k), -start * (1 - k)];
+      p.kneeX = [Math.PI / 2 + start * (1 - k) + top * k, Math.PI / 2 + start * (1 - k) + top * k];
+      p.spineY = 0.75 * side * k;
+      p.shoulderX = [-1.2 - 0.6 * k, -1.2 - 0.6 * k];
+      p.shoulderZ = [0.3, 0.3];
+      p.elbowX = [-1.5 + 0.9 * k, -1.5 + 0.9 * k];
+      return p;
+    }
+    case "technicalStandup": {
+      // Seated base, post a hand behind, lift the hips, swing the leg back, stand into stance, then sit back down.
+      const sit = zero();
+      sit.floor = 1; sit.pitch = -0.35; sit.yaw = Math.PI / 2;
+      sit.hipX = [-1.25, -1.45]; sit.kneeX = [1.9, 1.2]; sit.hipZ2 = [0.25, 0.12];
+      sit.shoulderX = [-1.0, 0.75]; sit.elbowX = [-1.6, -0.05]; sit.shoulderZ = [0.25, 0.35];
+      const lift = zero();
+      lift.floor = 1; lift.pitch = -0.75; lift.yaw = Math.PI / 2;
+      lift.hipX = [-0.7, 0.35]; lift.kneeX = [1.6, 1.4]; lift.hipZ2 = [0.2, 0.1];
+      lift.shoulderX = [-1.1, 0.95]; lift.elbowX = [-1.6, 0]; lift.shoulderZ = [0.25, 0.35];
+      const stand = zero();
+      grapplingStance(stand, 0);
+      stand.hipY = groundHip(stand);
+      stand.yaw = Math.PI / 2;
+      let out: Pose;
+      if (t < 0.2) out = sit;
+      else if (t < 0.4) out = blendPose(sit, lift, smooth((t - 0.2) / 0.2));
+      else if (t < 0.6) out = blendPose(lift, stand, smooth((t - 0.4) / 0.2));
+      else if (t < 0.75) out = stand;
+      else out = blendPose(stand, sit, smooth((t - 0.75) / 0.25));
+      out.floor = 1;
+      return out;
+    }
+    case "sitOut": {
+      // Hands-and-knees base; thread one leg through under the chest and turn, alternating sides.
+      // The threaded leg stays low (pointing forward under the body) so the base stays on the mat.
+      const side = t < 0.5 ? 0 : 1;
+      const k = wave((t * 2) % 1);
+      p.floor = 1; p.yaw = Math.PI / 2; p.pitch = Math.PI / 2 - 0.15 * k;
+      p.hipX = [-Math.PI / 2, -Math.PI / 2];
+      p.kneeX = [Math.PI / 2, Math.PI / 2];
+      p.hipX[side] = -Math.PI / 2 - 1.15 * k; p.kneeX[side] = Math.PI / 2 - 1.3 * k; p.hipZ2[side] = 0.04 - 0.4 * k;
+      p.spineY = (side === 0 ? -0.6 : 0.6) * k;
+      p.shoulderX = [-Math.PI / 2 - 0.05, -Math.PI / 2 - 0.05];
+      p.shoulderX[side] = -Math.PI / 2 - 0.05 + 0.45 * k; // the hand on the threading side lifts a little
+      p.elbowX = [0, 0];
+      p.elbowX[side] = -0.6 * k;
       return p;
     }
     case "pushup": {

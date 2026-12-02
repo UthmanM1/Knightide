@@ -672,5 +672,85 @@ export const ASSET_DATA: unknown[] = [
   "status": "placeholder",
   "alt": "Starting position for the Hip escape (shrimp)",
   "brief": "A still image of the starting position, filmed side-on with the whole body in frame and a plain background. Starting position: Lie on your back on a mat with your knees bent and feet flat, hands in front of your chest."
+ },
+ {
+  "id": "grappling_stance.demo",
+  "kind": "demo_video",
+  "exerciseId": "grappling_stance",
+  "status": "placeholder",
+  "alt": "Demonstration of the Grappling stance",
+  "brief": "Landscape video of one slow, controlled grappling stance repetition and then one at normal pace, filmed front-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "grappling_stance.start",
+  "kind": "start_position_image",
+  "exerciseId": "grappling_stance",
+  "status": "placeholder",
+  "alt": "Starting position for the Grappling stance",
+  "brief": "A still image of the starting position, filmed front-on with the whole body in frame and a plain background. Starting position: Stand with feet a little wider than shoulder-width, knees bent, hips back, chest up, hands in front of you at chest height with elbows tucked."
+ },
+ {
+  "id": "grappling_penetration_step.demo",
+  "kind": "demo_video",
+  "exerciseId": "grappling_penetration_step",
+  "status": "placeholder",
+  "alt": "Demonstration of the Penetration step",
+  "brief": "Landscape video of one slow, controlled penetration step repetition and then one at normal pace, filmed side-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "grappling_penetration_step.start",
+  "kind": "start_position_image",
+  "exerciseId": "grappling_penetration_step",
+  "status": "placeholder",
+  "alt": "Starting position for the Penetration step",
+  "brief": "A still image of the starting position, filmed side-on with the whole body in frame and a plain background. Starting position: Start in your grappling stance on a mat with at least 2 metres of clear space in front of you."
+ },
+ {
+  "id": "grappling_bridge_roll.demo",
+  "kind": "demo_video",
+  "exerciseId": "grappling_bridge_roll",
+  "status": "placeholder",
+  "alt": "Demonstration of the Bridge and roll (upa)",
+  "brief": "Landscape video of one slow, controlled bridge and roll (upa) repetition and then one at normal pace, filmed side-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "grappling_bridge_roll.start",
+  "kind": "start_position_image",
+  "exerciseId": "grappling_bridge_roll",
+  "status": "placeholder",
+  "alt": "Starting position for the Bridge and roll (upa)",
+  "brief": "A still image of the starting position, filmed side-on with the whole body in frame and a plain background. Starting position: Lie on your back on a mat with knees bent, feet flat near your hips and hands in front of your chest."
+ },
+ {
+  "id": "grappling_technical_standup.demo",
+  "kind": "demo_video",
+  "exerciseId": "grappling_technical_standup",
+  "status": "placeholder",
+  "alt": "Demonstration of the Technical stand-up",
+  "brief": "Landscape video of one slow, controlled technical stand-up repetition and then one at normal pace, filmed side-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "grappling_technical_standup.start",
+  "kind": "start_position_image",
+  "exerciseId": "grappling_technical_standup",
+  "status": "placeholder",
+  "alt": "Starting position for the Technical stand-up",
+  "brief": "A still image of the starting position, filmed side-on with the whole body in frame and a plain background. Starting position: Sit on the mat with one knee bent and that foot flat, the other leg bent on the mat, and one hand posted on the mat behind you."
+ },
+ {
+  "id": "grappling_sit_out.demo",
+  "kind": "demo_video",
+  "exerciseId": "grappling_sit_out",
+  "status": "placeholder",
+  "alt": "Demonstration of the Sit-out",
+  "brief": "Landscape video of one slow, controlled sit-out repetition and then one at normal pace, filmed side-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "grappling_sit_out.start",
+  "kind": "start_position_image",
+  "exerciseId": "grappling_sit_out",
+  "status": "placeholder",
+  "alt": "Starting position for the Sit-out",
+  "brief": "A still image of the starting position, filmed side-on with the whole body in frame and a plain background. Starting position: Start on your hands and knees on a mat, hands under shoulders and knees under hips, toes tucked."
  }
 ];

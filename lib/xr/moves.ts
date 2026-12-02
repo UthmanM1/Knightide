@@ -12,5 +12,7 @@ export const MOVES = [
   "boxingGuard", "boxingFootwork", "shadowBoxing", "taekwondoReady", "taekwondoBalance",
   // MMA
   "mmaStance", "levelChange", "sprawl", "kneeStrike", "teep", "hipEscape",
+  // grappling
+  "grapplingStance", "penetrationStep", "bridgeRoll", "technicalStandup", "sitOut",
 ] as const;
 export type Move = (typeof MOVES)[number];
