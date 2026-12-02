@@ -62,7 +62,7 @@ export default function MobileMenu({ primary, utility }: { primary: NavItem[]; u
               ) : (
                 <>
                   <Link href="/access" onClick={() => setOpen(false)} className="btn-secondary flex-1 justify-center">Sign in</Link>
-                  <Link href="/access#subscribe" onClick={() => setOpen(false)} className="btn-primary flex-1 justify-center">Subscribe</Link>
+                  <Link href="/access#join" onClick={() => setOpen(false)} className="btn-primary flex-1 justify-center">Join</Link>
                 </>
               )}
             </div>

@@ -167,7 +167,7 @@ function CompletionForm({ plan, guidance, results, durationSeconds, signedIn, pa
           </div>
         )
       ) : (
-        <p className="mt-4 text-sm text-mist-400"><Link href="/access#subscribe" className="font-semibold text-lime-500 hover:text-lime-400">Become a member</Link> to save your sessions and share them with a Human Trainer.</p>
+        <p className="mt-4 text-sm text-mist-400"><Link href="/access#join" className="font-semibold text-lime-500 hover:text-lime-400">Become a member</Link> to save your sessions and share them with a Human Trainer.</p>
       )}
       {(state === "saved" || !signedIn) && <button type="button" onClick={onClose} className="btn-secondary mt-4">Back to sessions</button>}
     </div>
@@ -431,7 +431,7 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
           })}
           {!signedIn && (
             <p className="text-sm text-mist-400">
-              This is a free demo. <Link href="/access#subscribe" className="font-semibold text-lime-500 hover:text-lime-400">Become a member</Link> for every session, Human Trainers and progress tracking.
+              This is a free demo. <Link href="/access#join" className="font-semibold text-lime-500 hover:text-lime-400">Become a member</Link> for every session, Human Trainers and progress tracking.
             </p>
           )}
         </div>

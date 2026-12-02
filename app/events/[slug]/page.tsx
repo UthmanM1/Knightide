@@ -112,7 +112,7 @@ export default function EventDetailPage() {
         title={`Get your ${event.title} tickets`}
         description="Subscribe for eligible member access, or buy a single ticket for this event."
         ctas={[
-          { label: "Subscribe for access", href: "/access#subscribe", variant: "amber" },
+          { label: "Subscribe for access", href: "/access#join", variant: "amber" },
           { label: "Browse all events", href: "/events", variant: "dark" },
         ]}
       />

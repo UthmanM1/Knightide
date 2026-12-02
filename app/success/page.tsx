@@ -3,7 +3,10 @@ import SectionHeading from "@/components/SectionHeading";
 import { Pill } from "@/components/Bits";
 import { Check, Grid, Bolt, Calendar, Shield, Chat, Devices } from "@/components/icons";
 import { stripe } from "@/lib/stripe";
+import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { provisionCheckout } from "@/lib/membership";
 import { decryptKey } from "@/lib/keys";
 import { AutoRefresh, CopyKeyButton, ResendLinkButton } from "@/components/SuccessActions";
 
@@ -45,10 +48,14 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
   }
   // A free trial completes with "no_payment_required"; anything else unpaid means checkout wasn't finished.
   if (session.status !== "complete" || (session.payment_status !== "paid" && session.payment_status !== "no_payment_required")) {
-    return <Notice title="Payment not completed" body="Your checkout wasn't completed, so you haven't been charged. You can try again any time." cta={<Link href="/access#subscribe" className="btn-primary mt-6 inline-flex">Back to checkout</Link>} />;
+    return <Notice title="Payment not completed" body="Your checkout wasn't completed, so you haven't been charged. You can try again any time." cta={<Link href="/access#join" className="btn-primary mt-6 inline-flex">Back to plans</Link>} />;
   }
 
   const userId = session.metadata?.user_id;
+  // Confirm the subscription with Stripe right now rather than waiting for the webhook.
+  try { await provisionCheckout(session); } catch (e) { console.error("Success-page provisioning failed:", e); }
+  const { data: { user: signedIn } } = await createClient().auth.getUser();
+  if (signedIn && signedIn.id === userId) redirect("/welcome");
   const db = createAdminClient();
   const [{ data: sub }, { data: ent }, { data: keyRow }] = await Promise.all([
     db.from("subscriptions").select("plan_id, current_period_end, status").eq("user_id", userId ?? "").order("created_at", { ascending: false }).limit(1).maybeSingle(),

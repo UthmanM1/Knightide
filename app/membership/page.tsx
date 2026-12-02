@@ -15,9 +15,9 @@ const plans = [
       "Public training and event previews",
       "Safety, accessibility and device guides",
       "Create an account and save preferences",
-      "No protected training sessions",
+      "Starter XR sessions with the 3D trainer",
     ],
-    cta: "Start Explorer",
+    cta: "Join free",
     variant: "secondary" as const,
   },
   {
@@ -66,7 +66,7 @@ const faqs = [
   { q: "Are Human Trainer sessions included?", a: "Discovery and Communication are included in Complete. Appointments may have separate prices shown before booking." },
   ...(TRIAL_DAYS ? [{ q: "Is there a free trial?", a: `Yes. New members get ${TRIAL_DAYS} days free on Complete or Flex. You add a card at checkout but aren't charged until the trial ends, and Stripe emails you before then. Cancel any time during the trial from Membership and you won't pay anything. The trial is once per member.` }] : []),
   { q: "Can I change or cancel?", a: "Yes. Manage renewal or plan changes from the signed-in Membership destination. Access continues through the paid period." },
-  { q: "What happens after checkout?", a: "You receive confirmation, entitlements and a generated key, then verify your account, complete onboarding and enter Dashboard." },
+  { q: "What happens after I sign up?", a: "You get a one-time member key on screen and by email. Enter it to verify your account, complete a short setup, then go to your Dashboard. Explorer is free; Flex and Complete start with a free trial for new members." },
   { q: "Does XR work on every headset?", a: "No. Compatibility, sensor requirements and accessibility controls vary. Check Devices before purchase or setup." },
 ];
 
@@ -118,7 +118,7 @@ export default function MembershipPage() {
                   ))}
                 </ul>
                 <Link
-                  href="/access#subscribe"
+                  href={`/access?plan=${p.name.toLowerCase()}#join`}
                   className={`mt-6 inline-flex justify-center ${p.variant === "amber" ? "btn-amber" : "btn-secondary"} ${p.highlight ? "!border-ink-950" : ""}`}
                 >
                   {p.cta}
@@ -219,9 +219,9 @@ export default function MembershipPage() {
       <CTABand
         eyebrow="Start with confidence"
         title="Choose your Knightide membership"
-        description="Review the plan, pay securely and continue through Success → Verification → Onboarding → Dashboard."
+        description="Choose a plan, get your member key, verify, and continue to setup and your Dashboard."
         ctas={[
-          { label: "Subscribe securely", href: "/access#subscribe", variant: "amber" },
+          { label: "Join Knightide", href: "/access#join", variant: "amber" },
           { label: "Sign in", href: "/access", variant: "dark" },
         ]}
       />

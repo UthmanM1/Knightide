@@ -31,7 +31,7 @@ export default function AccountMenu() {
     return (
       <div className="flex items-center gap-5 text-sm font-semibold uppercase tracking-wide">
         <Link href="/access" className="text-lime-500 hover:text-lime-400">Sign in</Link>
-        <Link href="/access#subscribe" className="text-lime-500 hover:text-lime-400">Subscribe</Link>
+        <Link href="/access#join" className="text-lime-500 hover:text-lime-400">Join</Link>
       </div>
     );
   }
