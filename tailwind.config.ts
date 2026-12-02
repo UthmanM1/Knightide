@@ -5,32 +5,39 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Palette from the Knightide 3D design (artifact): near-black greens, electric lime.
         ink: {
-          950: "#07090a", // page background
-          900: "#0c100c", // deep section background
-          800: "#12160f", // card background
-          700: "#1a1f17", // card hover / border-adjacent
-          600: "#262c22", // borders
-          500: "#3a4133", // subtle borders / dividers
+          950: "#070a07", // page background (--bg)
+          900: "#0e130e", // deep surface (--s1)
+          800: "#141b14", // card surface (--s2)
+          700: "#1b251b", // raised surface (--s3)
+          600: "#253222", // borders (≈ lime line on dark)
+          500: "#34432f", // stronger borders / dividers
         },
         lime: {
-          DEFAULT: "#c8f31d",
-          400: "#d4f74c",
-          500: "#c8f31d",
-          600: "#aad916",
+          DEFAULT: "#c6ff2e",
+          400: "#d4ff5c",
+          500: "#c6ff2e",
+          600: "#9fe01a",
+          ink: "#0a1200",
         },
         amber: {
-          DEFAULT: "#d9a55a",
-          400: "#e3b877",
-          500: "#d9a55a",
-          600: "#c28f45",
+          DEFAULT: "#e0b95c",
+          400: "#ebca7c",
+          500: "#e0b95c",
+          600: "#c99f42",
+        },
+        cyan: {
+          DEFAULT: "#7fe8ff",
+          400: "#a3efff",
+          500: "#7fe8ff",
         },
         mist: {
-          100: "#f4f6f0",
-          300: "#c9d0c1",
-          400: "#a5ac9c",
-          500: "#828a78",
-          600: "#646b5c",
+          100: "#eef3e8", // text
+          300: "#c7cfc0",
+          400: "#9aa596", // muted text
+          500: "#7f8a7b",
+          600: "#626b5f",
         },
         danger: {
           bg: "#3a1414",
@@ -46,7 +53,18 @@ const config: Config = {
         widest2: "0.18em",
       },
       maxWidth: {
-        content: "1280px",
+        content: "1240px",
+      },
+      // Softer corners to match the 3D design (was 2px / 6px).
+      borderRadius: {
+        sm: "8px",
+        md: "12px",
+      },
+      borderColor: {
+        line: "rgba(198,255,46,.14)",
+      },
+      transitionTimingFunction: {
+        knight: "cubic-bezier(.2,.7,.2,1)",
       },
     },
   },

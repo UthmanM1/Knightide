@@ -10,10 +10,10 @@ export default function SectionHeading({
   align?: "left" | "center";
 }) {
   return (
-    <div className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}>
+    <div className={`reveal max-w-3xl ${align === "center" ? "mx-auto flex flex-col items-center text-center" : ""}`}>
       <span className="eyebrow">{eyebrow}</span>
-      <h2 className="mt-4 text-3xl sm:text-4xl">{title}</h2>
-      {description && <p className="mt-4 text-base text-mist-300">{description}</p>}
+      <h2 className="display-2 mt-5">{title}</h2>
+      {description && <p className={`lead mt-5 max-w-[36em] ${align === "center" ? "mx-auto" : ""}`}>{description}</p>}
     </div>
   );
 }

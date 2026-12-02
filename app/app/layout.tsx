@@ -23,7 +23,7 @@ export default async function MemberLayout({ children }: { children: React.React
           Your latest payment didn't go through. <Link href="/app/membership" className="font-semibold text-amber-400 underline">Update your payment method</Link> to keep your access.
         </div>
       )}
-      <div className="section-inner grid gap-8 px-6 py-10 sm:px-10 lg:grid-cols-[220px_1fr] lg:px-16">
+      <div className="wrap grid gap-8 py-10 lg:grid-cols-[220px_1fr]">
         <Sidebar isCoach={!!coach || !!application} isAdmin={isAdmin(user)} />
         <div className="min-w-0">{children}</div>
       </div>

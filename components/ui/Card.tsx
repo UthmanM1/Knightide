@@ -6,7 +6,7 @@ export default function Card({
   className?: string;
 }) {
   return (
-    <div className={`rounded-md border border-ink-600 bg-ink-800 p-6 ${className}`}>
+    <div className={`card ${className}`}>
       {children}
     </div>
   );
