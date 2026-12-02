@@ -16,7 +16,9 @@ export const metadata: Metadata = {
   description:
     "Knightide brings qualified Human Trainer coaching, transparent AI Trainer assistance, immersive events and connected progress into one safety-first membership.",
   applicationName: "Knightide",
-  appleWebApp: { capable: true, title: "Knightide", statusBarStyle: "black-translucent" },
+  // Not "capable": the iPhone/iPad app isn't released yet, so Home Screen icons open in Safari.
+  appleWebApp: { capable: false, title: "Knightide", statusBarStyle: "black-translucent" },
+  manifest: "/manifest.webmanifest",
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };
 
