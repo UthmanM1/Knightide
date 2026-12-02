@@ -13,7 +13,7 @@ const strings = (v: unknown, max = 12) =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").slice(0, max).map((x) => x.slice(0, 60)) : [];
 
 export async function GET() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
   const db = createAdminClient();
   const [{ data: profile }, { data: prefs }] = await Promise.all([
@@ -34,7 +34,7 @@ export async function GET() {
 
 // POST { step, disciplines?, experience?, schedule?, accessNeeds?, devices?, complete? }
 export async function POST(request: Request) {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
   const b = await request.json().catch(() => ({}));
   const db = createAdminClient();

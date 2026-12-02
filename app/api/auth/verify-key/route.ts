@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   const { key } = await request.json().catch(() => ({}));
   if (!key || typeof key !== "string") return NextResponse.json({ error: "Enter your key" }, { status: 400 });
 
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in first, then enter your key." }, { status: 401 });
   if (!(await rateLimit(`vk:${user.id}`, 30, 3600))) {
     return NextResponse.json({ error: "Too many attempts. Please try again later." }, { status: 429 });

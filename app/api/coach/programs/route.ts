@@ -5,7 +5,7 @@ import { parseProgram } from "@/lib/xr/validateProgram";
 
 // POST: create a session (programme). Coaches only; RLS enforces ownership too.
 export async function POST(request: Request) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user || !(await getCoach(supabase, user))) return NextResponse.json({ error: "Coach access required" }, { status: 403 });
   const parsed = parseProgram(await request.json().catch(() => ({})));

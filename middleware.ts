@@ -8,8 +8,23 @@ import { NextResponse, type NextRequest } from "next/server";
 //   Explorer (free)   -> paid-only areas redirect to Membership with an upgrade prompt
 const PAID_ONLY = ["/app/training", "/app/events", "/app/communication"];
 
+// Cross-site request protection for the API: a state-changing request that says it came from
+// another website is refused. (Stripe's webhook and email one-click unsubscribe carry no
+// browser Origin and are verified by signature or token instead.)
+const ORIGIN_EXEMPT = ["/api/stripe/webhook", "/api/outreach/unsubscribe"];
+function crossSite(request: NextRequest) {
+  if (["GET", "HEAD", "OPTIONS"].includes(request.method)) return false;
+  if (ORIGIN_EXEMPT.some((p) => request.nextUrl.pathname.startsWith(p))) return false;
+  const origin = request.headers.get("origin");
+  if (!origin) return request.headers.get("sec-fetch-site") === "cross-site";
+  try { return new URL(origin).host !== request.headers.get("host"); } catch { return true; }
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname.startsWith("/api/")) {
+    return crossSite(request) ? NextResponse.json({ error: "Cross-site request refused" }, { status: 403 }) : NextResponse.next();
+  }
   const response = NextResponse.next();
 
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
@@ -58,4 +73,4 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/app/:path*", "/onboarding", "/verify"] };
+export const config = { matcher: ["/app/:path*", "/onboarding", "/verify", "/api/:path*"] };

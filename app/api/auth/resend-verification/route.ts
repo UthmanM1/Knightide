@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const { session_id } = await request.json().catch(() => ({}));
   const db = createAdminClient();
 
-  let userId: string | null = (await createClient().auth.getUser()).data.user?.id ?? null;
+  let userId: string | null = (await (await createClient()).auth.getUser()).data.user?.id ?? null;
   if (!userId && typeof session_id === "string") {
     try {
       const s = await stripe.checkout.sessions.retrieve(session_id);

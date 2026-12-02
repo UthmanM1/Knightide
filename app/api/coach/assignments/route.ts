@@ -4,7 +4,7 @@ import { getCoach } from "@/lib/coach";
 
 // POST { clientId, programId, note? } - assign one of your sessions to an active client.
 export async function POST(request: Request) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user || !(await getCoach(supabase, user))) return NextResponse.json({ error: "Coach access required" }, { status: 403 });
   const { clientId, programId, note } = await request.json().catch(() => ({}));

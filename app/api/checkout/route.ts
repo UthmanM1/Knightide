@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Too many attempts. Please try again later." }, { status: 429 });
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const db = createAdminClient();
   let { data: { user } } = await supabase.auth.getUser();
 

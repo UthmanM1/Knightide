@@ -33,8 +33,9 @@ const requirements = [
   { title: "18 or over", body: "And able to coach in English or another language you list." },
 ];
 
-export default async function TrainersPage({ searchParams }: { searchParams: { cancelled?: string } }) {
-  const supabase = createClient();
+export default async function TrainersPage({ searchParams: searchParamsPromise }: { searchParams: Promise<{ cancelled?: string }> }) {
+  const searchParams = await searchParamsPromise;
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const { data: app } = user
     ? await supabase.from("trainer_applications").select("status, full_name").eq("user_id", user.id).maybeSingle()

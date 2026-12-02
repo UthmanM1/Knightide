@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/site";
 
 // Opens the Stripe Customer Portal (change plan, update card, turn off renewal, receipts).
 export async function POST() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
   const { data: sub } = await supabase.from("subscriptions").select("stripe_customer_id").order("created_at", { ascending: false }).limit(1).maybeSingle();

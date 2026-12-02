@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 
 // Downloads everything we hold about the signed-in user (RLS limits every query to their own rows).
 export async function GET() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
 

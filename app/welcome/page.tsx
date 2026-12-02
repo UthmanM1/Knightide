@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 // Step 2 of joining, for every plan: show the one-time member key and verify it right here.
 export default async function WelcomePage() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!user) redirect("/access?next=/welcome");
 
   const db = createAdminClient();

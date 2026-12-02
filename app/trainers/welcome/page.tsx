@@ -7,7 +7,8 @@ export const dynamic = "force-dynamic";
 
 // Stripe returns trainers here after paying. We confirm the payment directly with Stripe,
 // so the application is submitted even if the webhook is late.
-export default async function TrainerWelcome({ searchParams }: { searchParams: { session_id?: string } }) {
+export default async function TrainerWelcome({ searchParams: searchParamsPromise }: { searchParams: Promise<{ session_id?: string }> }) {
+  const searchParams = await searchParamsPromise;
   let result: Awaited<ReturnType<typeof provisionTrainerCheckout>> = null;
   if (searchParams.session_id?.startsWith("cs_")) {
     result = await provisionTrainerCheckout(searchParams.session_id).catch((e) => { console.error("Trainer provisioning failed:", e); return null; });

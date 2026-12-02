@@ -39,7 +39,7 @@ export async function POST(request: Request) {
   if (!insured) return NextResponse.json({ error: "Knightide trainers need professional liability insurance" }, { status: 400 });
   if (body.agree !== true) return NextResponse.json({ error: "Please accept the trainer terms" }, { status: 400 });
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const db = createAdminClient();
   let { data: { user } } = await supabase.auth.getUser();
 

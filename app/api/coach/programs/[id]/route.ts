@@ -4,14 +4,15 @@ import { getCoach } from "@/lib/coach";
 import { parseProgram } from "@/lib/xr/validateProgram";
 
 async function coachOrNull() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user || !(await getCoach(supabase, user))) return null;
   return { supabase, user };
 }
 
 // PUT: update a session you own.
-export async function PUT(request: Request, { params }: { params: { id: string } }) {
+export async function PUT(request: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   const c = await coachOrNull();
   if (!c) return NextResponse.json({ error: "Coach access required" }, { status: 403 });
   const parsed = parseProgram(await request.json().catch(() => ({})));
@@ -23,7 +24,8 @@ export async function PUT(request: Request, { params }: { params: { id: string }
 }
 
 // DELETE: archive a session (clients keep their history).
-export async function DELETE(_request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_request: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   const c = await coachOrNull();
   if (!c) return NextResponse.json({ error: "Coach access required" }, { status: 403 });
   const { error } = await c.supabase.from("xr_programs").update({ is_archived: true }).eq("id", params.id).eq("coach_id", c.user.id);

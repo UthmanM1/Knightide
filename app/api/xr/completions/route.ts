@@ -11,7 +11,7 @@ const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice
 // POST a finished session. Only aggregates are accepted: counts, timings and the member's check-in.
 export async function POST(request: Request) {
   const b = await request.json().catch(() => ({}));
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
 

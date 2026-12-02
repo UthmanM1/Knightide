@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 export async function POST(request: Request) {
   const { guidance } = await request.json().catch(() => ({}));
   if (!["human", "ai", "mixed"].includes(guidance)) return NextResponse.json({ error: "Invalid choice" }, { status: 400 });
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
   const { error } = await supabase.from("profiles").update({ guidance_mode: guidance }).eq("id", user.id);

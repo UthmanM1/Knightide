@@ -10,7 +10,8 @@ const EXPLORER_SESSIONS = ["first-steps", "boxing-basics", "shuttertack-prep", "
 
 const GUIDANCE: Guidance[] = ["human", "ai", "mixed"];
 
-export default async function XRSessions({ searchParams }: { searchParams: { session?: string; guidance?: string } }) {
+export default async function XRSessions({ searchParams: searchParamsPromise }: { searchParams: Promise<{ session?: string; guidance?: string }> }) {
+  const searchParams = await searchParamsPromise;
   const { supabase, user } = await getMember();
 
   // These tables come from supabase/migration-003-coaching.sql; until it's run, fall back to starters only.
