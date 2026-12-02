@@ -5,6 +5,7 @@ import Media from "@/components/Media";
 import CTABand from "@/components/CTABand";
 import { Checklist, Pill } from "@/components/Bits";
 import { events } from "@/lib/events";
+import { WaitlistForm } from "@/components/app/Actions";
 
 export default function EventsPage() {
   return (
@@ -12,69 +13,58 @@ export default function EventsPage() {
       <PageHero
         eyebrow="Events"
         title="Feel the energy, your way"
-        description="Discover boxing, MMA, Taekwondo and wider physical-training events. Join in person, watch live, catch the replay and participate through moderated member chat."
-        meta="Tickets · Broadcast · Replay · Captions · Accessibility"
+        description="Boxing, MMA, grappling and Taekwondo events you can join in person, watch live or catch on replay, with captions and moderated member chat. Our first events are being planned now."
+        meta="Coming soon · Members hear first"
         ctas={[
-          { label: "Browse events", href: "#calendar" },
+          { label: "Get notified", href: "#calendar" },
           { label: "Member event access", href: "/access", variant: "secondary" },
         ]}
         mediaLabel="Arena crowd and boxing ring"
         badge="Built for real movement"
       />
 
-      <section id="calendar" className="section border-t border-ink-800">
+      <section id="calendar" className="section scroll-mt-28 border-t border-ink-800">
         <div className="section-inner">
-          <SectionHeading
-            eyebrow="Upcoming"
-            title="Four disciplines. One accessible calendar."
-            description="Every listing states venue, broadcast format, ticket terms, accessibility, replay window and member entitlement."
-          />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {events.map((e) => (
-              <div key={e.slug} className="card">
-                <Media label={e.title} ratio="aspect-[16/9]" className="mb-4" />
-                <div className="flex flex-wrap gap-2">
-                  {e.tags.map((t) => <Pill key={t}>{t}</Pill>)}
-                </div>
-                <h3 className="mt-3 font-display text-xl uppercase">{e.title}</h3>
-                <div className="mt-1 text-xs font-semibold text-amber-500">{e.date}</div>
-                <p className="mt-2 text-sm text-mist-400">{e.body}</p>
-                <Link href={`/events/${e.slug}`} className="mt-3 inline-block text-sm font-semibold text-lime-500 hover:text-lime-400">View event &rarr;</Link>
+          {events.length ? (
+            <>
+              <SectionHeading eyebrow="Upcoming" title="Upcoming events" description="Every listing states venue, broadcast format, ticket terms, accessibility, replay window and member entitlement." />
+              <div className="mt-10 grid gap-6 sm:grid-cols-2">
+                {events.map((e) => (
+                  <div key={e.slug} className="card">
+                    <Media label={e.title} ratio="aspect-[16/9]" className="mb-4" />
+                    <div className="flex flex-wrap gap-2">{e.tags.map((t) => <Pill key={t}>{t}</Pill>)}</div>
+                    <h3 className="mt-3 font-display text-xl uppercase">{e.title}</h3>
+                    <div className="mt-1 text-xs font-semibold text-amber-500">{e.date}</div>
+                    <p className="mt-2 text-sm text-mist-400">{e.body}</p>
+                    <Link href={`/events/${e.slug}`} className="mt-3 inline-block text-sm font-semibold text-lime-500 hover:text-lime-400">View event &rarr;</Link>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section border-t border-ink-800">
-        <div className="section-inner grid gap-10 lg:grid-cols-[1.2fr_1fr]">
-          <Media label="Boxer ring walk under lights" ratio="aspect-[4/3]" />
-          <div className="card border-amber-500/60">
-            <Pill>Featured &middot; Precision Night</Pill>
-            <h2 className="mt-3 font-display text-3xl">Technical boxing, live and in detail</h2>
-            <p className="mt-3 text-sm text-mist-400">
-              Saturday 18 October &middot; 19:30. Join at the venue or watch the captioned
-              broadcast. Replay available to eligible members for 30 days.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Pill>Arena &middot; 224</Pill>
-              <Pill>Broadcast &middot; 18</Pill>
-              <Pill>Member replay included</Pill>
+            </>
+          ) : (
+            <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+              <Media label="Boxer ring walk under lights" ratio="aspect-[4/3]" />
+              <div className="card border-amber-500/60">
+                <Pill>Coming soon</Pill>
+                <h2 className="mt-3 font-display text-3xl">Our first events are on the way</h2>
+                <p className="mt-3 text-sm text-mist-400">
+                  We&apos;re planning Knightide&apos;s first boxing, MMA, grappling and Taekwondo events, in person in
+                  Greater Manchester and broadcast with captions. Leave your email and we&apos;ll tell you as soon as tickets open.
+                </p>
+                <div className="mt-5"><WaitlistForm source="events" button="Notify me" /></div>
+                <p className="mt-3 text-xs text-mist-500">We&apos;ll only email you about Knightide events. Unsubscribe any time.</p>
+              </div>
             </div>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/events/precision-night" className="btn-primary">View event</Link>
-              <Link href="/events/precision-night#accessibility" className="btn-secondary">Accessibility guide</Link>
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
       <section className="section border-t border-ink-800">
         <div className="section-inner">
           <SectionHeading
-            eyebrow="Watch and participate"
+            eyebrow="What to expect"
             title="Access is part of the event"
-            description="Details are published before checkout so you can choose the format that works for you."
+            description="When events launch, details will be published before checkout so you can choose the format that works for you."
           />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -117,23 +107,13 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <section className="section border-t border-ink-800">
-        <div className="section-inner">
-          <SectionHeading
-            eyebrow="After sign in"
-            title="Your event access stays together"
-            description="The signed-in Events destination holds tickets, joining links, calendar actions, broadcast state, replay windows and support. Notifications can be adjusted separately."
-          />
-        </div>
-      </section>
-
       <CTABand
-        eyebrow="Live, replay or in the room"
-        title="Choose your next Knightide event"
-        description="Subscribe for eligible member access, then continue through Success, Verification and Onboarding to the signed-in Events destination."
+        eyebrow="Train now, watch soon"
+        title="Start training while we plan the first events"
+        description="Join free and try every starter session with the 3D trainer and AI Trainer today. Members hear about events first."
         ctas={[
-          { label: "Subscribe for access", href: "/access#join", variant: "amber" },
-          { label: "Browse tickets", href: "#calendar", variant: "dark" },
+          { label: "Join free", href: "/access#join", variant: "amber" },
+          { label: "Get notified about events", href: "#calendar", variant: "dark" },
         ]}
       />
     </>

@@ -42,16 +42,16 @@ export default async function MembershipPage({ searchParams }: { searchParams: {
           )}
           <div className="eyebrow">Current plan</div>
           <h2 className="mt-1 font-display text-2xl">Explorer (free)</h2>
-          <p className="mt-2 text-sm text-mist-300">Upgrade for the full training library, every XR session, events{TRIAL_DAYS ? ` and more. New members get ${TRIAL_DAYS} days free` : ""}.</p>
+          <p className="mt-2 text-sm text-mist-300">Upgrade for every XR session across all disciplines{TRIAL_DAYS ? ` and more. New members get ${TRIAL_DAYS} days free` : ""}.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div className="rounded-sm border border-ink-600 p-4">
               <div className="font-display text-xl uppercase">Flex <span className="text-amber-500">£12/mo</span></div>
-              <p className="mt-1 text-xs text-mist-400">Training library, two active plans, core AI Trainer, events.</p>
+              <p className="mt-1 text-xs text-mist-400">Every XR session and discipline, AI Trainer rep counting, session history.</p>
               <div className="mt-3"><UpgradeButton planId="flex" label={TRIAL_DAYS ? `Try Flex free for ${TRIAL_DAYS} days` : "Choose Flex"} className="btn-secondary" /></div>
             </div>
             <div className="rounded-sm border border-lime-500/60 p-4">
               <div className="font-display text-xl uppercase">Complete <span className="text-amber-500">£29/mo</span></div>
-              <p className="mt-1 text-xs text-mist-400">Everything in Flex, Human Trainers, Communication, broadcasts and replays.</p>
+              <p className="mt-1 text-xs text-mist-400">Everything in Flex, plus Human Trainers and messaging (rolling out) and events (coming soon).</p>
               <div className="mt-3"><UpgradeButton planId="complete" label={TRIAL_DAYS ? `Try Complete free for ${TRIAL_DAYS} days` : "Choose Complete"} /></div>
             </div>
           </div>

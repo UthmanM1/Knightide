@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { isEmail } from "@/lib/site";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
-const SOURCES = ["desktop_download", "xr_download", "ai_trainer", "home"];
+const SOURCES = ["desktop_download", "xr_download", "ai_trainer", "home", "events"];
 
 // POST { email, source, os? } — public waitlist capture.
 export async function POST(request: Request) {

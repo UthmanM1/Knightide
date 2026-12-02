@@ -237,10 +237,10 @@ export default function HomePage() {
               <span className="eyebrow">Events</span>
               <h2 className="mt-4 text-3xl sm:text-4xl">Feel the energy, your way</h2>
               <p className="mt-4 text-sm text-mist-300">
-                Tickets, member access, broadcast and replay across boxing, MMA, Taekwondo and
-                physical-training showcases, with captions and moderated chat.
+                Live events, broadcasts and replays across boxing, MMA, grappling and Taekwondo
+                are coming soon, with captions and moderated chat. Members hear first.
               </p>
-              <Link href="/events" className="btn-primary mt-5 inline-flex">Browse events</Link>
+              <Link href="/events" className="btn-primary mt-5 inline-flex">Get notified</Link>
             </div>
           </div>
           <div className="card border-amber-500/60">
@@ -250,11 +250,11 @@ export default function HomePage() {
             </div>
             <Checklist
               items={[
-                { title: "Training plans and member Dashboard" },
-                { title: "AI Trainer demonstrations" },
-                { title: "Human Trainer discovery and messaging" },
-                { title: "Selected event access and replays" },
-                { title: "Desktop, mobile, tablet and supported XR" },
+                { title: "Every XR session with the AI Trainer" },
+                { title: "Camera rep counting and hold timing" },
+                { title: "Verified Human Trainers (rolling out now)" },
+                { title: "Event broadcasts and replays (coming soon)" },
+                { title: "Any browser and supported VR/AR headsets" },
               ]}
             />
             <Link href="/membership" className="btn-amber mt-6 inline-flex">Compare plans</Link>
@@ -271,7 +271,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Communication"
             title="Every conversation, one place"
-            description="Message a Human Trainer, receive event notices and control which reminders reach you. Moderation tools and reporting remain easy to find."
+            description="Message your Human Trainer, get event notices and control which reminders reach you, with moderation and reporting easy to find. Rolling out with our first verified trainers. Example conversation shown."
           />
           <div className="mt-10 grid gap-4 overflow-hidden rounded-md border border-ink-600 lg:grid-cols-[280px_1fr]">
             <div className="border-b border-ink-700 bg-ink-900 p-4 lg:border-b-0 lg:border-r">
@@ -285,7 +285,7 @@ export default function HomePage() {
               <div className="mt-3 flex items-center gap-3 p-3">
                 <User className="h-6 w-6 rounded-full bg-ink-700 p-1 text-mist-400" />
                 <div>
-                  <div className="text-sm text-mist-300">Precision Night &middot; Event</div>
+                  <div className="text-sm text-mist-300">Event updates</div>
                   <div className="text-xs text-mist-500">New update available</div>
                 </div>
               </div>

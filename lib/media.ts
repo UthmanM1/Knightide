@@ -36,4 +36,5 @@ export const mediaMap: Record<string, string> = {
   "Athlete pausing to hydrate": "safety-pause",
   "Adaptive strength training session": "accessibility-hero",
   "Trainer assisting wheelchair user": "accessibility-adaptive",
+  "A coach building an XR session for a client": "human-coaching",
 };
