@@ -118,3 +118,9 @@ create policy "xr_completions: coach reads clients" on public.xr_completions for
 create policy "profiles: coach reads clients" on public.profiles for select using (
   public.is_coach() and public.is_active_client_of(auth.uid(), id)
 );
+
+-- Helpers are used by RLS policies for signed-in users only.
+revoke execute on function public.is_coach() from public, anon;
+revoke execute on function public.is_active_client_of(uuid, uuid) from public, anon;
+grant execute on function public.is_coach() to authenticated;
+grant execute on function public.is_active_client_of(uuid, uuid) to authenticated;

@@ -13,6 +13,7 @@ create or replace function public.has_role(role text)
 returns boolean
 language sql
 stable
+set search_path = public
 as $$
   select coalesce(
     (auth.jwt() -> 'app_metadata' -> 'roles') ? role,
@@ -70,6 +71,12 @@ create table public.plans (
 alter table public.plans enable row level security;
 create policy "plans: public read active" on public.plans for select using (is_active);
 create policy "plans: admin write" on public.plans for all using (public.has_role('admin'));
+-- Plan ids the Stripe webhook writes (entitlements/subscriptions reference these).
+insert into public.plans (id, name, price_gbp, billing_period, sort_order) values
+  ('explorer', 'Explorer', null, null, 0),
+  ('complete', 'Complete', 29, 'month', 1),
+  ('flex', 'Flex', 12, 'month', 2)
+on conflict (id) do nothing;
 
 -- ── subscriptions & entitlements (Stripe webhook is the only writer) ──────
 create table public.subscriptions (
