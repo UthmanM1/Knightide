@@ -9,7 +9,7 @@ type PlanId = "explorer" | "flex" | "complete";
 const PLANS: { id: PlanId; name: string; price: string; amount: string; blurb: string; features: string[] }[] = [
   { id: "explorer", name: "Explorer", price: "Free", amount: "£0", blurb: "Try Knightide with a free member account.", features: ["Member dashboard and settings", "Starter XR sessions with the 3D trainer and AI Trainer", "Devices, safety and accessibility tools"] },
   { id: "flex", name: "Flex", price: "£12 / month", amount: "£12", blurb: "Guided fundamentals.", features: ["Everything in Explorer", "Every XR session, in every discipline", "AI Trainer camera rep counting and hold timing", "Session history and check-ins"] },
-  { id: "complete", name: "Complete", price: "£29 / month", amount: "£29", blurb: "The full connected membership.", features: ["Everything in Flex", "Verified Human Trainers and messaging (rolling out now)", "Event broadcasts and replays (coming soon)", "Any browser and supported VR/AR headsets"] },
+  { id: "complete", name: "Complete", price: "£29 / month", amount: "£29", blurb: "The full connected membership.", features: ["Everything in Flex", "Work with a verified Human Trainer", "Trainer-assigned sessions, check-ins and results", "First access to Knightide events"] },
 ];
 
 const input = "w-full rounded-sm border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-mist-100 placeholder:text-mist-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-500";

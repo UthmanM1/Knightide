@@ -197,7 +197,7 @@ export default function HomePage() {
             <h2 className="display-2 mt-5">Qualified coaching, live and accountable</h2>
             <p className="lead mt-5 max-w-[36em]">
               Verified coaches set your sessions, see how they went and adjust your plan. Every
-              trainer's qualifications are checked first. Rolling out now as our first trainers are approved.
+              trainer's qualifications and insurance are checked before they coach.
             </p>
             <Checklist
               items={[
@@ -285,8 +285,8 @@ export default function HomePage() {
             <span className="eyebrow">Events</span>
             <h2 className="display-2 mt-5">Feel the energy, your way</h2>
             <p className="lead mt-5 max-w-[36em]">
-              Live events, broadcasts and replays across boxing, MMA, grappling and Taekwondo
-              are coming soon, with captions and moderated chat. Members hear first.
+              Boxing, MMA, grappling and Taekwondo events you can join in person, watch live or
+              catch on replay, with captions and moderated chat. Members get first access.
             </p>
             <Media label="Live event crowd" ratio="aspect-[16/9]" className="mt-8" />
             <div className="mt-8">
@@ -302,8 +302,8 @@ export default function HomePage() {
               items={[
                 { title: "Every XR session with the AI Trainer" },
                 { title: "Camera rep counting and hold timing" },
-                { title: "Verified Human Trainers (rolling out now)" },
-                { title: "Event broadcasts and replays (coming soon)" },
+                { title: "Work with a verified Human Trainer" },
+                { title: "First access to Knightide events" },
                 { title: "Any browser and supported VR/AR headsets" },
               ]}
             />
@@ -324,7 +324,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Communication"
             title="Every conversation, one place"
-            description="Message your Human Trainer, get event notices and control which reminders reach you, with moderation and reporting easy to find. Rolling out with our first verified trainers. Example conversation shown."
+            description="Message your Human Trainer, get event notices and control which reminders reach you, with moderation and reporting easy to find. Example conversation shown."
           />
           <div className="reveal mt-12 grid overflow-hidden rounded-[18px] border border-line shadow-[0_60px_100px_-50px_#000] [background:linear-gradient(160deg,var(--s2),var(--s1))] lg:grid-cols-[300px_1fr]">
             <div className="border-b border-line p-4 lg:border-b-0 lg:border-r">
@@ -370,7 +370,7 @@ export default function HomePage() {
             <h2 className="display-2 mt-5">Move between screens, not between plans</h2>
             <p className="lead mt-5 max-w-[36em]">
               Train in any browser on your phone, tablet or computer, install the desktop app,
-              and connect supported VR/AR/XR headsets. Phone and tablet apps are coming soon.
+              and connect supported VR/AR/XR headsets. You decide what synchronizes.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <Pill>Desktop</Pill>
