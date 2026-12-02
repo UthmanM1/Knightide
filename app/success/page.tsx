@@ -116,10 +116,10 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
               ) : amount && <span className="font-display text-2xl text-amber-500">{amount} / mo</span>}
             </div>
             <ul className="mt-4 space-y-2 text-sm text-mist-300">
-              <li>✓ Dashboard and synchronized progress</li>
-              <li>✓ Training plans and AI Trainer demonstrations</li>
-              <li>✓ Human Trainer discovery and Communication</li>
-              <li>✓ Selected event broadcasts and replays</li>
+              <li>✓ Every XR session with the AI Trainer</li>
+              <li>✓ Camera rep counting and hold timing</li>
+              <li>✓ Session history and check-ins</li>
+              <li>✓ Human Trainers and events as they roll out</li>
             </ul>
             <p className="mt-4 text-xs text-mist-500">
               {trialing && renews ? <>Your free trial ends on {renews}, when your first payment is taken. Cancel before then from Membership and you won&apos;t be charged. </> : renews ? <>Renews on {renews}. </> : null}Human Trainer appointments and ticketed events may be additional. Manage renewal in Membership.

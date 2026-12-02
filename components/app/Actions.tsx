@@ -132,7 +132,7 @@ export function DevicesManager({ userId, devices }: { userId: string; devices: {
   );
 }
 
-export function WaitlistForm({ source, withOs = false, button = "Join the waitlist" }: { source: "desktop_download" | "xr_download" | "ai_trainer" | "home"; withOs?: boolean; button?: string }) {
+export function WaitlistForm({ source, withOs = false, button = "Join the waitlist" }: { source: "desktop_download" | "xr_download" | "ai_trainer" | "home" | "events"; withOs?: boolean; button?: string }) {
   const [email, setEmail] = useState("");
   const [os, setOs] = useState("Windows");
   const [website, setWebsite] = useState("");
