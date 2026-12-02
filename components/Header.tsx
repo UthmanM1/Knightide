@@ -15,6 +15,7 @@ const primaryNav = [
 ];
 
 const utilityNav = [
+  { label: "For trainers", href: "/trainers" },
   { label: "About", href: "/about" },
   { label: "Safety", href: "/safety" },
   { label: "Accessibility", href: "/accessibility" },

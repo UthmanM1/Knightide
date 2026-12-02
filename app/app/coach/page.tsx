@@ -4,6 +4,8 @@ import { InviteForm } from "@/components/coach/Actions";
 import { getMember, fmtDate } from "@/lib/member";
 import { getCoach } from "@/lib/coach";
 import { DISCIPLINE_LABEL } from "@/lib/xr/library";
+import { TRAINER_PRICE_LABEL } from "@/lib/trainer-plan";
+import { TrainerBillingButton } from "@/components/trainers/TrainerActions";
 
 export const metadata = { title: "Coach | Knightide" };
 
@@ -12,31 +14,54 @@ export default async function CoachHome() {
   const coach = await getCoach(supabase, user);
 
   if (!coach) {
+    const { data: app } = await supabase
+      .from("trainer_applications")
+      .select("status, review_note, subscription_status, current_period_end, cancel_at_period_end, created_at")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    const live = ["active", "trialing", "past_due"].includes(app?.subscription_status ?? "");
+    const status = !app ? "none" : app.status === "approved" && !live ? "lapsed" : app.status;
+    const copy: Record<string, { title: string; body: string }> = {
+      none: { title: "Coach on Knightide", body: `Verified Human Trainers can build XR and screen sessions with the 3D trainer and AI tracking, invite clients and see their results. ${TRAINER_PRICE_LABEL}, cancel any time.` },
+      pending_payment: { title: "Finish your application", body: "Your details are saved, but your subscription payment wasn't completed, so we haven't received your application yet." },
+      submitted: { title: "Application under review", body: "Thanks. We're checking your qualifications and insurance, usually within 2 working days. We'll email you as soon as your coach tools are open." },
+      rejected: { title: "Application not approved", body: "We weren't able to verify your application. Your subscription was cancelled and your payment refunded. You can apply again with updated details." },
+      lapsed: { title: "Subscription ended", body: "You're a verified trainer, but your trainer subscription isn't active, so coach tools are paused. Restart it to pick up where you left off." },
+    };
+    const c = copy[status] ?? copy.none;
     return (
       <>
         <PageTitle title="Coach tools" description="Build sessions, manage clients and see how their training is going." />
         <div className="card max-w-2xl">
-          <h2 className="font-display text-xl uppercase">For verified Human Trainers</h2>
-          <p className="mt-2 text-sm text-mist-300">
-            Coach tools open once your trainer profile and qualifications have been verified by the Knightide team.
-            Verified trainers can build XR and screen sessions with the 3D trainer and AI tracking, invite clients and see their results.
-          </p>
-          <Link href="/support" className="btn-primary mt-4 inline-flex">Apply to coach on Knightide</Link>
+          {app && <div className="text-xs font-semibold uppercase tracking-widest2 text-amber-500">Applied {fmtDate(app.created_at)}</div>}
+          <h2 className="mt-1 font-display text-xl uppercase">{c.title}</h2>
+          <p className="mt-2 text-sm text-mist-300">{c.body}</p>
+          {app?.review_note && (status === "rejected" || status === "submitted") && <p className="mt-3 rounded-sm bg-ink-900 px-3 py-2 text-sm text-mist-100">{app.review_note}</p>}
+          {app?.cancel_at_period_end && live && app.current_period_end && <p className="mt-3 text-sm text-amber-400">Your subscription ends on {fmtDate(app.current_period_end)}.</p>}
+          <div className="mt-5 flex flex-wrap gap-3">
+            {(status === "none" || status === "pending_payment" || status === "rejected") && (
+              <Link href="/trainers#apply" className="btn-primary">{status === "none" ? "Apply to coach" : status === "rejected" ? "Apply again" : "Complete payment"}</Link>
+            )}
+            {status === "lapsed" && <Link href="/trainers#apply" className="btn-primary">Restart subscription</Link>}
+            {app && live && <TrainerBillingButton />}
+          </div>
         </div>
       </>
     );
   }
 
-  const [programs, clients, recent] = await Promise.all([
+  const [programs, clients, recent, billing] = await Promise.all([
     supabase.from("xr_programs").select("id, title, discipline, level, steps, updated_at").eq("coach_id", user.id).eq("is_archived", false).order("updated_at", { ascending: false }),
     supabase.from("coach_clients").select("id, client_id, invite_email, status, created_at, accepted_at").eq("coach_id", user.id).neq("status", "ended").order("created_at", { ascending: false }),
     supabase.from("xr_completions").select("id, user_id, title, guidance, rpe, pain, steps_completed, steps_total, created_at").order("created_at", { ascending: false }).limit(10),
+    supabase.from("trainer_applications").select("stripe_customer_id").eq("user_id", user.id).maybeSingle(),
   ]);
   const emailFor = new Map((clients.data ?? []).filter((c) => c.client_id).map((c) => [c.client_id as string, c.invite_email]));
 
   return (
     <>
       <PageTitle title={`Coach · ${coach.full_name}`} description="Build sessions, manage clients and see how their training is going." />
+      {billing.data?.stripe_customer_id && <div className="-mt-2 mb-6"><TrainerBillingButton className="text-xs font-semibold text-mist-400 underline hover:text-mist-100" label="Manage trainer subscription" /></div>}
 
       <section className="mb-10">
         <div className="flex flex-wrap items-baseline justify-between gap-3">

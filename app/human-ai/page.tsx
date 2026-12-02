@@ -73,6 +73,9 @@ export default function HumanAiPage() {
                 { title: "Accountable follow-up", body: "Message, report, reschedule or review notes from Communication." },
               ]}
             />
+            <p className="mt-6 text-sm text-mist-400">
+              Are you a qualified coach? <Link href="/trainers" className="font-semibold text-lime-500 hover:text-lime-400">Coach on Knightide</Link> from £19 a month.
+            </p>
           </div>
         </div>
       </section>
