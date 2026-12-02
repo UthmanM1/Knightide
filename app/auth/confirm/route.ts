@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
 
   if (!tokenHash || (type !== "magiclink" && type !== "recovery")) return fail;
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
   if (error) return fail;
 

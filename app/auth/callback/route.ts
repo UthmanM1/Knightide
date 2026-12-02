@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   const fail = NextResponse.redirect(new URL("/access?error=oauth", request.url));
   if (!code) return fail;
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase.auth.exchangeCodeForSession(code);
   if (error) return fail;
 

@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Member area | Knightide", robots: { index: false, follow: false } };
 
 export default async function MemberLayout({ children }: { children: React.ReactNode }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const [{ data: prefs }, { data: sub }, { data: coach }, { data: application }] = await Promise.all([
     supabase.from("accessibility_prefs").select("reduced_motion, high_contrast").eq("user_id", user?.id ?? "").maybeSingle(),

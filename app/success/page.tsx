@@ -35,7 +35,8 @@ function Notice({ title, body, cta }: { title: string; body: string; cta?: React
   );
 }
 
-export default async function SuccessPage({ searchParams }: { searchParams: { session_id?: string } }) {
+export default async function SuccessPage({ searchParams: searchParamsPromise }: { searchParams: Promise<{ session_id?: string }> }) {
+  const searchParams = await searchParamsPromise;
   const sessionId = searchParams.session_id;
   const home = <Link href="/membership" className="btn-primary mt-6 inline-flex">View membership options</Link>;
   if (!sessionId) return <Notice title="Nothing to show yet" body="This page appears after a successful checkout." cta={home} />;
@@ -54,7 +55,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
   const userId = session.metadata?.user_id;
   // Confirm the subscription with Stripe right now rather than waiting for the webhook.
   try { await provisionCheckout(session); } catch (e) { console.error("Success-page provisioning failed:", e); }
-  const { data: { user: signedIn } } = await createClient().auth.getUser();
+  const { data: { user: signedIn } } = await (await createClient()).auth.getUser();
   if (signedIn && signedIn.id === userId) redirect("/welcome");
   const db = createAdminClient();
   const [{ data: sub }, { data: ent }, { data: keyRow }] = await Promise.all([

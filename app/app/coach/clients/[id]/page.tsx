@@ -9,7 +9,8 @@ export const metadata = { title: "Client | Knightide" };
 type StepResult = { name: string; tracked: boolean; reps: number | null; heldSeconds: number | null; targetReps: number | null; targetHoldSeconds: number | null; trackingQualityPct: number | null; painReported: boolean };
 const GUIDE: Record<string, string> = { human: "Human Trainer", ai: "AI Trainer", mixed: "Both" };
 
-export default async function ClientPage({ params }: { params: { id: string } }) {
+export default async function ClientPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   const { supabase, user } = await getMember();
   if (!(await getCoach(supabase, user))) redirect("/app/coach");
   const { data: link } = await supabase.from("coach_clients").select("id, client_id, invite_email, status, accepted_at").eq("id", params.id).eq("coach_id", user.id).maybeSingle();

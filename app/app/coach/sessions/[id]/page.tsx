@@ -7,7 +7,8 @@ import type { ProgramRow } from "@/lib/xr/programs";
 
 export const metadata = { title: "Edit session | Knightide" };
 
-export default async function EditSession({ params }: { params: { id: string } }) {
+export default async function EditSession({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   const { supabase, user } = await getMember();
   if (!(await getCoach(supabase, user))) redirect("/app/coach");
   const { data } = await supabase.from("xr_programs").select("*").eq("id", params.id).eq("coach_id", user.id).maybeSingle();

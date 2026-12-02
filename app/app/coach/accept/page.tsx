@@ -4,7 +4,8 @@ import { getMember } from "@/lib/member";
 
 export const metadata = { title: "Trainer invitation | Knightide" };
 
-export default async function AcceptPage({ searchParams }: { searchParams: { token?: string } }) {
+export default async function AcceptPage({ searchParams: searchParamsPromise }: { searchParams: Promise<{ token?: string }> }) {
+  const searchParams = await searchParamsPromise;
   await getMember();
   const token = searchParams.token ?? "";
   return (

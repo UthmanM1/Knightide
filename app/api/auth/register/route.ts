@@ -35,6 +35,6 @@ export async function POST(request: Request) {
     console.error("Explorer key email failed:", e);
   }
 
-  await createClient().auth.signInWithPassword({ email, password });
+  await (await createClient()).auth.signInWithPassword({ email, password });
   return NextResponse.json({ ok: true, next: "/welcome" });
 }

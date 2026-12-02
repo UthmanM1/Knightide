@@ -5,7 +5,7 @@ import { hashInviteToken } from "@/lib/coach";
 
 // POST { token } - the signed-in member accepts a trainer's invitation.
 export async function POST(request: Request) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
   const { token } = await request.json().catch(() => ({}));

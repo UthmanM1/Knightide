@@ -1,0 +1,5 @@
+Contact: mailto:support@knightide.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://www.knightide.com/.well-known/security.txt
+Policy: Please report security issues privately to support@knightide.com. Do not access other people's data or disrupt the service while testing.

@@ -10,7 +10,8 @@ const FEATURE_NAMES: Record<string, string> = { training: "the training library"
 
 export const metadata = { title: "Membership | Knightide" };
 
-export default async function MembershipPage({ searchParams }: { searchParams: { upgrade?: string } }) {
+export default async function MembershipPage({ searchParams: searchParamsPromise }: { searchParams: Promise<{ upgrade?: string }> }) {
+  const searchParams = await searchParamsPromise;
   const { supabase, user } = await getMember();
   let { data: ent } = await supabase.from("entitlements").select("plan_id").eq("user_id", user.id).maybeSingle();
   if (!ent?.plan_id || ent.plan_id === "explorer") {

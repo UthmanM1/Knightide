@@ -9,7 +9,7 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 // POST { email } - invite a client. The invite is only linked to an account when they accept.
 export async function POST(request: Request) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const coach = user ? await getCoach(supabase, user) : null;
   if (!user || !coach) return NextResponse.json({ error: "Coach access required" }, { status: 403 });

@@ -8,9 +8,10 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata = { title: "Join or sign in | Knightide" };
 export const dynamic = "force-dynamic";
 
-export default async function AccessPage({ searchParams }: { searchParams: { plan?: string } }) {
+export default async function AccessPage({ searchParams: searchParamsPromise }: { searchParams: Promise<{ plan?: string }> }) {
+  const searchParams = await searchParamsPromise;
   const plan = searchParams.plan === "explorer" || searchParams.plan === "flex" ? searchParams.plan : "complete";
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   return (
     <>
       <section id="join" className="section scroll-mt-24 pb-10 pt-12 sm:pt-16">

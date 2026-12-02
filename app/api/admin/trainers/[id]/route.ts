@@ -4,8 +4,9 @@ import { isAdmin } from "@/lib/admin";
 import { approveApplication, rejectApplication } from "@/lib/trainers";
 
 // POST { action: "approve" | "reject", note? }  Knightide staff only.
-export async function POST(request: Request, { params }: { params: { id: string } }) {
-  const supabase = createClient();
+export async function POST(request: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!isAdmin(user)) return NextResponse.json({ error: "Staff only" }, { status: 403 });
   const body = (await request.json().catch(() => ({}))) as { action?: string; note?: string };

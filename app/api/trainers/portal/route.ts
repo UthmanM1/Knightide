@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/site";
 
 // Stripe Customer Portal for the trainer subscription (card, receipts, cancel).
 export async function POST() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
   const { data: app } = await supabase.from("trainer_applications").select("stripe_customer_id").eq("user_id", user.id).maybeSingle();
