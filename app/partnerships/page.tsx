@@ -15,7 +15,7 @@ const sectors = [
 const models = [
   { icon: <Grid className="h-6 w-6" />, title: "Build · Training Content", body: "Co-developed plans, demonstrations or education with clear authorship, scope and review." },
   { icon: <Bolt className="h-6 w-6" />, title: "Activate · Events + Broadcasts", body: "Accessible physical-training events, production, ticketing or replay experiences." },
-  { icon: <Devices className="h-6 w-6" />, title: "Connect · Equipment Integration", body: "Compatibility, setup guidance and member education — without unsupported claims." },
+  { icon: <Devices className="h-6 w-6" />, title: "Connect · Equipment Integration", body: "Compatibility, setup guidance and member education, without unsupported claims." },
   { icon: <User className="h-6 w-6" />, title: "Test · Pilot Program", body: "Time-bound learning with documented safeguards, consent and success measures." },
   { icon: <Calendar className="h-6 w-6" />, title: "Learn · Education", body: "Coach, member or workforce learning with accessible delivery and measured outcomes." },
   { icon: <Shield className="h-6 w-6" />, title: "Imagine · New Opportunity", body: "Propose another lawful, safety-conscious model that creates credible member value." },
@@ -43,7 +43,7 @@ export default function PartnershipsPage() {
       <PageHero
         eyebrow="Open partnership opportunities"
         title="Build training people can trust"
-        description="Knightide welcomes thoughtful collaboration proposals across fitness, sport, wellbeing, technology, education and other industries — with lawful purpose, safety, access and member value at the centre."
+        description="Knightide welcomes thoughtful collaboration proposals across fitness, sport, wellbeing, technology, education and other industries, with lawful purpose, safety, access and member value at the centre."
         meta="Open invitation · No implied endorsement · No existing-client claims"
         ctas={[
           { label: "Explore opportunities", href: "#models" },

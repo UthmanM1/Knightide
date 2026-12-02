@@ -4,7 +4,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import { WaitlistForm } from "@/components/app/Actions";
 import { getMember } from "@/lib/member";
 
-export const metadata = { title: "Training — Knightide" };
+export const metadata = { title: "Training | Knightide" };
 
 export default async function Training() {
   const { supabase } = await getMember();

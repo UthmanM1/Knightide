@@ -3,7 +3,7 @@ import PageTitle from "@/components/app/PageTitle";
 import EmptyState from "@/components/ui/EmptyState";
 import { fmtDate, getMember } from "@/lib/member";
 
-export const metadata = { title: "Partnerships — Knightide" };
+export const metadata = { title: "Partnerships | Knightide" };
 
 export default async function MemberPartnerships() {
   const { supabase } = await getMember();

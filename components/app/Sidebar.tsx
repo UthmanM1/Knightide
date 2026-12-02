@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const main = [
-  ["Dashboard", "/app/dashboard"], ["Training", "/app/training"], ["Events", "/app/events"],
+  ["Dashboard", "/app/dashboard"], ["Training", "/app/training"], ["XR sessions", "/app/xr"], ["Events", "/app/events"],
   ["Membership", "/app/membership"], ["Communication", "/app/communication"],
 ];
 const utility = [
@@ -13,7 +13,7 @@ const utility = [
   ["Help / Safety", "/app/help-safety"], ["Settings", "/app/settings"],
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ isCoach = false }: { isCoach?: boolean }) {
   const path = usePathname();
   const link = (label: string, href: string, big: boolean) => {
     const active = path === href || path.startsWith(href + "/");
@@ -31,7 +31,7 @@ export default function Sidebar() {
   return (
     <nav aria-label="Member area" className="lg:sticky lg:top-28 lg:self-start">
       <div className="text-[10px] font-semibold uppercase tracking-widest2 text-mist-500">Member workspace</div>
-      <ul className="mt-4 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">{main.map(([l, h]) => link(l, h, true))}</ul>
+      <ul className="mt-4 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">{(isCoach ? [...main, ["Coach", "/app/coach"]] : main).map(([l, h]) => link(l, h, true))}</ul>
       <ul className="mt-4 flex flex-wrap gap-x-1 gap-y-0.5 border-t border-ink-700 pt-4 lg:flex-col">{utility.map(([l, h]) => link(l, h, false))}</ul>
     </nav>
   );

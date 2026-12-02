@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isEmail, siteUrl } from "@/lib/site";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { TRIAL_DAYS } from "@/lib/trial";
 
 // POST { planId, email?, password? }
 // Signed-in users just pick a plan. New visitors send email + password: we create
@@ -61,13 +62,20 @@ export async function POST(request: Request) {
     .limit(1)
     .maybeSingle();
 
+  // Free trial for first-time members only: anyone who has subscribed before pays from day one.
+  const trial = TRIAL_DAYS > 0 && !prior;
+
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price: priceId, quantity: 1 }],
+    payment_method_collection: "always",
     ...(prior?.stripe_customer_id ? { customer: prior.stripe_customer_id } : { customer_email: user.email! }),
     client_reference_id: user.id,
     metadata: { user_id: user.id, plan_id: planId! },
-    subscription_data: { metadata: { user_id: user.id, plan_id: planId! } },
+    subscription_data: {
+      metadata: { user_id: user.id, plan_id: planId! },
+      ...(trial ? { trial_period_days: TRIAL_DAYS, trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } } } : {}),
+    },
     success_url: `${siteUrl()}/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${siteUrl()}/access#subscribe`,
   });

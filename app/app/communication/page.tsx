@@ -3,7 +3,7 @@ import PageTitle from "@/components/app/PageTitle";
 import EmptyState from "@/components/ui/EmptyState";
 import { fmtDate, getMember } from "@/lib/member";
 
-export const metadata = { title: "Communication — Knightide" };
+export const metadata = { title: "Communication | Knightide" };
 const KINDS: Record<string, string> = { trainer: "Human Trainer", event: "Event notices", support: "Support" };
 
 export default async function Communication() {

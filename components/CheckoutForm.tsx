@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Lock } from "@/components/icons";
+import { TRIAL_DAYS, trialEndDate } from "@/lib/trial";
 
 const plans = [
   {
@@ -125,20 +126,25 @@ export default function CheckoutForm({ defaultPlan = "complete" }: { defaultPlan
           </div>
           <div className="flex items-center justify-between border-t border-ink-700 pt-4">
             <span className="text-sm font-semibold text-mist-300">Due today</span>
-            <span className="font-display text-2xl text-amber-500">{selected.price.replace(" / month", "")}</span>
+            <span className="font-display text-2xl text-amber-500">{TRIAL_DAYS ? "£0" : selected.price.replace(" / month", "")}</span>
           </div>
+          {TRIAL_DAYS > 0 && (
+            <p className="rounded-sm bg-ink-900 px-3 py-2 text-xs text-mist-300">
+              {TRIAL_DAYS}-day free trial for new members, then {selected.price.replace(" / month", "")}/month from {trialEndDate()}. Cancel before then and you won&apos;t be charged. Your card is checked by Stripe but not charged today.
+            </p>
+          )}
           {error && (
             <p role="alert" className="text-xs text-danger-text">
               {error}
             </p>
           )}
           <button type="submit" disabled={loading} className="btn-primary flex w-full items-center justify-center gap-2">
-            <Lock className="h-4 w-4" /> {loading ? "Redirecting to Stripe…" : "Continue to secure checkout"}
+            <Lock className="h-4 w-4" /> {loading ? "Redirecting to Stripe…" : TRIAL_DAYS ? `Start ${TRIAL_DAYS}-day free trial` : "Continue to secure checkout"}
           </button>
           <p className="text-xs text-mist-500">
             You will pay on Stripe&apos;s secure checkout page, not here. By confirming, you
             agree to the Membership, payment and safety terms and acknowledge the Privacy
-            notice. Renews monthly until canceled.
+            notice. {TRIAL_DAYS ? "After the free trial, renews monthly until canceled." : "Renews monthly until canceled."}
           </p>
         </div>
       </form>

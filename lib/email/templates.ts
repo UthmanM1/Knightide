@@ -17,14 +17,17 @@ function layout(title: string, body: string) {
 const button = (href: string, label: string) =>
   `<p style="margin:20px 0"><a href="${esc(href)}" style="background:#C8FF3A;color:#080A09;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:3px;display:inline-block">${esc(label)}</a></p>`;
 
-export function welcomeEmail(opts: { planName: string; key: string; verifyUrl: string; receiptUrl?: string | null }) {
+export function welcomeEmail(opts: { planName: string; key: string; verifyUrl: string; receiptUrl?: string | null; trialEnds?: string | null; price?: string | null }) {
+  const intro = opts.trialEnds
+    ? `Your free trial has started. You won't be charged until ${esc(opts.trialEnds)}${opts.price ? `, when your ${esc(opts.price)} monthly membership begins` : ""}. Cancel any time before then from Membership and you won't pay anything.`
+    : "Your payment was received.";
   const html = layout(`Welcome to Knightide ${opts.planName}`, `
-<p style="color:#C5CCC8;line-height:1.6">Your payment was received. Verify your email to unlock your member area.</p>
+<p style="color:#C5CCC8;line-height:1.6">${intro} Verify your email to unlock your member area.</p>
 ${button(opts.verifyUrl, "Verify and continue")}
 <p style="color:#C5CCC8;line-height:1.6">If the button does not work, enter this one-time member key on the Knightide verification page:</p>
 <p style="font-size:26px;letter-spacing:.12em;color:#C8FF3A;font-weight:700;margin:8px 0">${esc(opts.key)}</p>
 <p style="font-size:13px;color:#8A948E">Keep this key private. It can be used once.${opts.receiptUrl ? ` <a href="${esc(opts.receiptUrl)}" style="color:#D9A94A">View receipt</a>.` : ""}</p>`);
-  const text = `Welcome to Knightide ${opts.planName}.\n\nVerify and continue: ${opts.verifyUrl}\n\nOr enter your one-time member key: ${opts.key}\n${opts.receiptUrl ? `Receipt: ${opts.receiptUrl}\n` : ""}\nKnightide Support will never ask for your password or full key.`;
+  const text = `Welcome to Knightide ${opts.planName}.\n\n${opts.trialEnds ? `Your free trial has started. You won't be charged until ${opts.trialEnds}. Cancel any time before then from Membership.\n\n` : ""}Verify and continue: ${opts.verifyUrl}\n\nOr enter your one-time member key: ${opts.key}\n${opts.receiptUrl ? `Receipt: ${opts.receiptUrl}\n` : ""}\nKnightide Support will never ask for your password or full key.`;
   return { subject: "Welcome to Knightide: verify your account", html, text };
 }
 
@@ -50,4 +53,51 @@ export function paymentFailedEmail(portalUrl: string) {
     html: layout("Your payment did not go through", `<p style="color:#C5CCC8;line-height:1.6">We could not take your latest Knightide payment. Update your card to keep your access.</p>${button(portalUrl, "Update payment method")}`),
     text: `Your Knightide payment failed. Update your card: ${portalUrl}`,
   };
+}
+
+const nl2br = (s: string) => esc(s).replace(/\n/g, "<br>");
+
+export type ContactDetails = {
+  kind: "support" | "event";
+  name: string;
+  email: string;
+  message: string;
+  context: string; // support topic title or event title
+  order?: string;
+  contactMethod?: string;
+};
+
+// Sent to the team inbox. Reply-to is the visitor, so "Reply" in your mail app answers them directly.
+export function contactStaffEmail(d: ContactDetails) {
+  const label = d.kind === "event" ? "Event assistance request" : "Support message";
+  const rows: [string, string][] = [
+    ["From", `${d.name} <${d.email}>`],
+    [d.kind === "event" ? "Event" : "Topic", d.context],
+    ...(d.order ? [["Order reference", d.order] as [string, string]] : []),
+    ...(d.contactMethod ? [["Preferred contact", d.contactMethod] as [string, string]] : []),
+  ];
+  const table = rows.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#8A948E;font-size:13px;vertical-align:top">${esc(k)}</td><td style="padding:4px 0;color:#E8ECE9;font-size:13px">${esc(v)}</td></tr>`).join("");
+  const html = layout(label, `<table cellpadding="0" cellspacing="0">${table}</table>
+<div style="margin-top:16px;padding:16px;background:#080A09;border:1px solid #26302B;border-radius:4px;color:#C5CCC8;line-height:1.6;font-size:14px">${nl2br(d.message)}</div>
+<p style="font-size:13px;color:#8A948E;margin-top:16px">Reply to this email to answer ${esc(d.name)} directly.</p>`);
+  const text = `${label}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${d.message}`;
+  return { subject: `[${d.kind === "event" ? "Event" : "Support"}] ${d.context}: ${d.name}`, html, text };
+}
+
+// Confirmation sent to the visitor.
+export function contactConfirmationEmail(d: ContactDetails) {
+  const html = layout("We received your message", `<p style="color:#C5CCC8;line-height:1.6">Hi ${esc(d.name)}, thanks for contacting Knightide about <strong style="color:#fff">${esc(d.context)}</strong>. Our team will reply to this email address.</p>
+<p style="color:#8A948E;font-size:13px;margin-top:16px">Your message:</p>
+<div style="padding:16px;background:#080A09;border:1px solid #26302B;border-radius:4px;color:#C5CCC8;line-height:1.6;font-size:14px">${nl2br(d.message)}</div>`);
+  const text = `Hi ${d.name}, thanks for contacting Knightide about ${d.context}. Our team will reply to this email address.\n\nYour message:\n${d.message}`;
+  return { subject: "We received your message", html, text };
+}
+
+export function coachInviteEmail(opts: { coachName: string; acceptUrl: string }) {
+  const html = layout(`${opts.coachName} invited you to train`, `<p style="color:#C5CCC8;line-height:1.6">${esc(opts.coachName)} is a verified Knightide Human Trainer and would like to set sessions for you and see how they go.</p>
+<p style="color:#C5CCC8;line-height:1.6">If you accept, they'll see the sessions you complete, your rep counts and your check-in notes. They never see camera video. You can end the connection at any time.</p>
+${button(opts.acceptUrl, "Review invitation")}
+<p style="font-size:13px;color:#8A948E">You'll need to sign in to Knightide (or join) to accept. If you weren't expecting this, you can ignore it.</p>`);
+  const text = `${opts.coachName} invited you to train on Knightide.\n\nIf you accept, they'll see the sessions you complete, your rep counts and check-in notes (never camera video). You can end the connection at any time.\n\nReview invitation: ${opts.acceptUrl}`;
+  return { subject: `${opts.coachName} invited you to train on Knightide`, html, text };
 }

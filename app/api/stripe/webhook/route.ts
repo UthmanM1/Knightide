@@ -22,7 +22,13 @@ async function syncSubscription(sub: Stripe.Subscription, userIdHint?: string | 
     userId = data?.user_id ?? null;
   }
   if (!userId) throw new Error(`No user for subscription ${sub.id}`);
-  const planId = sub.metadata?.plan_id ?? null;
+  // Work the plan out from the current price, so switching plans in the Customer Portal is reflected.
+  // The plan_id metadata set at checkout is only a fallback (it doesn't change when the price does).
+  const priceId = sub.items?.data?.[0]?.price?.id;
+  const planId =
+    priceId && priceId === process.env.STRIPE_PRICE_COMPLETE ? "complete"
+    : priceId && priceId === process.env.STRIPE_PRICE_FLEX ? "flex"
+    : sub.metadata?.plan_id ?? null;
 
   const { error } = await db.from("subscriptions").upsert(
     {
@@ -92,7 +98,12 @@ async function handle(event: Stripe.Event) {
         } catch {}
         const verifyUrl = await createEmailLink(email, "magiclink", "/onboarding");
         const planName = ent?.plan_id === "flex" ? "Flex" : "Complete";
-        const mail = welcomeEmail({ planName, key, verifyUrl, receiptUrl });
+        const trialEnds = sub.status === "trialing" && sub.trial_end
+          ? new Date(sub.trial_end * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+          : null;
+        const item = sub.items?.data?.[0]?.price;
+        const price = item?.unit_amount != null ? new Intl.NumberFormat("en-GB", { style: "currency", currency: (item.currency ?? "gbp").toUpperCase() }).format(item.unit_amount / 100) : null;
+        const mail = welcomeEmail({ planName, key, verifyUrl, receiptUrl: trialEnds ? null : receiptUrl, trialEnds, price });
         await sendEmail(email, mail.subject, mail.html, mail.text);
       }
       break;

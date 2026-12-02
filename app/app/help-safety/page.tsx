@@ -2,7 +2,7 @@ import Link from "next/link";
 import PageTitle from "@/components/app/PageTitle";
 import { getMember } from "@/lib/member";
 
-export const metadata = { title: "Help and safety — Knightide" };
+export const metadata = { title: "Help and safety | Knightide" };
 
 export default async function HelpSafety() {
   await getMember();

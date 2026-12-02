@@ -2,7 +2,7 @@ import PageTitle from "@/components/app/PageTitle";
 import { DevicesManager } from "@/components/app/Actions";
 import { getMember } from "@/lib/member";
 
-export const metadata = { title: "Devices — Knightide" };
+export const metadata = { title: "Devices | Knightide" };
 
 export default async function MemberDevices() {
   const { supabase, user } = await getMember();

@@ -3,7 +3,7 @@ import PageTitle from "@/components/app/PageTitle";
 import EmptyState from "@/components/ui/EmptyState";
 import { fmtDate, getMember, PLAN_NAMES } from "@/lib/member";
 
-export const metadata = { title: "Dashboard — Knightide" };
+export const metadata = { title: "Dashboard | Knightide" };
 
 export default async function Dashboard() {
   const { supabase, user } = await getMember();

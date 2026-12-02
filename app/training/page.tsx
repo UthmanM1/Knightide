@@ -152,7 +152,7 @@ export default function TrainingPage() {
           <SectionHeading
             eyebrow="Weekly schedule"
             title="Choose when and where"
-            description="Live Human Trainer availability, guided plan releases and community sessions — filtered by format, impact, language and access needs."
+            description="Live Human Trainer availability, guided plan releases and community sessions, filtered by format, impact, language and access needs."
           />
           <div className="mt-8 overflow-hidden rounded-md border border-ink-600">
             <table className="w-full text-left text-sm">

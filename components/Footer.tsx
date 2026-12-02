@@ -17,7 +17,7 @@ export default function Footer() {
           </div>
           <p className="mt-4 max-w-sm text-sm text-mist-400">
             Qualified Human Trainer support, assistive AI Trainer guidance, accessible
-            events and connected training — with transparent controls at every step.
+            events and connected training, with transparent controls at every step.
           </p>
           <Link
             href="mailto:support@knightide.com"

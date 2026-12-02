@@ -3,14 +3,15 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import Media from "@/components/Media";
 import CTABand from "@/components/CTABand";
+import InstallApp from "@/components/pwa/InstallApp";
 import { Checklist, Pill } from "@/components/Bits";
 import { Devices as DevicesIcon, Camera, Mic, Storage } from "@/components/icons";
 
 const platforms = [
-  { title: "Desktop", meta: "Windows 11 · macOS 14+", body: "Best for full-screen sessions, downloads and device management.", cta: "Download", primary: true },
-  { title: "Mobile", meta: "iOS 17+ · Android 13+", body: "Training, event access, notifications and QR handoff.", cta: "Open QR" },
-  { title: "Tablet", meta: "Recent iPadOS · Android", body: "Larger demonstrations, split captions and portable plans.", cta: "Open QR" },
-  { title: "VR / AR / XR", meta: "Selected supported devices", body: "Immersive sessions with optional motion/spatial sensor guidance.", cta: "View devices" },
+  { title: "Desktop", meta: "Windows · macOS · Linux · ChromeOS", body: "Install from Chrome, Edge or Safari for full-screen sessions and device management.", cta: "Install", href: "#install", primary: true },
+  { title: "Mobile", meta: "iPhone · Android", body: "Add to your home screen for training, event access and notifications.", cta: "Install", href: "#install" },
+  { title: "Tablet", meta: "iPad · Android tablets", body: "Larger demonstrations, split captions and portable plans.", cta: "Install", href: "#install" },
+  { title: "VR / AR / XR", meta: "Meta Quest · Apple Vision Pro · Android XR", body: "Open in your headset browser for immersive guided sessions with a 3D trainer.", cta: "Try the XR demo", href: "/xr" },
 ];
 
 const recovery = [
@@ -18,7 +19,7 @@ const recovery = [
   "Restart the Knightide app, not the whole session if avoidable",
   "Re-run camera framing or XR boundary calibration",
   "Switch to screen, text, audio or non-sensor mode",
-  "Contact Support with device and app version — never your password or full key",
+  "Contact Support with device and app version, never your password or full key",
 ];
 
 export default function DevicesPage() {
@@ -26,11 +27,11 @@ export default function DevicesPage() {
     <>
       <PageHero
         eyebrow="Devices + Downloads"
-        title="Train anywhere. Download once."
+        title="Train anywhere. Install once."
         description="Move between desktop, mobile, tablet and supported VR/AR/XR devices while keeping your chosen progress, privacy controls and access preferences connected."
         meta="Synchronized progress is configurable · Offline availability varies by content"
         ctas={[
-          { label: "Download desktop", href: "#platforms" },
+          { label: "Install the app", href: "#install" },
           { label: "Check compatibility", href: "#compatibility", variant: "secondary" },
         ]}
         mediaLabel="Desktop, tablet, phone and headset on a desk"
@@ -51,12 +52,31 @@ export default function DevicesPage() {
                 <h3 className="mt-3 font-display text-lg uppercase">{p.title}</h3>
                 <div className="mt-1 text-xs font-semibold text-amber-500">{p.meta}</div>
                 <p className="mt-2 text-sm text-mist-400">{p.body}</p>
-                <Link href="/access" className={`mt-4 inline-flex ${p.primary ? "btn-primary" : "btn-secondary"}`}>
+                <Link href={p.href} className={`mt-4 inline-flex ${p.primary ? "btn-primary" : "btn-secondary"}`}>
                   {p.cta}
                 </Link>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="install" className="section border-t border-ink-800">
+        <div className="section-inner max-w-3xl">
+          <span className="eyebrow">Install</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl">Install Knightide from your browser</h2>
+          <p className="mt-4 text-sm text-mist-300">
+            Knightide installs straight from this page on desktop, phone, tablet and headset. No app store needed.
+            It opens in its own window, gets its own icon and updates automatically.
+          </p>
+          <ul className="mt-5 space-y-2 text-sm text-mist-400">
+            <li><strong className="text-mist-100">Windows, Linux, ChromeOS:</strong> Chrome or Edge, then Install Knightide.</li>
+            <li><strong className="text-mist-100">Mac:</strong> Chrome or Edge, or in Safari choose File, then Add to Dock.</li>
+            <li><strong className="text-mist-100">iPhone and iPad:</strong> Safari, tap Share, then Add to Home Screen.</li>
+            <li><strong className="text-mist-100">Android:</strong> Chrome menu, then Install app.</li>
+            <li><strong className="text-mist-100">Headsets:</strong> open knightide.com in the Meta Quest Browser, Safari on Apple Vision Pro or Chrome on Android XR, then choose Enter XR in a session.</li>
+          </ul>
+          <InstallApp className="mt-6" />
         </div>
       </section>
 
@@ -186,10 +206,10 @@ export default function DevicesPage() {
 
       <CTABand
         eyebrow="Ready to connect"
-        title="Download Knightide and choose what synchronizes"
+        title="Install Knightide and choose what synchronizes"
         description="Subscribe, verify your account and continue to the signed-in Devices and Downloads utilities for protected setup."
         ctas={[
-          { label: "Download desktop", href: "/access", variant: "dark" },
+          { label: "Install the app", href: "#install", variant: "dark" },
           { label: "Subscribe", href: "/access#subscribe", variant: "amber" },
         ]}
       />

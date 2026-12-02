@@ -2,7 +2,7 @@ import PageTitle from "@/components/app/PageTitle";
 import { ChangePasswordForm, DeleteAccountForm, SignOutButton } from "@/components/app/Actions";
 import { fmtDate, getMember } from "@/lib/member";
 
-export const metadata = { title: "Account — Knightide" };
+export const metadata = { title: "Account | Knightide" };
 
 export default async function Account() {
   const { supabase, user } = await getMember();
