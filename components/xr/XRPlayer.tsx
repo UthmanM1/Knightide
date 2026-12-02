@@ -7,6 +7,8 @@ import { DISCIPLINE_LABEL, getExercise } from "@/lib/xr/library";
 import type { PlayerState, SessionEngine, XRMode } from "./engine";
 import type { AIState, AITrainer, StepResult } from "./aiTrainer";
 import CameraMirror from "./CameraMirror";
+import ProjectorHud from "./ProjectorHud";
+import { channelName, newChannelId, openProjectorWindow, type ProjectorMessage } from "./projector";
 
 const XR_OPTIONS: XRSessionInit = { requiredFeatures: ["local-floor"], optionalFeatures: ["hand-tracking", "bounded-floor"] };
 
@@ -147,6 +149,10 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
   const [ai, setAiState] = useState<AIState | null>(null);
   const [painNotice, setPainNotice] = useState(false);
   const [view, setView] = useState<"split" | "me" | "trainer">("split");
+  const [projector, setProjector] = useState(false); // this window is full screen on a projector/TV
+  const [secondScreen, setSecondScreen] = useState(false); // a projector window is connected
+  const [trackingText, setTrackingText] = useState<string | null>(null);
+  const screenChannel = useRef<BroadcastChannel | null>(null);
   const [hideVideo, setHideVideo] = useState(false);
   const [finished, setFinished] = useState<{ results: StepResult[]; durationSeconds: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -249,6 +255,7 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
       else text = `Reps ${ai.reps}`;
     }
     e.setTrackingText(text);
+    setTrackingText(text);
     const done = (step.reps && ai.reps >= step.reps) || (step.holdSeconds && ai.heldSeconds >= step.holdSeconds);
     if (done && !state.paused && advancedFor.current !== state.stepIndex) {
       const idx = state.stepIndex;
@@ -272,10 +279,12 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
-      if (e.key === " ") { e.preventDefault(); engine.current?.togglePause(); }
-      if (e.key === "ArrowRight") engine.current?.next();
-      if (e.key === "ArrowLeft") engine.current?.prev();
-      if (e.key === "Escape") endSession();
+      // Presentation clickers send PageDown/PageUp and B or "." (blank screen) as well as arrows.
+      if (e.key === " " || e.key === "b" || e.key === "B" || e.key === ".") { e.preventDefault(); engine.current?.togglePause(); }
+      if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); engine.current?.next(); }
+      if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); engine.current?.prev(); }
+      if (e.key === "f" || e.key === "F") toggleProjector();
+      if (e.key === "Escape" && !document.fullscreenElement) endSession();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -305,6 +314,55 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
     setFinished(null);
     setActive(true);
   }
+
+  // Projector mode: this window goes full screen with large, room-readable text.
+  function toggleProjector() {
+    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+    frame.current?.requestFullscreen().catch(() => setError("Full screen isn't available in this browser."));
+  }
+  useEffect(() => {
+    const onFs = () => {
+      const on = !!document.fullscreenElement && document.fullscreenElement === frame.current;
+      setProjector(on);
+      engine.current?.setPanelVisible(!on);
+    };
+    document.addEventListener("fullscreenchange", onFs);
+    return () => document.removeEventListener("fullscreenchange", onFs);
+  }, []);
+
+  // Second screen: open a projector window and keep it in step over a same-device channel.
+  async function sendToSecondScreen() {
+    if (typeof BroadcastChannel === "undefined") { setError("Second screen isn't supported in this browser. Use Projector mode instead."); return; }
+    screenChannel.current?.close();
+    const id = newChannelId();
+    const c = new BroadcastChannel(channelName(id));
+    screenChannel.current = c;
+    c.onmessage = (e: MessageEvent<ProjectorMessage>) => {
+      const m = e.data;
+      if (m.type === "hello") {
+        c.postMessage({ type: "plan", plan } satisfies ProjectorMessage);
+        setSecondScreen(true);
+      } else if (m.type === "control") {
+        if (m.action === "next") engine.current?.next();
+        else if (m.action === "prev") engine.current?.prev();
+        else engine.current?.togglePause();
+      }
+    };
+    const w = await openProjectorWindow(id);
+    if (!w) setError("Your browser blocked the new window. Allow pop-ups for Knightide and try again.");
+  }
+  function stopSecondScreen() {
+    screenChannel.current?.postMessage({ type: "bye" } satisfies ProjectorMessage);
+    screenChannel.current?.close();
+    screenChannel.current = null;
+    setSecondScreen(false);
+  }
+  useEffect(() => {
+    if (!secondScreen || !state) return;
+    screenChannel.current?.postMessage({ type: "state", state: { stepIndex: state.stepIndex, remaining: state.remaining, paused: state.paused, done: state.done }, tracking: trackingText } satisfies ProjectorMessage);
+  }, [secondScreen, state, trackingText]);
+  useEffect(() => () => { screenChannel.current?.postMessage({ type: "bye" }); screenChannel.current?.close(); }, []);
+  useEffect(() => { if (!active) stopSecondScreen(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [active]);
 
   function stop() {
     setActive(false);
@@ -468,15 +526,17 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
   const mirror = !!ai && !!trainer.current;
   // Panes keep the same DOM nodes in every view (the 3D canvas lives in one of them); only classes change.
   const pip = "absolute bottom-3 right-3 z-10 h-44 w-32 overflow-hidden rounded-md border border-ink-500 shadow-2xl sm:h-60 sm:w-44 lg:h-72 lg:w-56";
-  const stageH = "h-[62vh] min-h-[360px]";
-  const trainerPane = !mirror ? `relative w-full ${stageH}`
+  const stageH = projector ? "h-screen" : "h-[62vh] min-h-[360px]";
+  const trainerPane = !mirror || projector ? `relative w-full ${stageH}`
     : view === "split" ? "relative h-[38vh] min-h-[240px] overflow-hidden rounded-md border border-ink-600 lg:h-[62vh] lg:min-h-[420px]"
     : view === "me" ? pip
     : `relative w-full ${stageH}`;
-  const mePane = view === "split" ? "relative h-[46vh] min-h-[300px] overflow-hidden rounded-md border border-ink-600 lg:h-[62vh] lg:min-h-[420px]"
+  const mePane = projector ? pip
+    : view === "split" ? "relative h-[46vh] min-h-[300px] overflow-hidden rounded-md border border-ink-600 lg:h-[62vh] lg:min-h-[420px]"
     : view === "me" ? `relative w-full ${stageH}`
     : pip;
-  const stage = !mirror ? "relative overflow-hidden rounded-md border border-ink-600 bg-ink-950"
+  const stage = projector ? "relative bg-ink-950"
+    : !mirror ? "relative overflow-hidden rounded-md border border-ink-600 bg-ink-950"
     : view === "split" ? "relative grid gap-3 lg:grid-cols-2"
     : "relative overflow-hidden rounded-md border border-ink-600 bg-ink-950";
 
@@ -485,7 +545,11 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
       <div ref={frame} className={`scroll-mt-28 ${stage}`}>
         <div className={`${trainerPane} bg-ink-950`}>
           <div ref={mount} className="h-full w-full" aria-label={`3D trainer demonstrating ${step.name}`} role="img" />
-          {mirror && view !== "trainer" && (
+          {projector && <ProjectorHud plan={plan} state={state} tracking={trackingText} />}
+          {projector && (
+            <button type="button" onClick={toggleProjector} className="absolute right-4 top-4 z-20 rounded-full bg-ink-950/80 px-4 py-2 text-sm font-semibold text-mist-100 opacity-40 hover:opacity-100">Exit projector mode (Esc)</button>
+          )}
+          {mirror && !projector && view !== "trainer" && (
             <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink-950/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest2 text-amber-400 backdrop-blur sm:text-xs">Trainer</span>
           )}
           {state?.inXR && (
@@ -496,7 +560,7 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
         </div>
         {mirror && ai && trainer.current && (
           <div className={mePane}>
-            <CameraMirror trainer={trainer.current} ai={ai} step={step} hideVideo={hideVideo} compact={view === "trainer"} insetRight={view === "me"} message={camMessage} />
+            <CameraMirror trainer={trainer.current} ai={ai} step={step} hideVideo={hideVideo} compact={projector || view === "trainer"} insetRight={!projector && view === "me"} message={camMessage} />
           </div>
         )}
         {painNotice && (
@@ -550,10 +614,15 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
         {!ai && <button type="button" onClick={reportPain} className="btn-secondary">I feel pain</button>}
         {support.vr && !state?.inXR && <button type="button" onClick={() => start("immersive-vr")} className="btn-secondary">Enter VR</button>}
         {support.ar && !state?.inXR && <button type="button" onClick={() => start("immersive-ar")} className="btn-secondary">Enter AR</button>}
+        {!state?.inXR && <button type="button" onClick={toggleProjector} className="btn-secondary">Projector mode</button>}
+        {!state?.inXR && (secondScreen
+          ? <button type="button" onClick={stopSecondScreen} className="btn-secondary">Stop second screen</button>
+          : <button type="button" onClick={sendToSecondScreen} className="btn-secondary">Send to second screen</button>)}
         <button type="button" onClick={endSession} className="btn-secondary">End session</button>
       </div>
+      {secondScreen && <p className="mt-3 text-sm text-lime-400">Second screen connected. Control the session here or with a clicker on either screen.</p>}
       <p className="mt-3 text-xs text-mist-500">
-        Drag to look around the trainer. Keyboard: Space to pause, arrow keys for back and next, Esc to end. Simulated demonstration. May be inaccurate. Not medical advice.
+        Drag to look around the trainer. Keyboard or presentation clicker: Space or B to pause, arrows or Page Up/Down for back and next, F for projector mode, Esc to end. Simulated demonstration. May be inaccurate. Not medical advice.
       </p>
       {error && <p role="alert" className="mt-3 text-sm text-danger-text">{error}</p>}
     </div>

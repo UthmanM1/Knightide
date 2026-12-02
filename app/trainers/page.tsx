@@ -16,6 +16,7 @@ const tools = [
   { title: "Session builder", body: "Build XR and screen sessions from 40+ movements across fitness, boxing, MMA, grappling, martial arts, football, basketball and Shuttertack, demonstrated by the 3D trainer." },
   { title: "AI tracking for your clients", body: "Clients train with their camera on: reps counted, holds timed, form cues given. You see their counts and check-ins, never their video." },
   { title: "Client roster", body: "Invite clients by email, assign sessions with notes and due dates, and see effort, pain flags and completion for every session." },
+  { title: "Group classes on a projector", body: "Run a session for your whole class on a gym projector or TV: big timers, move names and cues, controlled with a presentation clicker." },
   { title: "Verified profile", body: "Your qualifications are checked, so members can trust you. Verified trainers appear in Human Trainer discovery." },
 ];
 

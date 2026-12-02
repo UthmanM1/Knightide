@@ -28,6 +28,8 @@ type Options = {
   /** Called whenever the active step changes or the session finishes (index = steps.length). */
   onStep?: (index: number, previous: number) => void;
   voice: boolean;
+  /** Mirror another window's session (projector screen): never advances on its own. */
+  follower?: boolean;
 };
 
 const TRAINER_Z = -2.4;
@@ -64,6 +66,7 @@ export class SessionEngine {
   private env = new THREE.Group();
   private trainer = new Trainer();
   private panel: THREE.Mesh;
+  private panelHidden = false;
   private panelCanvas: HTMLCanvasElement;
   private panelTex: THREE.CanvasTexture;
   private raycaster = new THREE.Raycaster();
@@ -316,6 +319,23 @@ export class SessionEngine {
     else this.goTo(this.stepIndex - 1);
   }
 
+  /** Hide the floating in-scene panel (big-screen views show their own large overlay). In XR it always shows. */
+  setPanelVisible(on: boolean) {
+    this.panelHidden = !on;
+    this.panel.visible = on || this.inXR !== null;
+  }
+
+  /** Follow the controlling window's state (used by the projector screen). */
+  follow(s: Pick<PlayerState, "stepIndex" | "remaining" | "paused" | "done">) {
+    if (s.stepIndex !== this.stepIndex && s.stepIndex >= 0 && s.stepIndex < this.plan.steps.length) this.goTo(s.stepIndex);
+    const elapsed = Math.max(0, this.step.seconds - s.remaining);
+    if (Math.abs(elapsed - this.stepElapsed) > 0.6) this.stepElapsed = elapsed;
+    if (!this.started && !s.paused) this.started = true;
+    this.paused = s.paused;
+    this.done = s.done;
+    this.emit(true);
+  }
+
   restart() {
     this.done = false;
     this.goTo(0);
@@ -385,6 +405,7 @@ export class SessionEngine {
     });
     session.addEventListener("end", () => {
       this.inXR = null;
+      this.panel.visible = !this.panelHidden;
       this.env.visible = true;
       this.scene.background = new THREE.Color(0x07090a);
       this.scene.fog = new THREE.Fog(0x07090a, 8, 22);
@@ -394,6 +415,7 @@ export class SessionEngine {
     });
     await this.renderer.xr.setSession(session);
     this.inXR = mode;
+    this.panel.visible = true;
     this.emit(true);
   }
 
@@ -418,7 +440,10 @@ export class SessionEngine {
     if (!this.paused && !this.done) {
       this.stepElapsed += dt;
       this.moveTime += dt;
-      if (this.stepElapsed >= this.step.seconds) this.next();
+      if (this.stepElapsed >= this.step.seconds) {
+        if (this.opts.follower) this.stepElapsed = this.step.seconds; // wait for the controlling window
+        else this.next();
+      }
     } else {
       this.moveTime += dt * 0.25; // slow idle motion while paused
     }
