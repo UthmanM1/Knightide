@@ -73,6 +73,11 @@ export class MediaPipeWebProvider implements PoseSource {
 
   private stream: StreamLike | null = null;
   private video: VideoLike | null = null;
+
+  /** The live camera stream, so the UI can show the member a mirror view. Null until the camera is open. */
+  get mediaStream(): StreamLike | null {
+    return this.stream;
+  }
   private landmarker: LandmarkerLike | null = null;
   private delegate: Delegate = 'GPU';
   private frameHandle: unknown = null;

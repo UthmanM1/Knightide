@@ -85,6 +85,7 @@ export class SessionEngine {
   private lastPanelKey = "";
   private disposed = false;
   private trackingText: string | null = null;
+  private resizeObserver: ResizeObserver | null = null;
 
   constructor(private container: HTMLElement, private plan: XRSessionPlan, private opts: Options) {
     const w = container.clientWidth || 800;
@@ -137,6 +138,11 @@ export class SessionEngine {
     this.setupControllers();
     this.renderer.domElement.addEventListener("click", this.onClick);
     window.addEventListener("resize", this.onResize);
+    // Layout changes (side by side, swapping views) resize the stage without a window resize.
+    if (typeof ResizeObserver !== "undefined") {
+      this.resizeObserver = new ResizeObserver(() => this.onResize());
+      this.resizeObserver.observe(container);
+    }
     document.addEventListener("visibilitychange", this.onVisibility);
     this.renderer.setAnimationLoop(this.tick);
     this.emit(true);
@@ -261,6 +267,7 @@ export class SessionEngine {
   private onResize = () => {
     if (this.inXR) return;
     const w = this.container.clientWidth, h = this.container.clientHeight;
+    if (!w || !h) return;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
@@ -521,6 +528,7 @@ export class SessionEngine {
     this.renderer.setAnimationLoop(null);
     this.renderer.domElement.removeEventListener("click", this.onClick);
     window.removeEventListener("resize", this.onResize);
+    this.resizeObserver?.disconnect();
     document.removeEventListener("visibilitychange", this.onVisibility);
     this.controls.dispose();
     this.scene.traverse((o) => {

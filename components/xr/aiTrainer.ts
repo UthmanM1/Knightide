@@ -75,6 +75,11 @@ export class AITrainer {
     this.set({ camera: { state: "off" } });
   }
 
+  /** The camera stream for the on-screen mirror. Frames stay on the device. */
+  get mediaStream(): MediaStream | null {
+    return (this.provider?.mediaStream as MediaStream | null | undefined) ?? null;
+  }
+
   get cameraOn() {
     return this.provider !== null;
   }

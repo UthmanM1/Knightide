@@ -6,7 +6,7 @@ import { totalSeconds, type Guidance, type XRSessionPlan } from "@/lib/xr/sessio
 import { DISCIPLINE_LABEL, getExercise } from "@/lib/xr/library";
 import type { PlayerState, SessionEngine, XRMode } from "./engine";
 import type { AIState, AITrainer, StepResult } from "./aiTrainer";
-import { SKELETON } from "./aiTrainer";
+import CameraMirror from "./CameraMirror";
 
 const XR_OPTIONS: XRSessionInit = { requiredFeatures: ["local-floor"], optionalFeatures: ["hand-tracking", "bounded-floor"] };
 
@@ -42,49 +42,6 @@ const CAMERA_MESSAGES: Record<string, string> = {
   camera_in_use: "Your camera is being used by another app.",
   model_load_failed: "The AI Trainer couldn't load on this device.",
 };
-
-const QUALITY_MESSAGES: Record<string, string> = {
-  out_of_frame: "Step back so your whole body is in view.",
-  low_light: "It's too dark for tracking. Add some light.",
-  lost: "Tracking lost. Move back into view.",
-  poor_connection: "Tracking is struggling. Try closing other apps.",
-};
-
-function Skeleton({ ai }: { ai: AITrainer }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    let raf = 0;
-    const draw = () => {
-      const c = ref.current;
-      const ctx = c?.getContext("2d");
-      if (c && ctx) {
-        ctx.clearRect(0, 0, c.width, c.height);
-        const pose = ai.latestPose;
-        if (pose) {
-          const px = (x: number) => (1 - x) * c.width; // mirrored, like a mirror
-          const py = (y: number) => y * c.height;
-          ctx.lineWidth = 4;
-          ctx.strokeStyle = "#c8f31d";
-          for (const [a, b] of SKELETON) {
-            const p = pose[a], q = pose[b];
-            if (!p || !q || p.visibility < 0.5 || q.visibility < 0.5) continue;
-            ctx.beginPath(); ctx.moveTo(px(p.x), py(p.y)); ctx.lineTo(px(q.x), py(q.y)); ctx.stroke();
-          }
-          ctx.fillStyle = "#d9a55a";
-          for (const i of [0, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]) {
-            const p = pose[i];
-            if (!p || p.visibility < 0.5) continue;
-            ctx.beginPath(); ctx.arc(px(p.x), py(p.y), 5, 0, Math.PI * 2); ctx.fill();
-          }
-        }
-      }
-      raf = requestAnimationFrame(draw);
-    };
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
-  }, [ai]);
-  return <canvas ref={ref} width={320} height={240} className="h-auto w-full rounded-sm bg-ink-900" aria-label="Your tracked movement, shown as a skeleton" role="img" />;
-}
 
 function CompletionForm({ plan, guidance, results, durationSeconds, signedIn, painFlagged, onClose }: {
   plan: XRSessionPlan; guidance: Guidance; results: StepResult[]; durationSeconds: number; signedIn: boolean; painFlagged: boolean; onClose: () => void;
@@ -189,6 +146,8 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
   const [state, setState] = useState<PlayerState | null>(null);
   const [ai, setAiState] = useState<AIState | null>(null);
   const [painNotice, setPainNotice] = useState(false);
+  const [view, setView] = useState<"split" | "me" | "trainer">("split");
+  const [hideVideo, setHideVideo] = useState(false);
   const [finished, setFinished] = useState<{ results: StepResult[]; durationSeconds: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const mount = useRef<HTMLDivElement>(null);
@@ -220,6 +179,7 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
     advancedFor.current = -1;
     painFlagged.current = false;
     const xrStart = pendingXR.current;
+    setView(window.matchMedia("(min-width: 1024px)").matches ? "split" : "me");
 
     (async () => {
       const [{ SessionEngine }, aiMod] = await Promise.all([import("./engine"), usesCamera && !xrStart ? import("./aiTrainer") : Promise.resolve(null)]);
@@ -505,58 +465,70 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
     : cam?.state === "starting" ? (cam.step === "camera" ? "Waiting for camera permission…" : "Loading the AI Trainer…")
     : cam?.state === "interrupted" ? "Camera paused." : null;
 
+  const mirror = !!ai && !!trainer.current;
+  // Panes keep the same DOM nodes in every view (the 3D canvas lives in one of them); only classes change.
+  const pip = "absolute bottom-3 right-3 z-10 h-44 w-32 overflow-hidden rounded-md border border-ink-500 shadow-2xl sm:h-60 sm:w-44 lg:h-72 lg:w-56";
+  const stageH = "h-[62vh] min-h-[360px]";
+  const trainerPane = !mirror ? `relative w-full ${stageH}`
+    : view === "split" ? "relative h-[38vh] min-h-[240px] overflow-hidden rounded-md border border-ink-600 lg:h-[62vh] lg:min-h-[420px]"
+    : view === "me" ? pip
+    : `relative w-full ${stageH}`;
+  const mePane = view === "split" ? "relative h-[46vh] min-h-[300px] overflow-hidden rounded-md border border-ink-600 lg:h-[62vh] lg:min-h-[420px]"
+    : view === "me" ? `relative w-full ${stageH}`
+    : pip;
+  const stage = !mirror ? "relative overflow-hidden rounded-md border border-ink-600 bg-ink-950"
+    : view === "split" ? "relative grid gap-3 lg:grid-cols-2"
+    : "relative overflow-hidden rounded-md border border-ink-600 bg-ink-950";
+
   return (
     <div>
-      <div className={`grid gap-4 ${ai ? "lg:grid-cols-[1fr_320px]" : ""}`}>
-        <div ref={frame} className="relative scroll-mt-28 overflow-hidden rounded-md border border-ink-600 bg-ink-950">
-          <div ref={mount} className="h-[62vh] min-h-[360px] w-full" aria-label={`3D trainer demonstrating ${step.name}`} role="img" />
+      <div ref={frame} className={`scroll-mt-28 ${stage}`}>
+        <div className={`${trainerPane} bg-ink-950`}>
+          <div ref={mount} className="h-full w-full" aria-label={`3D trainer demonstrating ${step.name}`} role="img" />
+          {mirror && view !== "trainer" && (
+            <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink-950/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest2 text-amber-400 backdrop-blur sm:text-xs">Trainer</span>
+          )}
           {state?.inXR && (
             <div className="absolute inset-0 flex items-center justify-center bg-ink-950/80 p-6 text-center text-sm text-mist-300">
               Session running in your headset. Use the panel in front of you to pause or exit.
             </div>
           )}
-          {painNotice && (
-            <div role="alert" className="absolute inset-x-4 top-4 rounded-sm border border-amber-500 bg-ink-900/95 p-4 text-sm text-mist-100">
-              <p className="font-semibold">Session paused.</p>
-              <p className="mt-1 text-mist-300">Stop the movement that hurt. If pain is sharp or doesn&apos;t ease, end the session and seek advice from a qualified health professional.</p>
-              <div className="mt-3 flex gap-3">
-                <button type="button" className="btn-secondary" onClick={() => setPainNotice(false)}>Continue carefully</button>
-                <button type="button" className="btn-primary" onClick={() => engine.current?.next() }>Skip this exercise</button>
-              </div>
-            </div>
-          )}
         </div>
-
-        {ai && (
-          <aside className="card space-y-3" aria-label="AI Trainer">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg uppercase">AI Trainer</h2>
-              <span className={`text-xs font-semibold ${cam?.state === "running" ? "text-lime-400" : "text-mist-500"}`}>{cam?.state === "running" ? "Camera on" : "Camera off"}</span>
+        {mirror && ai && trainer.current && (
+          <div className={mePane}>
+            <CameraMirror trainer={trainer.current} ai={ai} step={step} hideVideo={hideVideo} compact={view === "trainer"} insetRight={view === "me"} message={camMessage} />
+          </div>
+        )}
+        {painNotice && (
+          <div role="alert" className="absolute inset-x-4 top-4 z-20 rounded-sm border border-amber-500 bg-ink-900/95 p-4 text-sm text-mist-100">
+            <p className="font-semibold">Session paused.</p>
+            <p className="mt-1 text-mist-300">Stop the movement that hurt. If pain is sharp or doesn&apos;t ease, end the session and seek advice from a qualified health professional.</p>
+            <div className="mt-3 flex gap-3">
+              <button type="button" className="btn-secondary" onClick={() => setPainNotice(false)}>Continue carefully</button>
+              <button type="button" className="btn-primary" onClick={() => engine.current?.next() }>Skip this exercise</button>
             </div>
-            {trainer.current && cam?.state === "running" && <Skeleton ai={trainer.current} />}
-            {camMessage && <p className="text-sm text-mist-300">{camMessage}</p>}
-            {cam?.state === "running" && (
-              ai.tracking ? (
-                <>
-                  <div className="font-display text-4xl tabular-nums text-lime-400" aria-live="polite">
-                    {step.holdSeconds ? `${ai.heldSeconds}s / ${step.holdSeconds}s` : `${ai.reps}${step.reps ? ` / ${step.reps}` : ""} reps`}
-                  </div>
-                  {!ai.live && <p className="text-sm text-mist-300">{ai.quality && QUALITY_MESSAGES[ai.quality] ? QUALITY_MESSAGES[ai.quality] : "Get into position so the camera can see you."}</p>}
-                  {ai.live && ai.quality && QUALITY_MESSAGES[ai.quality] && <p className="text-sm text-amber-400">{QUALITY_MESSAGES[ai.quality]}</p>}
-                  {ai.cue && <p className="rounded-sm bg-ink-900 px-3 py-2 text-sm text-mist-100" aria-live="polite">{ai.cue}</p>}
-                  {ex?.camera && <p className="text-xs text-mist-500">{ex.camera}</p>}
-                </>
-              ) : (
-                <p className="text-sm text-mist-400">
-                  {ex?.tracking === "self" ? "Count or time this one yourself." : "Watch and practise: this exercise isn't tracked by the camera."}
-                </p>
-              )
-            )}
-            <button type="button" onClick={reportPain} className="btn-secondary w-full">I feel pain</button>
-            <p className="text-xs text-mist-500">Pose detection runs on this device. No video is recorded or sent.</p>
-          </aside>
+          </div>
         )}
       </div>
+
+      {ai && (
+        <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Camera view">
+          <div className="flex overflow-hidden rounded-full border border-ink-600" role="group" aria-label="Layout">
+            {([["split", "Side by side"], ["me", "Me big"], ["trainer", "Trainer big"]] as const).map(([id, label]) => (
+              <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id}
+                className={`px-3 py-1.5 text-xs font-semibold ${view === id ? "bg-lime-500 text-ink-950" : "text-mist-300 hover:text-mist-100"}`}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={() => setHideVideo((h) => !h)} aria-pressed={hideVideo}
+            className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${hideVideo ? "border-lime-500 text-lime-400" : "border-ink-600 text-mist-300 hover:text-mist-100"}`}>
+            {hideVideo ? "Show my video" : "Skeleton only"}
+          </button>
+          <button type="button" onClick={reportPain} className="rounded-full border border-ink-600 px-3 py-1.5 text-xs font-semibold text-mist-300 hover:text-mist-100">I feel pain</button>
+          <span className="text-xs text-mist-500">{ex?.camera ?? "Your video stays on this device. Nothing is recorded or sent."}</span>
+        </div>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
         <div aria-live="polite">
