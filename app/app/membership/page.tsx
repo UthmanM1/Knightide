@@ -51,7 +51,7 @@ export default async function MembershipPage({ searchParams }: { searchParams: {
             </div>
             <div className="rounded-sm border border-lime-500/60 p-4">
               <div className="font-display text-xl uppercase">Complete <span className="text-amber-500">£29/mo</span></div>
-              <p className="mt-1 text-xs text-mist-400">Everything in Flex, plus Human Trainers and messaging (rolling out) and events (coming soon).</p>
+              <p className="mt-1 text-xs text-mist-400">Everything in Flex, plus a verified Human Trainer, trainer-assigned sessions and first access to events.</p>
               <div className="mt-3"><UpgradeButton planId="complete" label={TRIAL_DAYS ? `Try Complete free for ${TRIAL_DAYS} days` : "Choose Complete"} /></div>
             </div>
           </div>

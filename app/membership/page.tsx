@@ -27,9 +27,10 @@ const plans = [
     body: "The connected Knightide membership for regular training.",
     features: [
       "Everything in Flex",
-      "Train with a verified Human Trainer (rolling out now)",
-      "Messaging with your trainer (rolling out now)",
-      "Event broadcasts and replays (coming soon)",
+      "Work with a verified Human Trainer",
+      "Trainer-assigned sessions, check-ins and results",
+      "Projector and TV mode for group training",
+      "First access to Knightide events",
       "Any browser and supported VR/AR headsets",
     ],
     cta: TRIAL_DAYS ? `Try Complete free for ${TRIAL_DAYS} days` : "Choose Complete",
@@ -56,8 +57,8 @@ const foundations = [
   { icon: <Grid className="h-6 w-6" />, title: "Connected Dashboard", body: "See your next session, weekly rhythm, Human Trainer notes and event access." },
   { icon: <Bolt className="h-6 w-6" />, title: "Structured Training", body: "Bodyweight strength, MMA, grappling, boxing, Taekwondo, football, basketball and Shuttertack, with adaptive formats." },
   { icon: <User className="h-6 w-6" />, title: "AI Trainer", body: "Clearly simulated demonstrations with optional assistive checks and limitations." },
-  { icon: <User className="h-6 w-6" />, title: "Human Trainer", body: "Verified coaches set your sessions and see how they went. Rolling out as trainers are approved." },
-  { icon: <Calendar className="h-6 w-6" />, title: "Events", body: "Live events, broadcasts and replays are coming soon. Members hear first." },
+  { icon: <User className="h-6 w-6" />, title: "Human Trainer", body: "Verified coaches set your sessions, see how they went and adjust your plan." },
+  { icon: <Calendar className="h-6 w-6" />, title: "Events", body: "Members get first access to Knightide events, broadcasts and replays." },
   { icon: <Devices className="h-6 w-6" />, title: "Device Continuity", body: "Synchronize progress across supported devices and downloads." },
 ];
 
