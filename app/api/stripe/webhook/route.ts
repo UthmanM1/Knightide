@@ -22,7 +22,13 @@ async function syncSubscription(sub: Stripe.Subscription, userIdHint?: string | 
     userId = data?.user_id ?? null;
   }
   if (!userId) throw new Error(`No user for subscription ${sub.id}`);
-  const planId = sub.metadata?.plan_id ?? null;
+  // Work the plan out from the current price, so switching plans in the Customer Portal is reflected.
+  // The plan_id metadata set at checkout is only a fallback (it doesn't change when the price does).
+  const priceId = sub.items?.data?.[0]?.price?.id;
+  const planId =
+    priceId && priceId === process.env.STRIPE_PRICE_COMPLETE ? "complete"
+    : priceId && priceId === process.env.STRIPE_PRICE_FLEX ? "flex"
+    : sub.metadata?.plan_id ?? null;
 
   const { error } = await db.from("subscriptions").upsert(
     {
