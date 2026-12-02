@@ -6,11 +6,13 @@ export default function Media({
   className = "",
   ratio = "aspect-[4/3]",
   priority = false,
+  sizes = "(min-width: 1024px) 50vw, 100vw",
 }: {
   label: string;
   className?: string;
   ratio?: string;
   priority?: boolean;
+  sizes?: string;
 }) {
   const file = mediaMap[label];
 
@@ -23,13 +25,13 @@ export default function Media({
   }
 
   return (
-    <div className={`relative overflow-hidden rounded-md border border-ink-600 bg-ink-800 ${ratio} ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl border border-line bg-ink-800 shadow-[0_40px_80px_-40px_#000] ${ratio} ${className}`}>
       <Image
         src={`/images/${file}.webp`}
         alt={label}
         fill
         priority={priority}
-        sizes="(min-width: 1024px) 50vw, 100vw"
+        sizes={sizes}
         className="object-cover"
       />
     </div>

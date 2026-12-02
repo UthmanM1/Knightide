@@ -29,22 +29,22 @@ export default function AccountMenu() {
 
   if (!email) {
     return (
-      <div className="flex items-center gap-5 text-sm font-semibold uppercase tracking-wide">
-        <Link href="/access" className="text-lime-500 hover:text-lime-400">Sign in</Link>
-        <Link href="/access#join" className="text-lime-500 hover:text-lime-400">Join</Link>
+      <div className="flex items-center gap-2.5">
+        <Link href="/access" className="btn-secondary px-4 py-[11px] text-sm">Sign in</Link>
+        <Link href="/access#join" className="btn-primary px-4 py-[11px] text-sm">Join</Link>
       </div>
     );
   }
-  const item = "block px-4 py-2 text-sm text-mist-300 hover:bg-ink-700 hover:text-mist-100";
+  const item = "block rounded-lg px-3 py-2 text-sm text-mist-300 hover:bg-ink-700 hover:text-mist-100";
   return (
     <div ref={ref} className="relative">
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="menu"
-        className="rounded-sm border border-ink-500 px-3 py-1.5 text-sm font-semibold text-lime-500 hover:border-lime-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-500">
+        className="btn-secondary px-4 py-[11px] text-sm">
         Account
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 z-50 mt-2 w-60 rounded-md border border-ink-600 bg-ink-800 py-2 shadow-lg">
-          <p className="truncate px-4 pb-2 text-xs text-mist-500">{email}</p>
+        <div role="menu" className="glass absolute right-0 z-50 mt-2 w-60 p-2">
+          <p className="truncate px-3 pb-2 text-xs text-mist-500">{email}</p>
           <Link role="menuitem" href="/app/dashboard" className={item} onClick={() => setOpen(false)}>Dashboard</Link>
           <Link role="menuitem" href="/app/membership" className={item} onClick={() => setOpen(false)}>Membership</Link>
           <Link role="menuitem" href="/app/account" className={item} onClick={() => setOpen(false)}>Account</Link>

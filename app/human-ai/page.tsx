@@ -39,7 +39,7 @@ export default function HumanAiPage() {
               <p className="mt-3 text-xs font-semibold uppercase tracking-widest2 text-amber-500">
                 Qualifications &middot; Booking &middot; Messaging
               </p>
-              <Link href="/access" className="btn-amber mt-6 inline-flex">Find a Human Trainer</Link>
+              <Link href="/access" className="btn-amber mt-6 inline-flex">Join Knightide</Link>
             </div>
             <div className="card border-lime-500/60">
               <Pill>AI Trainer</Pill>

@@ -6,25 +6,31 @@ export default function FeatureCard({
   description,
   tag,
   highlight = false,
+  mark,
 }: {
   icon?: ReactNode;
   title: string;
   description: string;
   tag?: string;
   highlight?: boolean;
+  /** Large ghosted letter or number in the corner, as on the discipline cards. */
+  mark?: string;
 }) {
   return (
     <div
-      className={`card h-full ${highlight ? "border-lime-500/60" : ""}`}
+      className={`card tilt flex h-full flex-col gap-2.5 overflow-hidden ${
+        highlight ? "!border-lime-500/60 shadow-[0_0_60px_-20px_rgba(198,255,46,.35)]" : ""
+      }`}
     >
-      {icon && <div className="mb-3 text-lime-500">{icon}</div>}
-      {tag && (
-        <span className="mb-2 inline-block rounded-full border border-ink-600 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest2 text-mist-400">
-          {tag}
-        </span>
+      {mark && (
+        <em aria-hidden="true" className="ghost-mark">
+          {mark}
+        </em>
       )}
-      <h3 className="font-display text-lg uppercase leading-tight">{title}</h3>
-      <p className="mt-2 text-sm text-mist-400">{description}</p>
+      {icon && <div className="mb-3 text-lime-500 [&_svg]:h-8 [&_svg]:w-8">{icon}</div>}
+      {tag && <span className="tag mb-1">{tag}</span>}
+      <h3 className="font-display text-[1.6rem] leading-none">{title}</h3>
+      <p className="text-[14.5px] text-mist-400">{description}</p>
     </div>
   );
 }

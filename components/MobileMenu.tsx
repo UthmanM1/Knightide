@@ -32,25 +32,25 @@ export default function MobileMenu({ primary, utility }: { primary: NavItem[]; u
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}
-        className="rounded-sm border border-ink-500 p-2 text-mist-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-500">
+        className="rounded-md border border-line bg-white/[.03] p-2.5 text-mist-100 backdrop-blur focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-500">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" /></svg>
       </button>
       {open && typeof document !== "undefined" && createPortal(
-        <div className="fixed inset-0 z-[150] bg-ink-950/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="fixed inset-0 z-[150] bg-ink-950/90 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Menu">
           <div ref={panel} className="flex h-full flex-col overflow-y-auto px-6 py-5">
             <div className="flex justify-end">
-              <button onClick={() => setOpen(false)} aria-label="Close menu" className="rounded-sm p-2 text-mist-300 hover:text-mist-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-500">✕</button>
+              <button onClick={() => setOpen(false)} aria-label="Close menu" className="rounded-md p-2 text-mist-300 hover:text-mist-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-500">✕</button>
             </div>
             <nav aria-label="Main" className="mt-4 flex flex-col">
               {primary.map((i) => (
-                <Link key={i.href} href={i.href} onClick={() => setOpen(false)} className="border-b border-ink-700 py-3 font-display text-2xl uppercase text-mist-100">{i.label}</Link>
+                <Link key={i.href} href={i.href} onClick={() => setOpen(false)} className="border-b border-line py-3 font-display text-3xl font-semibold uppercase text-mist-100 transition-colors hover:text-lime-500">{i.label}</Link>
               ))}
             </nav>
             <nav aria-label="More" className="mt-6 grid grid-cols-2 gap-3 text-sm text-mist-400">
               {utility.map((i) => (
-                <Link key={i.href} href={i.href} onClick={() => setOpen(false)} className="hover:text-mist-100">{i.label}</Link>
+                <Link key={i.href} href={i.href} onClick={() => setOpen(false)} className="hover:text-lime-500">{i.label}</Link>
               ))}
             </nav>
             <div className="mt-8 flex gap-3">
