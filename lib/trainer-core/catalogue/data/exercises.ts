@@ -4769,5 +4769,573 @@ export const EXERCISE_DATA: unknown[] = [
     "status": "unvalidated"
    }
   }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "grappling_stance",
+  "name": "Grappling stance",
+  "description": "A low, square wrestling stance with your hands out in front, ready to hand-fight, shoot or defend.",
+  "origin": "knightide_official",
+  "discipline": "grappling",
+  "category": "stance_positioning",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "core"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand with feet a little wider than shoulder-width, knees bent, hips back, chest up, hands in front of you at chest height with elbows tucked.",
+  "camera": {
+   "view": "front",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Feet wide, knees bent, hips back, weight on the balls of your feet."
+   },
+   {
+    "id": "hands",
+    "name": "Hands",
+    "description": "Hands in front at chest height, elbows in, ready to hand-fight."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Hold the stance and move your hands as if hand-fighting, staying relaxed."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your hips back and your head up, eyes forward."
+   },
+   {
+    "id": "point_2",
+    "text": "Elbows tucked in to your ribs, hands active in front of you."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "grappling_stance.demo",
+   "grappling_stance.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "grappling_penetration_step",
+  "name": "Penetration step",
+  "description": "From your stance, lower your hips and drive forward with a deep step, dropping the back knee towards the mat, then recover to your stance: the entry for most takedowns.",
+  "origin": "knightide_official",
+  "discipline": "grappling",
+  "category": "footwork",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Start in your grappling stance on a mat with at least 2 metres of clear space in front of you.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "stance",
+    "name": "Stance",
+    "description": "Grappling stance."
+   },
+   {
+    "id": "drop",
+    "name": "Drop",
+    "description": "Lower your hips by bending your knees, back straight."
+   },
+   {
+    "id": "drive",
+    "name": "Drive",
+    "description": "Step deep with your lead foot and lower the back knee towards the mat."
+   },
+   {
+    "id": "recover",
+    "name": "Recover",
+    "description": "Bring the back foot through and come up into your stance."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 8
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled at first. Let the back knee touch the mat softly, never drop onto it."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Change levels with your legs, keeping your back straight and head up."
+   },
+   {
+    "id": "point_2",
+    "text": "Step deep with your lead foot so your knee lands under your hips."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Use a mat or soft surface and keep a clear space around you.",
+    "Lower the back knee gently onto the mat; never drop onto a hard floor.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "Avoid this drill if you have a knee injury that affects kneeling or deep bending.",
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "grappling_penetration_step.demo",
+   "grappling_penetration_step.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "Combat-sport movements are never assessed by the camera, so you count the repetitions yourself.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "grappling_bridge_roll",
+  "name": "Bridge and roll (upa)",
+  "description": "On your back, drive your hips high and turn over one shoulder as if rolling someone off you, then lower and repeat to the other side: the classic escape from underneath.",
+  "origin": "knightide_official",
+  "discipline": "grappling",
+  "category": "core_stability",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "glutes",
+   "core",
+   "hamstrings"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Lie on your back on a mat with knees bent, feet flat near your hips and hands in front of your chest.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "On your back, feet close to your hips."
+   },
+   {
+    "id": "bridge",
+    "name": "Bridge",
+    "description": "Drive your hips up through your heels."
+   },
+   {
+    "id": "roll",
+    "name": "Roll",
+    "description": "Turn your hips and chest over one shoulder."
+   },
+   {
+    "id": "return",
+    "name": "Return",
+    "description": "Lower with control and switch sides."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 10
+   }
+  },
+  "tempo": {
+   "guidance": "Explosive up, controlled down, alternating sides."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Drive through your heels and lift your hips as high as you can."
+   },
+   {
+    "id": "point_2",
+    "text": "Turn over your shoulder, not your neck: keep your chin tucked."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Use a mat or soft surface and keep a clear space around you.",
+    "Keep your weight on your shoulders and upper back, never on your neck.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "Avoid this if you have a neck or lower-back injury.",
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "grappling_bridge_roll.demo",
+   "grappling_bridge_roll.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "Combat-sport movements are never assessed by the camera, so you count the repetitions yourself.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "grappling_technical_standup",
+  "name": "Technical stand-up",
+  "description": "From sitting on the mat, post one hand behind you, lift your hips and swing your leg back so you stand up safely in your stance, facing forward: how to get back to your feet.",
+  "origin": "knightide_official",
+  "discipline": "grappling",
+  "category": "balance_coordination",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "full_body",
+   "core",
+   "quadriceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Sit on the mat with one knee bent and that foot flat, the other leg bent on the mat, and one hand posted on the mat behind you.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "base",
+    "name": "Base",
+    "description": "Seated, post hand and planted foot on the mat."
+   },
+   {
+    "id": "lift",
+    "name": "Lift",
+    "description": "Push through the hand and foot to lift your hips."
+   },
+   {
+    "id": "swing",
+    "name": "Swing",
+    "description": "Swing the free leg back underneath you."
+   },
+   {
+    "id": "stand",
+    "name": "Stand",
+    "description": "Stand up into your stance, hands up."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 6
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and deliberate. Do 3 on each side."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Lift your hips high so your leg can swing through underneath."
+   },
+   {
+    "id": "point_2",
+    "text": "Keep your free hand up in front of your face as you rise."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Use a mat or soft surface and keep a clear space around you.",
+    "Post your hand flat with your fingers pointing away from you to protect your wrist.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "Avoid this if you have a wrist or shoulder injury that affects weight bearing.",
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "grappling_technical_standup.demo",
+   "grappling_technical_standup.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "Combat-sport movements are never assessed by the camera, so you count the repetitions yourself.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "grappling_sit_out",
+  "name": "Sit-out",
+  "description": "From hands and knees, thread one leg underneath you and turn your hips so you face the other way, then return to base: a wrestling escape and a great core drill.",
+  "origin": "knightide_official",
+  "discipline": "grappling",
+  "category": "agility_directional",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "core",
+   "shoulders",
+   "hip_flexors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Start on your hands and knees on a mat, hands under shoulders and knees under hips, toes tucked.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "base",
+    "name": "Base",
+    "description": "Hands and knees, toes tucked."
+   },
+   {
+    "id": "thread",
+    "name": "Thread",
+    "description": "Lift a knee and thread that leg through under your body."
+   },
+   {
+    "id": "turn",
+    "name": "Turn",
+    "description": "Turn your hips and chest so you face the other way."
+   },
+   {
+    "id": "return",
+    "name": "Return",
+    "description": "Bring the leg back and return to your base."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 8
+   }
+  },
+  "tempo": {
+   "guidance": "Smooth and controlled, alternating sides."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your hips low as you turn."
+   },
+   {
+    "id": "point_2",
+    "text": "Keep your weight on your hands and feet, not your knees."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Use a mat or soft surface and keep a clear space around you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "Avoid this if you have a wrist, shoulder or knee injury.",
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "grappling_sit_out.demo",
+   "grappling_sit_out.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "Combat-sport movements are never assessed by the camera, so you count the repetitions yourself.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
  }
 ];

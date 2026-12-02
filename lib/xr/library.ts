@@ -16,11 +16,13 @@ const MOVE_FOR: Record<string, Move> = {
   st_dynamic_balance: "dynamicBalance", st_communication_positioning: "pointAndCall", st_visual_reaction: "reactionReach", st_step_up: "stepUp",
   mma_fighting_stance: "mmaStance", mma_level_change: "levelChange", mma_sprawl: "sprawl", mma_knee_strike: "kneeStrike",
   mma_teep: "teep", mma_hip_escape: "hipEscape",
+  grappling_stance: "grapplingStance", grappling_penetration_step: "penetrationStep", grappling_bridge_roll: "bridgeRoll",
+  grappling_technical_standup: "technicalStandup", grappling_sit_out: "sitOut",
 };
 
 export const DISCIPLINE_LABEL: Record<string, string> = {
   general_fitness: "General fitness", football: "Football", basketball: "Basketball", boxing: "Boxing",
-  martial_arts: "Martial arts", mobility_recovery: "Mobility and recovery", athletic_conditioning: "Athletic conditioning", shuttertack: "Shuttertack", mma: "MMA",
+  martial_arts: "Martial arts", mobility_recovery: "Mobility and recovery", athletic_conditioning: "Athletic conditioning", shuttertack: "Shuttertack", mma: "MMA", grappling: "Grappling",
 };
 
 export type Tracking = "camera" | "self" | "demo";

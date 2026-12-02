@@ -147,7 +147,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Training, built around you"
             title="Choose a discipline. Keep your agency."
-            description="Structured plans span gym, MMA, boxing and Taekwondo, with adaptive training choices and visible safety notes before every session."
+            description="Structured plans span gym, MMA, grappling, boxing and Taekwondo, with adaptive training choices and visible safety notes before every session."
           />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {disciplines.map((d) => (

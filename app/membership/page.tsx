@@ -54,7 +54,7 @@ const plans = [
 
 const foundations = [
   { icon: <Grid className="h-6 w-6" />, title: "Connected Dashboard", body: "See your next session, weekly rhythm, Human Trainer notes and event access." },
-  { icon: <Bolt className="h-6 w-6" />, title: "Structured Training", body: "Bodyweight strength, MMA, boxing, Taekwondo, football, basketball and Shuttertack, with adaptive formats." },
+  { icon: <Bolt className="h-6 w-6" />, title: "Structured Training", body: "Bodyweight strength, MMA, grappling, boxing, Taekwondo, football, basketball and Shuttertack, with adaptive formats." },
   { icon: <User className="h-6 w-6" />, title: "AI Trainer", body: "Clearly simulated demonstrations with optional assistive checks and limitations." },
   { icon: <User className="h-6 w-6" />, title: "Human Trainer", body: "Discover qualified coaches, book sessions and communicate securely." },
   { icon: <Calendar className="h-6 w-6" />, title: "Events", body: "Ticket purchasing, eligible broadcast, replay and moderated member chat." },
