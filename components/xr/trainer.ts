@@ -54,10 +54,11 @@ export const CYCLE: Record<Move, number> = {
   goalkeeperReady: 1.6, defensiveStance: 2.4, tripleThreat: 3, lateralShuffle: 2, sprintStart: 3.5,
   agilityLadder: 0.6, dynamicBalance: 5, pointAndCall: 3, reactionReach: 3.2, spatialPositioning: 6,
   boxingGuard: 1.1, boxingFootwork: 2.2, shadowBoxing: 2.4, taekwondoReady: 3, taekwondoBalance: 5,
+  mmaStance: 1.2, levelChange: 3, sprawl: 3.6, kneeStrike: 2.4, teep: 2.8, hipEscape: 3.2,
 };
 
 export const isSeatedMove = (m: Move) => m === "seatedArmRaise" || m === "seatedMarch";
-export const isFloorMove = (m: Move) => m === "pushup" || m === "plank" || m === "gluteBridge" || m === "catCow";
+export const isFloorMove = (m: Move) => m === "pushup" || m === "plank" || m === "gluteBridge" || m === "catCow" || m === "hipEscape";
 
 // Hip height that keeps the lowest foot on the floor.
 function groundHip(p: Pose) {
@@ -85,6 +86,15 @@ function guard(p: Pose) {
   p.spineY = 0.3; // bladed stance, lead (left) side forward
   p.hipX = [-0.18, 0.18];
   p.kneeX = [0.35, 0.35];
+}
+
+// MMA stance: wider and lower than boxing, hands high and slightly open.
+function mmaStance(p: Pose, bounce: number) {
+  guard(p);
+  p.hipZ2 = [0.12, 0.12];
+  p.shoulderX = [-0.95, -1.0];
+  p.elbowX = [-1.9, -2.0];
+  crouch(p, 0.26 + 0.04 * bounce);
 }
 
 // Two-link arm reaching the floor directly below a shoulder at height h (push-up support).
@@ -317,6 +327,73 @@ export function poseFor(move: Move, time: number, seated: boolean): Pose {
       p.shoulderX = [0.15, 0.15]; p.shoulderZ = [0.35, 0.35]; p.elbowX = [-1.55, -1.55];
       p.chest = 1 + 0.02 * w;
       break;
+    }
+    case "mmaStance": {
+      mmaStance(p, Math.abs(s1));
+      break;
+    }
+    case "levelChange": {
+      // Drop the hips and take a short penetration step forward, then recover.
+      const k = smooth(Math.min(1, w * 1.4));
+      mmaStance(p, 0);
+      crouch(p, 0.38 * k);
+      p.hipX[0] -= 0.35 * k; p.kneeX[0] += 0.2 * k;
+      p.hipX[1] += 0.25 * k; p.kneeX[1] += 0.25 * k;
+      p.spineX += 0.15 * k;
+      p.shoulderX = [-1.0 - 0.3 * k, -1.0 - 0.3 * k];
+      p.elbowX = [-1.9 + 0.6 * k, -2.0 + 0.6 * k];
+      p.hipZ += 0.22 * k;
+      break;
+    }
+    case "kneeStrike": {
+      mmaStance(p, 0);
+      const k = smooth(Math.sin(Math.PI * Math.min(1, t * 1.6)));
+      p.hipX[1] = 0.18 - 1.9 * k; p.kneeX[1] = 0.35 + 1.75 * k;
+      p.kneeX[0] = 0.25;
+      p.shoulderX = [-0.95 - 0.5 * k, -1.0 - 0.5 * k];
+      p.elbowX = [-1.9 + 0.9 * k, -2.0 + 0.9 * k];
+      p.spineX = 0.13 - 0.25 * k;
+      p.spineY = 0.3 - 0.3 * k;
+      break;
+    }
+    case "teep": {
+      mmaStance(p, 0);
+      // chamber 0-0.3, extend 0.3-0.5, re-chamber 0.5-0.7, set down 0.7-1
+      const chamber = t < 0.3 ? smooth(t / 0.3) : t < 0.7 ? 1 : 1 - smooth((t - 0.7) / 0.3);
+      const extend = t < 0.3 ? 0 : t < 0.5 ? smooth((t - 0.3) / 0.2) : t < 0.7 ? 1 - smooth((t - 0.5) / 0.2) : 0;
+      p.hipX[0] = -0.18 - 1.35 * chamber - 0.2 * extend;
+      p.kneeX[0] = 0.35 + 1.45 * chamber - 1.65 * extend;
+      p.kneeX[1] = 0.2;
+      p.spineX = 0.13 - 0.35 * extend;
+      p.spineY = 0.3 - 0.2 * chamber;
+      break;
+    }
+    case "sprawl": {
+      // Stance, drop hands to the floor and shoot the legs back so the hips sink, hold, return to stance.
+      const stand = zero();
+      mmaStance(stand, 0);
+      stand.hipY = groundHip(stand);
+      const down = zero();
+      const pitch = Math.PI / 2 - 0.32;
+      down.floor = 1; down.pitch = pitch;
+      down.shoulderX = [-pitch, -pitch]; down.elbowX = [-0.1, -0.1]; down.shoulderZ = [0.2, 0.2];
+      down.hipX = [0.18, 0.18]; down.hipZ2 = [0.16, 0.16]; down.spineX = -0.25;
+      const k = t < 0.2 ? 0 : t < 0.4 ? smooth((t - 0.2) / 0.2) : t < 0.6 ? 1 : t < 0.85 ? 1 - smooth((t - 0.6) / 0.25) : 0;
+      const out = blendPose(stand, down, k);
+      out.floor = k > 0.02 ? 1 : 0;
+      return out;
+    }
+    case "hipEscape": {
+      // On the back, knees bent; push off one foot, turn and shift the hips, alternating sides.
+      const side = t < 0.5 ? 0 : 1, other = side === 0 ? 1 : 0;
+      const k = wave((t * 2) % 1);
+      p.floor = 1; p.yaw = Math.PI / 2; p.pitch = -Math.PI / 2;
+      p.hipX = [-1.0, -1.0]; p.kneeX = [1.9, 1.9];
+      p.hipX[side] = -1.0 + 0.7 * k; p.kneeX[side] = 1.9 - 1.3 * k;
+      p.hipX[other] = -1.0 - 0.15 * k;
+      p.spineY = (side === 0 ? 0.6 : -0.6) * k;
+      p.shoulderX = [-1.2, -1.2]; p.elbowX = [-1.8, -1.8]; p.shoulderZ = [0.4, 0.4];
+      return p;
     }
     case "pushup": {
       // High plank to chest-near-floor, side-on to the viewer.

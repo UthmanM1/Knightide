@@ -43,7 +43,8 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
   } catch {
     return <Notice title="We couldn't find that checkout" body="The link may be incorrect or expired. If you were charged, contact support and we'll sort it out." cta={home} />;
   }
-  if (session.payment_status !== "paid") {
+  // A free trial completes with "no_payment_required"; anything else unpaid means checkout wasn't finished.
+  if (session.status !== "complete" || (session.payment_status !== "paid" && session.payment_status !== "no_payment_required")) {
     return <Notice title="Payment not completed" body="Your checkout wasn't completed, so you haven't been charged. You can try again any time." cta={<Link href="/access#subscribe" className="btn-primary mt-6 inline-flex">Back to checkout</Link>} />;
   }
 
@@ -60,7 +61,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
     return (
       <>
         <AutoRefresh />
-        <Notice title="Payment received. Finalising your membership…" body="This usually takes a few seconds. This page will update by itself. You'll also get an email with your verification link and member key." cta={<ResendLinkButton sessionId={sessionId} label="Send me the email again" className="btn-secondary" />} />
+        <Notice title="Checkout complete. Finalising your membership…" body="This usually takes a few seconds. This page will update by itself. You'll also get an email with your verification link and member key." cta={<ResendLinkButton sessionId={sessionId} label="Send me the email again" className="btn-secondary" />} />
       </>
     );
   }
@@ -79,6 +80,8 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
   const verified = !!ent?.verified;
   const planName = PLAN_NAMES[sub.plan_id ?? ""] ?? "Knightide";
   const amount = session.amount_total != null ? new Intl.NumberFormat("en-GB", { style: "currency", currency: (session.currency ?? "gbp").toUpperCase() }).format(session.amount_total / 100) : null;
+  const trialing = sub.status === "trialing";
+  const PRICES: Record<string, string> = { complete: "£29", flex: "£12" };
   const renews = sub.current_period_end ? new Date(sub.current_period_end).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : null;
   const email = session.customer_details?.email ?? session.customer_email;
 
@@ -87,10 +90,10 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
       <section className="section pb-10 pt-12 sm:pt-16">
         <div className="section-inner max-w-2xl">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-lime-500 text-ink-950"><Check className="h-6 w-6" /></span>
-          <div className="mt-4"><Pill>Payment confirmed{receiptRef ? ` · ${receiptRef}` : ""}</Pill></div>
+          <div className="mt-4"><Pill>{trialing ? "Free trial started" : <>Payment confirmed{receiptRef ? ` · ${receiptRef}` : ""}</>}</Pill></div>
           <h1 className="mt-4 text-4xl sm:text-5xl">Welcome to {planName} membership</h1>
           <p className="mt-4 text-base text-mist-300">
-            {email ? <>Your receipt and verification link were sent to {email}. </> : null}
+            {email ? <>{trialing ? "Your" : "Your receipt and"} verification link {trialing ? "was" : "were"} sent to {email}. </> : null}
             Finish account verification, save your generated key and choose an onboarding path before entering protected member features.
           </p>
         </div>
@@ -101,7 +104,9 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
           <div className="card border-amber-500/60">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-xl">{planName} monthly</h2>
-              {amount && <span className="font-display text-2xl text-amber-500">{amount} / mo</span>}
+              {trialing ? (
+                <span className="text-right"><span className="block font-display text-2xl text-lime-500">Free today</span><span className="text-xs text-mist-400">then {PRICES[sub.plan_id ?? ""] ?? amount} / mo</span></span>
+              ) : amount && <span className="font-display text-2xl text-amber-500">{amount} / mo</span>}
             </div>
             <ul className="mt-4 space-y-2 text-sm text-mist-300">
               <li>✓ Dashboard and synchronized progress</li>
@@ -110,7 +115,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
               <li>✓ Selected event broadcasts and replays</li>
             </ul>
             <p className="mt-4 text-xs text-mist-500">
-              {renews ? <>Renews on {renews}. </> : null}Human Trainer appointments and ticketed events may be additional. Manage renewal in Membership.
+              {trialing && renews ? <>Your free trial ends on {renews}, when your first payment is taken. Cancel before then from Membership and you won&apos;t be charged. </> : renews ? <>Renews on {renews}. </> : null}Human Trainer appointments and ticketed events may be additional. Manage renewal in Membership.
             </p>
           </div>
           <div className="card border-lime-500/60">

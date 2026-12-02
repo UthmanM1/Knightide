@@ -17,14 +17,17 @@ function layout(title: string, body: string) {
 const button = (href: string, label: string) =>
   `<p style="margin:20px 0"><a href="${esc(href)}" style="background:#C8FF3A;color:#080A09;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:3px;display:inline-block">${esc(label)}</a></p>`;
 
-export function welcomeEmail(opts: { planName: string; key: string; verifyUrl: string; receiptUrl?: string | null }) {
+export function welcomeEmail(opts: { planName: string; key: string; verifyUrl: string; receiptUrl?: string | null; trialEnds?: string | null; price?: string | null }) {
+  const intro = opts.trialEnds
+    ? `Your free trial has started. You won't be charged until ${esc(opts.trialEnds)}${opts.price ? `, when your ${esc(opts.price)} monthly membership begins` : ""}. Cancel any time before then from Membership and you won't pay anything.`
+    : "Your payment was received.";
   const html = layout(`Welcome to Knightide ${opts.planName}`, `
-<p style="color:#C5CCC8;line-height:1.6">Your payment was received. Verify your email to unlock your member area.</p>
+<p style="color:#C5CCC8;line-height:1.6">${intro} Verify your email to unlock your member area.</p>
 ${button(opts.verifyUrl, "Verify and continue")}
 <p style="color:#C5CCC8;line-height:1.6">If the button does not work, enter this one-time member key on the Knightide verification page:</p>
 <p style="font-size:26px;letter-spacing:.12em;color:#C8FF3A;font-weight:700;margin:8px 0">${esc(opts.key)}</p>
 <p style="font-size:13px;color:#8A948E">Keep this key private. It can be used once.${opts.receiptUrl ? ` <a href="${esc(opts.receiptUrl)}" style="color:#D9A94A">View receipt</a>.` : ""}</p>`);
-  const text = `Welcome to Knightide ${opts.planName}.\n\nVerify and continue: ${opts.verifyUrl}\n\nOr enter your one-time member key: ${opts.key}\n${opts.receiptUrl ? `Receipt: ${opts.receiptUrl}\n` : ""}\nKnightide Support will never ask for your password or full key.`;
+  const text = `Welcome to Knightide ${opts.planName}.\n\n${opts.trialEnds ? `Your free trial has started. You won't be charged until ${opts.trialEnds}. Cancel any time before then from Membership.\n\n` : ""}Verify and continue: ${opts.verifyUrl}\n\nOr enter your one-time member key: ${opts.key}\n${opts.receiptUrl ? `Receipt: ${opts.receiptUrl}\n` : ""}\nKnightide Support will never ask for your password or full key.`;
   return { subject: "Welcome to Knightide: verify your account", html, text };
 }
 

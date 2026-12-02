@@ -92,7 +92,12 @@ async function handle(event: Stripe.Event) {
         } catch {}
         const verifyUrl = await createEmailLink(email, "magiclink", "/onboarding");
         const planName = ent?.plan_id === "flex" ? "Flex" : "Complete";
-        const mail = welcomeEmail({ planName, key, verifyUrl, receiptUrl });
+        const trialEnds = sub.status === "trialing" && sub.trial_end
+          ? new Date(sub.trial_end * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+          : null;
+        const item = sub.items?.data?.[0]?.price;
+        const price = item?.unit_amount != null ? new Intl.NumberFormat("en-GB", { style: "currency", currency: (item.currency ?? "gbp").toUpperCase() }).format(item.unit_amount / 100) : null;
+        const mail = welcomeEmail({ planName, key, verifyUrl, receiptUrl: trialEnds ? null : receiptUrl, trialEnds, price });
         await sendEmail(email, mail.subject, mail.html, mail.text);
       }
       break;

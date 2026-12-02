@@ -576,5 +576,101 @@ export const ASSET_DATA: unknown[] = [
   "status": "placeholder",
   "alt": "Starting position for the Step-up",
   "brief": "A still image of the starting position, filmed side-on with the whole body in frame and a plain background. Starting position: Stand facing a stable step or box with your left foot on it."
+ },
+ {
+  "id": "mma_fighting_stance.demo",
+  "kind": "demo_video",
+  "exerciseId": "mma_fighting_stance",
+  "status": "placeholder",
+  "alt": "Demonstration of the MMA fighting stance",
+  "brief": "Landscape video of one slow, controlled mma fighting stance repetition and then one at normal pace, filmed front-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "mma_fighting_stance.start",
+  "kind": "start_position_image",
+  "exerciseId": "mma_fighting_stance",
+  "status": "placeholder",
+  "alt": "Starting position for the MMA fighting stance",
+  "brief": "A still image of the starting position, filmed front-on with the whole body in frame and a plain background. Starting position: Stand with feet a little wider than shoulder-width, lead foot forward, knees bent, hands up with palms slightly open, elbows in."
+ },
+ {
+  "id": "mma_level_change.demo",
+  "kind": "demo_video",
+  "exerciseId": "mma_level_change",
+  "status": "placeholder",
+  "alt": "Demonstration of the Level change drill",
+  "brief": "Landscape video of one slow, controlled level change drill repetition and then one at normal pace, filmed side-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "mma_level_change.start",
+  "kind": "start_position_image",
+  "exerciseId": "mma_level_change",
+  "status": "placeholder",
+  "alt": "Starting position for the Level change drill",
+  "brief": "A still image of the starting position, filmed side-on with the whole body in frame and a plain background. Starting position: Start in your MMA fighting stance with a clear space of at least 2 metres in front of you."
+ },
+ {
+  "id": "mma_sprawl.demo",
+  "kind": "demo_video",
+  "exerciseId": "mma_sprawl",
+  "status": "placeholder",
+  "alt": "Demonstration of the Sprawl",
+  "brief": "Landscape video of one slow, controlled sprawl repetition and then one at normal pace, filmed side-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "mma_sprawl.start",
+  "kind": "start_position_image",
+  "exerciseId": "mma_sprawl",
+  "status": "placeholder",
+  "alt": "Starting position for the Sprawl",
+  "brief": "A still image of the starting position, filmed side-on with the whole body in frame and a plain background. Starting position: Stand in your MMA fighting stance on a mat with room behind you for your legs."
+ },
+ {
+  "id": "mma_knee_strike.demo",
+  "kind": "demo_video",
+  "exerciseId": "mma_knee_strike",
+  "status": "placeholder",
+  "alt": "Demonstration of the Knee strike (no contact)",
+  "brief": "Landscape video of one slow, controlled knee strike (no contact) repetition and then one at normal pace, filmed front-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "mma_knee_strike.start",
+  "kind": "start_position_image",
+  "exerciseId": "mma_knee_strike",
+  "status": "placeholder",
+  "alt": "Starting position for the Knee strike (no contact)",
+  "brief": "A still image of the starting position, filmed front-on with the whole body in frame and a plain background. Starting position: Stand in your MMA fighting stance with hands up."
+ },
+ {
+  "id": "mma_teep.demo",
+  "kind": "demo_video",
+  "exerciseId": "mma_teep",
+  "status": "placeholder",
+  "alt": "Demonstration of the Front push kick (teep)",
+  "brief": "Landscape video of one slow, controlled front push kick (teep) repetition and then one at normal pace, filmed side-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "mma_teep.start",
+  "kind": "start_position_image",
+  "exerciseId": "mma_teep",
+  "status": "placeholder",
+  "alt": "Starting position for the Front push kick (teep)",
+  "brief": "A still image of the starting position, filmed side-on with the whole body in frame and a plain background. Starting position: Stand in your MMA fighting stance with hands up."
+ },
+ {
+  "id": "mma_hip_escape.demo",
+  "kind": "demo_video",
+  "exerciseId": "mma_hip_escape",
+  "status": "placeholder",
+  "alt": "Demonstration of the Hip escape (shrimp)",
+  "brief": "Landscape video of one slow, controlled hip escape (shrimp) repetition and then one at normal pace, filmed side-on with the whole movement in frame, plain background, no text overlays, 10 to 30 seconds."
+ },
+ {
+  "id": "mma_hip_escape.start",
+  "kind": "start_position_image",
+  "exerciseId": "mma_hip_escape",
+  "status": "placeholder",
+  "alt": "Starting position for the Hip escape (shrimp)",
+  "brief": "A still image of the starting position, filmed side-on with the whole body in frame and a plain background. Starting position: Lie on your back on a mat with your knees bent and feet flat, hands in front of your chest."
  }
 ];

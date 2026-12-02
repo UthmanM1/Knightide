@@ -30,18 +30,26 @@ public production domain, not a protected `*.vercel.app` deployment URL.
 Settings -> Billing -> Customer portal -> Activate. Allow: update payment method, cancel at period end,
 switch between Complete and Flex, view invoices.
 
-## 5. Branding and emails
+## 5. Free trial
+New members get a free trial (default **3 days**, set by `NEXT_PUBLIC_TRIAL_DAYS`; `0` turns it off).
+The card is collected at checkout and charged when the trial ends. Anyone who has subscribed before pays
+from day one. If the card is missing when the trial ends, the subscription is cancelled.
+- Settings -> Billing -> Subscriptions and emails: turn on **"Send a reminder email before a free trial ends"**
+  (and the trial-ending email). UK consumer rules expect a reminder before the first charge.
+- Trialing members count as active, so they get full access during the trial.
+
+## 6. Branding and emails
 Settings -> Branding: logo, colours. Settings -> Customer emails: turn on successful payment receipts.
 Public details: support email `support@knightide.com`, website `https://knightide.com`.
 
-## 6. Vercel
+## 7. Vercel
 Set `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_COMPLETE`, `STRIPE_PRICE_FLEX`,
 `NEXT_PUBLIC_SITE_URL=https://knightide.com`, then redeploy.
 
-## 7. Test
-Subscribe with card `4242 4242 4242 4242`, any future date, any CVC. Expect: /success page, welcome email,
-member area unlocked. In Stripe -> Webhooks -> your endpoint, every event should show `200`.
+## 8. Test
+Subscribe with card `4242 4242 4242 4242`, any future date, any CVC. Expect: /success page showing
+"Free trial started", a welcome email saying when the first charge happens, and the member area unlocked. In Stripe -> Webhooks -> your endpoint, every event should show `200`.
 
-## 8. Go live
+## 9. Go live
 Activate your Stripe account (business details, bank account), switch to Live mode, repeat steps 1-4 with
 live keys (`sk_live_...`, new price IDs, new webhook secret), and update Vercel.

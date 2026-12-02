@@ -125,6 +125,17 @@ export const XR_SESSIONS: XRSessionPlan[] = [
     ],
   }),
   starter({
+    slug: "mma-foundations", title: "MMA Foundations", discipline: "mma", level: "Intermediate", impact: "Moderate", seated: false,
+    space: "2 m × 2.5 m clear floor with a mat, nothing within reach",
+    summary: "Fighting stance, level changes, sprawls, no-contact knees and teeps, and hip escapes. Demonstrations and self-counted drills: technique and power are not scored.",
+    steps: [
+      stepFrom("jumping_jacks", { seconds: 40 }), stepFrom("mma_fighting_stance", { seconds: 40 }), stepFrom("mma_level_change", { seconds: 45 }),
+      rest(20), stepFrom("mma_knee_strike", { seconds: 45 }), stepFrom("mma_teep", { seconds: 45 }), rest(20),
+      stepFrom("mma_sprawl", { seconds: 40 }), rest(20), stepFrom("mma_hip_escape", { seconds: 45 }),
+      stepFrom("breathing_recovery", { seconds: 45 }),
+    ],
+  }),
+  starter({
     slug: "taekwondo-foundations", title: "Taekwondo Foundations", discipline: "martial_arts", level: "Beginner", impact: "Low", seated: false,
     space: "2 m × 2 m clear floor",
     summary: "Ready stance, balance and a slow chambered front kick. Hold support if you need it.",

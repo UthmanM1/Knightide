@@ -4110,5 +4110,664 @@ export const EXERCISE_DATA: unknown[] = [
   "tracks": [
    "shuttertack_slinger"
   ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mma_fighting_stance",
+  "name": "MMA fighting stance",
+  "description": "A balanced, slightly lower stance than boxing, ready to strike, defend takedowns or move.",
+  "origin": "knightide_official",
+  "discipline": "mma",
+  "category": "stance_positioning",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "shoulders",
+   "core",
+   "quadriceps"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand with feet a little wider than shoulder-width, lead foot forward, knees bent, hands up with palms slightly open, elbows in.",
+  "camera": {
+   "view": "front",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Feet staggered and wider, knees bent, weight centred."
+   },
+   {
+    "id": "guard",
+    "name": "Guard",
+    "description": "Hands high and slightly open, chin down."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Stay light on your feet with small, relaxed bounces."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your weight centred so you can move, strike or sprawl in any direction."
+   },
+   {
+    "id": "point_2",
+    "text": "Hands high, chin down, elbows close to your ribs."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Practise without contact: do not strike a person or an object, and keep a clear space around you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mma_fighting_stance.demo",
+   "mma_fighting_stance.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mma_level_change",
+  "name": "Level change drill",
+  "description": "Drop your hips from your fighting stance and take a short step forward, as if shooting for a takedown, then recover to stance.",
+  "origin": "knightide_official",
+  "discipline": "mma",
+  "category": "footwork",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "core"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Start in your MMA fighting stance with a clear space of at least 2 metres in front of you.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "stance",
+    "name": "Stance",
+    "description": "Fighting stance, hands up."
+   },
+   {
+    "id": "drop",
+    "name": "Drop",
+    "description": "Bend your knees to lower your hips, back straight, eyes forward."
+   },
+   {
+    "id": "step",
+    "name": "Step",
+    "description": "Take a short step forward with your lead foot."
+   },
+   {
+    "id": "recover",
+    "name": "Recover",
+    "description": "Push back up into your stance."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 8
+   }
+  },
+  "tempo": {
+   "guidance": "Drop and step smoothly, then recover with control. Speed comes later."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Lower with your legs, not by bending your back."
+   },
+   {
+    "id": "point_2",
+    "text": "Keep your head up and your hands in front of you."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep the step short and controlled; do not drop to your knees on a hard floor.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "Avoid this drill if you have a knee injury that affects deep bending.",
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mma_level_change.demo",
+   "mma_level_change.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "Combat-sport movements are never assessed by the camera, so you count the repetitions yourself.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mma_sprawl",
+  "name": "Sprawl",
+  "description": "From your stance, drop your hands to the mat and shoot your legs back so your hips sink, then return to your feet: the defence against a takedown.",
+  "origin": "knightide_official",
+  "discipline": "mma",
+  "category": "conditioning",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "full_body",
+   "core",
+   "chest"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Stand in your MMA fighting stance on a mat with room behind you for your legs.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "stance",
+    "name": "Stance",
+    "description": "Fighting stance, hands up."
+   },
+   {
+    "id": "drop",
+    "name": "Drop",
+    "description": "Hands to the mat in front of you."
+   },
+   {
+    "id": "sprawl",
+    "name": "Sprawl",
+    "description": "Legs shoot back, hips sink towards the mat."
+   },
+   {
+    "id": "return",
+    "name": "Return",
+    "description": "Bring your feet under you and stand back into stance."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 8
+   }
+  },
+  "tempo": {
+   "guidance": "Start slowly and land softly through your hands; build speed only when it feels controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Land softly with your hands under your shoulders."
+   },
+   {
+    "id": "point_2",
+    "text": "Sink your hips; don't let your lower back sag."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Use a mat and land through your hands, not your knees.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "Avoid this if you have a wrist, shoulder or lower-back injury.",
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mma_sprawl.demo",
+   "mma_sprawl.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "Combat-sport movements are never assessed by the camera, so you count the repetitions yourself.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mma_knee_strike",
+  "name": "Knee strike (no contact)",
+  "description": "A controlled straight knee from the rear leg, pulling the hands down as if from a clinch. Practised in the air only.",
+  "origin": "knightide_official",
+  "discipline": "mma",
+  "category": "technique_demonstration",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "hip_flexors",
+   "core",
+   "quadriceps"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand in your MMA fighting stance with hands up.",
+  "camera": {
+   "view": "front",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": true
+  },
+  "phases": [
+   {
+    "id": "stance",
+    "name": "Stance",
+    "description": "Fighting stance."
+   },
+   {
+    "id": "drive",
+    "name": "Drive",
+    "description": "Bring the rear knee up and forward while the hands draw down."
+   },
+   {
+    "id": "return",
+    "name": "Return",
+    "description": "Step the foot back into your stance."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled. Return to your stance after every knee."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Drive the knee up and forward, staying tall through your standing leg."
+   },
+   {
+    "id": "point_2",
+    "text": "Return to your stance with your hands up."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Practise without contact: do not strike a person or an object, and keep a clear space around you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mma_knee_strike.demo",
+   "mma_knee_strike.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mma_teep",
+  "name": "Front push kick (teep)",
+  "description": "Lift the lead knee, then extend the foot forward as a controlled push, and return to your stance. Practised in the air only.",
+  "origin": "knightide_official",
+  "discipline": "mma",
+  "category": "technique_demonstration",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "hip_flexors",
+   "quadriceps",
+   "core"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand in your MMA fighting stance with hands up.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": true
+  },
+  "phases": [
+   {
+    "id": "chamber",
+    "name": "Chamber",
+    "description": "Lift the lead knee."
+   },
+   {
+    "id": "extend",
+    "name": "Extend",
+    "description": "Push the foot forward."
+   },
+   {
+    "id": "return",
+    "name": "Return",
+    "description": "Re-chamber and step back into stance."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and balanced: chamber, extend, re-chamber, set down."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Lift the knee first, then push the foot out."
+   },
+   {
+    "id": "point_2",
+    "text": "Keep your hands up and your standing knee soft."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Practise without contact: do not strike a person or an object, and keep a clear space around you.",
+    "Hold a wall or chair for balance if you need to.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mma_teep.demo",
+   "mma_teep.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mma_hip_escape",
+  "name": "Hip escape (shrimp)",
+  "description": "Lying on your back, push off one foot to turn onto your side and move your hips away: a core ground movement used to create space.",
+  "origin": "knightide_official",
+  "discipline": "mma",
+  "category": "mobility",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "core",
+   "glutes",
+   "hip_flexors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Lie on your back on a mat with your knees bent and feet flat, hands in front of your chest.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "On your back, knees bent."
+   },
+   {
+    "id": "push",
+    "name": "Push",
+    "description": "Push off one foot and turn onto your side."
+   },
+   {
+    "id": "shift",
+    "name": "Shift",
+    "description": "Move your hips away, then return to your back."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 10
+   }
+  },
+  "tempo": {
+   "guidance": "Smooth and controlled, alternating sides."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Push through your foot and turn your hips, not just your shoulders."
+   },
+   {
+    "id": "point_2",
+    "text": "Keep your hands in front of your chest."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep your head off the mat or supported; don't strain your neck.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mma_hip_escape.demo",
+   "mma_hip_escape.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "Combat-sport movements are never assessed by the camera, so you count the repetitions yourself.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
  }
 ];

@@ -4,6 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import CTABand from "@/components/CTABand";
 import { Checklist, Pill, FAQRow } from "@/components/Bits";
 import { Grid, Bolt, User, Calendar, Devices } from "@/components/icons";
+import { TRIAL_DAYS } from "@/lib/trial";
 
 const plans = [
   {
@@ -31,7 +32,7 @@ const plans = [
       "Selected event broadcasts and replays",
       "Desktop, mobile, tablet and supported XR",
     ],
-    cta: "Choose Complete",
+    cta: TRIAL_DAYS ? `Try Complete free for ${TRIAL_DAYS} days` : "Choose Complete",
     variant: "amber" as const,
     highlight: true,
   },
@@ -46,14 +47,14 @@ const plans = [
       "Mobile, tablet and web access",
       "Upgrade or cancel at any time",
     ],
-    cta: "Choose Flex",
+    cta: TRIAL_DAYS ? `Try Flex free for ${TRIAL_DAYS} days` : "Choose Flex",
     variant: "secondary" as const,
   },
 ];
 
 const foundations = [
   { icon: <Grid className="h-6 w-6" />, title: "Connected Dashboard", body: "See your next session, weekly rhythm, Human Trainer notes and event access." },
-  { icon: <Bolt className="h-6 w-6" />, title: "Structured Training", body: "Gym, MMA, boxing and Taekwondo, with adaptive training formats." },
+  { icon: <Bolt className="h-6 w-6" />, title: "Structured Training", body: "Bodyweight strength, MMA, boxing, Taekwondo, football, basketball and Shuttertack, with adaptive formats." },
   { icon: <User className="h-6 w-6" />, title: "AI Trainer", body: "Clearly simulated demonstrations with optional assistive checks and limitations." },
   { icon: <User className="h-6 w-6" />, title: "Human Trainer", body: "Discover qualified coaches, book sessions and communicate securely." },
   { icon: <Calendar className="h-6 w-6" />, title: "Events", body: "Ticket purchasing, eligible broadcast, replay and moderated member chat." },
@@ -63,6 +64,7 @@ const foundations = [
 const faqs = [
   { q: "Can I use Knightide without camera access?", a: "Yes. Core sessions, demonstrations, text/audio guidance and Human Trainer options remain available. Camera-assisted movement checks are optional." },
   { q: "Are Human Trainer sessions included?", a: "Discovery and Communication are included in Complete. Appointments may have separate prices shown before booking." },
+  ...(TRIAL_DAYS ? [{ q: "Is there a free trial?", a: `Yes. New members get ${TRIAL_DAYS} days free on Complete or Flex. You add a card at checkout but aren't charged until the trial ends, and Stripe emails you before then. Cancel any time during the trial from Membership and you won't pay anything. The trial is once per member.` }] : []),
   { q: "Can I change or cancel?", a: "Yes. Manage renewal or plan changes from the signed-in Membership destination. Access continues through the paid period." },
   { q: "What happens after checkout?", a: "You receive confirmation, entitlements and a generated key, then verify your account, complete onboarding and enter Dashboard." },
   { q: "Does XR work on every headset?", a: "No. Compatibility, sensor requirements and accessibility controls vary. Check Devices before purchase or setup." },
@@ -106,6 +108,7 @@ export default function MembershipPage() {
                   )}
                 </div>
                 <div className={`mt-2 font-display text-3xl ${p.highlight ? "text-ink-950" : "text-amber-500"}`}>{p.price}</div>
+                {TRIAL_DAYS > 0 && p.price !== "£0" && <div className={`text-xs font-semibold ${p.highlight ? "text-ink-950/80" : "text-lime-400"}`}>{TRIAL_DAYS} days free for new members</div>}
                 <p className={`mt-2 text-sm ${p.highlight ? "text-ink-950/80" : "text-mist-400"}`}>{p.body}</p>
                 <ul className="mt-4 flex-1 space-y-2 text-sm">
                   {p.features.map((f) => (
