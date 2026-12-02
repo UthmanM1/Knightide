@@ -54,9 +54,9 @@ export default function HomePage() {
             </h1>
             <div className="rise-late">
               <p className="lead mt-6 max-w-[34em]">
-                Knightide brings qualified Human Trainer coaching, transparent AI Trainer
-                assistance, immersive events and connected progress into one safety-first
-                membership.
+                Knightide brings a 3D trainer, transparent AI Trainer rep counting, qualified
+                Human Trainer coaching and connected progress into one safety-first
+                membership, in your browser or VR headset.
               </p>
               <p className="mt-3 text-sm text-amber-500">
                 No hidden recording. Permissions are explicit and revocable.
@@ -190,22 +190,25 @@ export default function HomePage() {
               ratio=""
               className="!absolute inset-0 bottom-[8%] right-[8%] [transform:rotateY(6deg)]"
             />
-            <Chip title="Verified qualifications" body="Shown before you book" className="absolute bottom-0 right-0 [transform:translateZ(60px)]" />
+            <Chip title="Verified qualifications" body="Checked before they coach" className="absolute bottom-0 right-0 [transform:translateZ(60px)]" />
           </div>
           <div className="reveal">
             <span className="eyebrow">Human Trainer</span>
             <h2 className="display-2 mt-5">Qualified coaching, live and accountable</h2>
             <p className="lead mt-5 max-w-[36em]">
-              Discover coaches by discipline, relevant qualifications, availability, language
-              and accessible session format. Book remote or in-person sessions where offered.
+              Verified coaches set your sessions, see how they went and adjust your plan. Every
+              trainer's qualifications are checked first. Rolling out now as our first trainers are approved.
             </p>
             <Checklist
               items={[
-                { title: "Clear qualifications", body: "See verified qualification details and coaching scope before booking." },
-                { title: "Human connection", body: "Live coaching, private messages and scheduled progress reviews." },
+                { title: "Clear qualifications", body: "Every trainer's qualifications and insurance are verified before they can coach." },
+                { title: "Human connection", body: "Your trainer assigns sessions, reads your check-ins and sees your results." },
               ]}
             />
-            <Link href="/human-ai" className="btn-primary mt-8">Meet Human Trainers</Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/human-ai" className="btn-primary">How Human Trainers work</Link>
+              <Link href="/trainers" className="btn-secondary">Coach on Knightide</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -366,8 +369,8 @@ export default function HomePage() {
             <span className="eyebrow">Devices + Downloads</span>
             <h2 className="display-2 mt-5">Move between screens, not between plans</h2>
             <p className="lead mt-5 max-w-[36em]">
-              Download desktop and mobile apps, continue on tablet, and connect supported
-              VR/AR/XR devices. You decide what synchronizes.
+              Train in any browser on your phone, tablet or computer, install the desktop app,
+              and connect supported VR/AR/XR headsets. Phone and tablet apps are coming soon.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <Pill>Desktop</Pill>

@@ -98,7 +98,7 @@ export default function TrainingPage() {
                   { title: "Accessible format and language filters" },
                 ]}
               />
-              <Link href="/human-ai" className="btn-amber mt-6 inline-flex">Find a Human Trainer</Link>
+              <Link href="/human-ai" className="btn-amber mt-6 inline-flex">How Human Trainers work</Link>
             </div>
             <div className="card border-lime-500/60">
               <Pill>AI Trainer</Pill>

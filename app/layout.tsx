@@ -18,7 +18,7 @@ const revealBoot = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').match
 export const metadata: Metadata = {
   title: "Knightide | Premium training, on your terms",
   description:
-    "Knightide brings qualified Human Trainer coaching, transparent AI Trainer assistance, immersive events and connected progress into one safety-first membership.",
+    "Knightide brings qualified Human Trainer coaching, a 3D trainer, transparent AI Trainer rep counting, qualified Human Trainer coaching and connected progress into one safety-first membership.",
   applicationName: "Knightide",
   // Not "capable": the iPhone/iPad app isn't released yet, so Home Screen icons open in Safari.
   appleWebApp: { capable: false, title: "Knightide", statusBarStyle: "black-translucent" },
