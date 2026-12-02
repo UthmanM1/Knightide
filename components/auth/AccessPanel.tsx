@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { safeNext } from "@/lib/site";
 import SocialSignIn from "@/components/auth/SocialSignIn";
 
-type Tab = "signin" | "create" | "reset";
+type Tab = "signin" | "reset";
 const input =
   "w-full rounded-sm border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-mist-100 placeholder:text-mist-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-500";
 
@@ -42,42 +42,6 @@ function SignIn({ next, goReset }: { next: string; goReset: () => void }) {
       <Err msg={error} />
       <button type="submit" disabled={busy} className="btn-primary w-full">{busy ? "Signing in…" : "Sign in"}</button>
       <button type="button" onClick={goReset} className="text-xs text-lime-500 hover:text-lime-400">Forgot your password?</button>
-    </form>
-  );
-}
-
-function Create() {
-  const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState(false);
-  const [busy, setBusy] = useState(false);
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    setBusy(true); setError(null);
-    const res = await fetch("/api/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
-    const data = await res.json().catch(() => ({}));
-    setBusy(false);
-    if (!res.ok) return setError(data.error ?? "Could not create your account.");
-    setDone(true);
-  }
-  if (done) {
-    return (
-      <div className="space-y-3 text-sm text-mist-300">
-        <p className="font-semibold text-mist-100">Account created.</p>
-        <p>We emailed you a link to verify your address. Explorer accounts have no protected sessions. Choose a plan any time to unlock training.</p>
-        <button type="button" onClick={() => router.push("/membership")} className="btn-primary">View plans</button>
-      </div>
-    );
-  }
-  return (
-    <form onSubmit={submit} className="space-y-4">
-      <Field id="ca-email" label="Email"><input id="ca-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} /></Field>
-      <Field id="ca-pass" label="Password"><input id="ca-pass" type="password" autoComplete="new-password" minLength={12} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 12 characters" className={input} /></Field>
-      <Err msg={error} />
-      <button type="submit" disabled={busy} className="btn-primary w-full">{busy ? "Creating…" : "Create free Explorer account"}</button>
     </form>
   );
 }
@@ -131,10 +95,10 @@ function Reset() {
 
 export default function AccessPanel() {
   const params = useSearchParams();
-  const initial = (["signin", "create", "reset"].includes(params.get("tab") ?? "") ? params.get("tab") : "signin") as Tab;
+  const initial = (params.get("tab") === "reset" ? "reset" : "signin") as Tab;
   const [tab, setTab] = useState<Tab>(initial);
   const next = safeNext(params.get("next"));
-  const tabs: [Tab, string][] = [["signin", "Sign in"], ["create", "Create account"], ["reset", "Reset password"]];
+  const tabs: [Tab, string][] = [["signin", "Sign in"], ["reset", "Reset password"]];
 
   return (
     <div className="card">
@@ -158,7 +122,6 @@ export default function AccessPanel() {
       </div>
       {tab !== "reset" && <div className="mb-5"><SocialSignIn next={next} /></div>}
       {tab === "signin" && <SignIn next={next} goReset={() => setTab("reset")} />}
-      {tab === "create" && <Create />}
       {tab === "reset" && <Reset />}
     </div>
   );

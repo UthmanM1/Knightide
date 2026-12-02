@@ -3,12 +3,12 @@ import { stripe } from "@/lib/stripe";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createEmailLink } from "@/lib/auth-links";
-import { decryptKey } from "@/lib/keys";
 import { sendEmail } from "@/lib/email/send";
-import { verifyEmail, welcomeEmail } from "@/lib/email/templates";
+import { verifyEmail } from "@/lib/email/templates";
+import { issueMemberKey, sendKeyEmail } from "@/lib/membership";
 import { rateLimit } from "@/lib/rate-limit";
 
-// POST { session_id? } — resend the verification email (with the member key if one is pending).
+// POST { session_id? }: email the member their key and a verification link.
 export async function POST(request: Request) {
   const { session_id } = await request.json().catch(() => ({}));
   const db = createAdminClient();
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   if (!userId && typeof session_id === "string") {
     try {
       const s = await stripe.checkout.sessions.retrieve(session_id);
-      if (s.payment_status === "paid") userId = s.metadata?.user_id ?? null;
+      if (s.status === "complete") userId = s.metadata?.user_id ?? null;
     } catch {}
   }
   if (!userId) return NextResponse.json({ error: "Sign in first" }, { status: 401 });
@@ -30,12 +30,15 @@ export async function POST(request: Request) {
   const email = u?.user?.email;
   if (!email) return NextResponse.json({ error: "Account not found" }, { status: 404 });
 
-  const url = await createEmailLink(email, "magiclink", "/onboarding");
-  const { data: row } = await db.from("member_keys").select("key_encrypted").eq("user_id", userId).eq("used", false).not("key_encrypted", "is", null).limit(1).maybeSingle();
-  const mail = row?.key_encrypted
-    ? welcomeEmail({ planName: "member", key: decryptKey(row.key_encrypted), verifyUrl: url })
-    : verifyEmail(url);
-  const sent = await sendEmail(email, mail.subject, mail.html, mail.text);
+  // Send the member key (creating one if they never got it) with a one-click verification link.
+  const key = await issueMemberKey(db, userId);
+  const { data: ent } = await db.from("entitlements").select("plan_id").eq("user_id", userId).maybeSingle();
+  let sent: { ok: boolean };
+  if (key) sent = await sendKeyEmail({ email, key, planId: ent?.plan_id ?? "explorer" });
+  else {
+    const mail = verifyEmail(await createEmailLink(email, "magiclink", "/onboarding"));
+    sent = await sendEmail(email, mail.subject, mail.html, mail.text);
+  }
   if (!sent.ok) return NextResponse.json({ error: "We couldn't send the email right now. Please try again shortly." }, { status: 502 });
   return NextResponse.json({ sent: true });
 }

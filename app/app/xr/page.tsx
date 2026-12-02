@@ -6,11 +6,13 @@ import { getMember } from "@/lib/member";
 
 export const metadata = { title: "XR sessions | Knightide" };
 
+const EXPLORER_SESSIONS = ["first-steps", "boxing-basics", "shuttertack-prep", "mobility-recovery"];
+
 export default async function XRSessions() {
   const { supabase, user } = await getMember();
 
   // These tables come from supabase/migration-003-coaching.sql; until it's run, fall back to starters only.
-  const [profile, links, assignments] = await Promise.all([
+  const [profile, links, assignments, ent] = await Promise.all([
     supabase.from("profiles").select("guidance_mode").eq("id", user.id).maybeSingle(),
     supabase.from("coach_clients").select("coach_id").eq("client_id", user.id).eq("status", "active"),
     supabase
@@ -19,7 +21,10 @@ export default async function XRSessions() {
       .eq("client_id", user.id)
       .eq("is_archived", false)
       .order("created_at", { ascending: false }),
+    supabase.from("entitlements").select("plan_id").eq("user_id", user.id).maybeSingle(),
   ]);
+  const explorer = !ent.data?.plan_id || ent.data.plan_id === "explorer";
+  const starters = explorer ? XR_SESSIONS.filter((s) => EXPLORER_SESSIONS.includes(s.slug)) : XR_SESSIONS;
 
   const guidance = (profile.data?.guidance_mode as Guidance | undefined) ?? "mixed";
   const hasCoach = (links.data?.length ?? 0) > 0;
@@ -29,7 +34,11 @@ export default async function XRSessions() {
 
   const groups: SessionGroup[] = [];
   if (assigned.length) groups.push({ title: "From your trainer", description: "Sessions your Human Trainer has set for you.", sessions: assigned });
-  groups.push({ title: "Starter sessions", description: "Built-in sessions across every discipline.", sessions: XR_SESSIONS });
+  groups.push({
+    title: "Starter sessions",
+    description: explorer ? "Explorer includes these sessions. Upgrade in Membership for every discipline, including MMA, Taekwondo, football and basketball." : "Built-in sessions across every discipline.",
+    sessions: starters,
+  });
 
   return (
     <>

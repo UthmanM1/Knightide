@@ -13,7 +13,7 @@ export function ResendVerificationButton() {
       const res = await fetch("/api/auth/resend-verification", { method: "POST" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Could not resend");
-      push("Verification email sent");
+      push("Email sent. Check your inbox (and spam folder).");
     } catch (e) {
       push((e as Error).message);
     } finally {
@@ -23,7 +23,7 @@ export function ResendVerificationButton() {
 
   return (
     <button type="button" onClick={resend} disabled={resending} className="btn-primary mt-4">
-      {resending ? "Sending…" : "Resend verification email"}
+      {resending ? "Sending…" : "Email me my key"}
     </button>
   );
 }

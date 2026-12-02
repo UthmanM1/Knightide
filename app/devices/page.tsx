@@ -210,7 +210,7 @@ export default function DevicesPage() {
         description="Subscribe, verify your account and continue to the signed-in Devices and Downloads utilities for protected setup."
         ctas={[
           { label: "Install the app", href: "#install", variant: "dark" },
-          { label: "Subscribe", href: "/access#subscribe", variant: "amber" },
+          { label: "Subscribe", href: "/access#join", variant: "amber" },
         ]}
       />
     </>

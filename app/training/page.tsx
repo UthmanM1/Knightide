@@ -184,7 +184,7 @@ export default function TrainingPage() {
         title="Start with a clear training setup"
         description="Subscribe, choose your disciplines and access preferences, then continue to the protected Dashboard and Training destinations."
         ctas={[
-          { label: "Subscribe for training", href: "/access#subscribe", variant: "amber" },
+          { label: "Subscribe for training", href: "/access#join", variant: "amber" },
           { label: "Compare plans", href: "/membership", variant: "dark" },
         ]}
       />

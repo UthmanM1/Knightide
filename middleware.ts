@@ -1,11 +1,13 @@
-import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Route protection (build spec section 4):
-//   logged out                -> /access?next=<path>
-//   no active entitlement     -> /membership
-//   not verified              -> /verify
-//   not onboarded             -> /onboarding
+// Route protection. Joining is: choose plan -> account -> member key (/welcome) -> onboarding -> member area.
+//   logged out        -> /access?next=<path>
+//   not verified      -> /welcome  (shows the member key and verifies it)
+//   not onboarded     -> /onboarding
+//   Explorer (free)   -> paid-only areas redirect to Membership with an upgrade prompt
+const PAID_ONLY = ["/app/training", "/app/events", "/app/communication"];
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const response = NextResponse.next();
@@ -32,22 +34,27 @@ export async function middleware(request: NextRequest) {
   }
 
   const [{ data: ent }, { data: profile }] = await Promise.all([
-    supabase.from("entitlements").select("active, verified").eq("user_id", user.id).maybeSingle(),
+    supabase.from("entitlements").select("active, verified, plan_id").eq("user_id", user.id).maybeSingle(),
     supabase.from("profiles").select("onboarding_completed_at").eq("id", user.id).maybeSingle(),
   ]);
   const verified = !!ent?.verified;
   const onboarded = !!profile?.onboarding_completed_at;
+  const home = onboarded ? "/app/dashboard" : "/onboarding";
 
-  if (pathname.startsWith("/verify")) return verified ? redirect(onboarded ? "/app/dashboard" : "/onboarding") : response;
+  // /verify is the old name for /welcome.
+  if (pathname.startsWith("/verify")) return redirect(verified ? home : "/welcome");
   if (pathname.startsWith("/onboarding")) {
-    if (!ent?.active) return redirect("/membership");
-    if (!verified) return redirect("/verify");
+    if (!verified) return redirect("/welcome");
     return onboarded ? redirect("/app/dashboard") : response;
   }
   // /app/*
-  if (!ent?.active) return redirect("/membership");
-  if (!verified) return redirect("/verify");
+  if (!ent) return redirect("/welcome");
+  if (!verified) return redirect("/welcome");
   if (!onboarded) return redirect("/onboarding");
+  const explorer = !ent.active || !ent.plan_id || ent.plan_id === "explorer";
+  if (explorer && PAID_ONLY.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
+    return redirect(`/app/membership?upgrade=${encodeURIComponent(pathname.split("/")[2] ?? "")}`);
+  }
   return response;
 }
 

@@ -218,7 +218,7 @@ export default function HumanAiPage() {
         title="Choose who (or what) guides each session"
         description="Subscribe to compare Human Trainer options, explore AI Trainer demonstrations and set camera, sensor and accessibility preferences before training begins."
         ctas={[
-          { label: "Subscribe now", href: "/access#subscribe", variant: "amber" },
+          { label: "Subscribe now", href: "/access#join", variant: "amber" },
           { label: "Read privacy", href: "/privacy", variant: "dark" },
         ]}
       />

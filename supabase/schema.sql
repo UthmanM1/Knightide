@@ -99,8 +99,8 @@ create policy "subscriptions: admin read all" on public.subscriptions for select
 
 create table public.entitlements (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  plan_id text references public.plans(id),
-  active boolean not null default false,
+  plan_id text references public.plans(id) default 'explorer',
+  active boolean not null default true,
   verified boolean not null default false,
   updated_at timestamptz not null default now()
 );

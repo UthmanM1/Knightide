@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { safeNext } from "@/lib/site";
+import { ensureMemberRows } from "@/lib/membership";
 
 // Return point for "Continue with Google / Apple" (Supabase OAuth, PKCE).
 export async function GET(request: NextRequest) {
@@ -20,8 +21,7 @@ export async function GET(request: NextRequest) {
 
   // First sign-in: create the same rows as email sign-up. Never overwrite an existing membership.
   const db = createAdminClient();
-  await db.from("profiles").upsert({ id: user.id }, { onConflict: "id", ignoreDuplicates: true });
-  await db.from("entitlements").upsert({ user_id: user.id, active: false, verified: false }, { onConflict: "user_id", ignoreDuplicates: true });
+  await ensureMemberRows(db, user.id);
   // Google and Apple have already verified the email address.
   if (user.email_confirmed_at) {
     await db.from("entitlements").update({ verified: true, updated_at: new Date().toISOString() }).eq("user_id", user.id).eq("verified", false);

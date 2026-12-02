@@ -132,7 +132,7 @@ export default function EventsPage() {
         title="Choose your next Knightide event"
         description="Subscribe for eligible member access, then continue through Success, Verification and Onboarding to the signed-in Events destination."
         ctas={[
-          { label: "Subscribe for access", href: "/access#subscribe", variant: "amber" },
+          { label: "Subscribe for access", href: "/access#join", variant: "amber" },
           { label: "Browse tickets", href: "#calendar", variant: "dark" },
         ]}
       />

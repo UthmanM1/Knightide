@@ -5,11 +5,12 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { isEmail, siteUrl } from "@/lib/site";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { TRIAL_DAYS } from "@/lib/trial";
+import { PAID_PLANS, ensureMemberRows, findStripeHistory, syncSubscription } from "@/lib/membership";
 
-// POST { planId, email?, password? }
-// Signed-in users just pick a plan. New visitors send email + password: we create
-// the account, sign them in, then open Stripe Checkout (hosted). Card details are
-// only ever entered on Stripe's page.
+// POST { planId, email?, password? }  (paid plans: Flex or Complete)
+// New visitors send email + password: we create the account (as Explorer), sign them in, then open
+// Stripe Checkout. Members who already have a live subscription are recognised and sent to /welcome
+// instead of checking out twice. Card details are only ever entered on Stripe's page.
 export async function POST(request: Request) {
   const body = await request.json().catch(() => ({}));
   const { planId, email, password } = body as { planId?: string; email?: string; password?: string };
@@ -35,35 +36,33 @@ export async function POST(request: Request) {
     if (created.error || !created.data.user) {
       const exists = /already|registered|exists/i.test(created.error?.message ?? "");
       return NextResponse.json(
-        {
-          error: exists
-            ? "An account with this email already exists. Sign in, then choose a plan on the Membership page."
-            : "Could not create your account. Please try again.",
-        },
+        { error: exists ? "An account with this email already exists. Sign in first, then choose your plan." : "Could not create your account. Please try again." },
         { status: exists ? 409 : 400 }
       );
     }
-    await db.from("profiles").upsert({ id: created.data.user.id });
-    await db.from("entitlements").upsert({ user_id: created.data.user.id, active: false, verified: false });
-    // Sign in so the browser has a session when it comes back from Stripe.
+    // Every account starts as Explorer, so abandoning checkout still leaves a working free account.
+    await ensureMemberRows(db, created.data.user.id);
     const signedIn = await supabase.auth.signInWithPassword({ email, password });
     user = signedIn.data.user ?? created.data.user;
   }
 
-  const { data: ent } = await db.from("entitlements").select("active").eq("user_id", user.id).maybeSingle();
-  if (ent?.active) {
-    return NextResponse.json({ error: "You already have an active membership. Manage it from your Membership page." }, { status: 409 });
+  await ensureMemberRows(db, user.id);
+  const { data: ent } = await db.from("entitlements").select("active, plan_id").eq("user_id", user.id).maybeSingle();
+  if (ent?.active && (PAID_PLANS as readonly string[]).includes(ent.plan_id ?? "")) {
+    return NextResponse.json({ url: "/welcome", already: true });
   }
 
-  const { data: prior } = await db
-    .from("subscriptions")
-    .select("stripe_customer_id")
-    .eq("user_id", user.id)
-    .limit(1)
-    .maybeSingle();
+  // Stripe may already have a subscription for this person (for example a webhook that never arrived).
+  // Recognise it instead of sending them through checkout again.
+  const history = await findStripeHistory(user.id, user.email);
+  if (history.live) {
+    await syncSubscription(history.live, user.id);
+    return NextResponse.json({ url: "/welcome", already: true });
+  }
 
-  // Free trial for first-time members only: anyone who has subscribed before pays from day one.
-  const trial = TRIAL_DAYS > 0 && !prior;
+  const prior = history.customerId ? { stripe_customer_id: history.customerId } : null;
+  // Free trial for first-time members only: anyone Stripe has seen subscribe before pays from day one.
+  const trial = TRIAL_DAYS > 0 && !history.hadAny;
 
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
@@ -77,7 +76,7 @@ export async function POST(request: Request) {
       ...(trial ? { trial_period_days: TRIAL_DAYS, trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } } } : {}),
     },
     success_url: `${siteUrl()}/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${siteUrl()}/access#subscribe`,
+    cancel_url: `${siteUrl()}/access?plan=${planId}#join`,
   });
 
   return NextResponse.json({ url: session.url });

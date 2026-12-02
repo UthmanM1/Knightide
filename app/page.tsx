@@ -51,7 +51,7 @@ export default function HomePage() {
               No hidden recording &middot; Permissions are explicit and revocable
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/access#subscribe" className="btn-primary">Start membership</Link>
+              <Link href="/access#join" className="btn-primary">Start membership</Link>
               <Link href="/human-ai" className="btn-secondary">See how it works</Link>
             </div>
           </div>

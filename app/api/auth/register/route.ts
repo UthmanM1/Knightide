@@ -1,13 +1,12 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { createEmailLink } from "@/lib/auth-links";
-import { sendEmail } from "@/lib/email/send";
-import { verifyEmail } from "@/lib/email/templates";
 import { isEmail } from "@/lib/site";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { ensureMemberRows, issueMemberKey, sendKeyEmail } from "@/lib/membership";
 
-// Explorer (free) account: no checkout, no protected sessions.
+// Free Explorer account: created immediately, gets a one-time member key (shown on /welcome and
+// emailed), then verify -> onboarding -> member area with Explorer access.
 export async function POST(request: Request) {
   const { email, password } = await request.json().catch(() => ({}));
   if (!isEmail(email)) return NextResponse.json({ error: "Enter a valid email address" }, { status: 400 });
@@ -23,22 +22,19 @@ export async function POST(request: Request) {
   if (created.error || !created.data.user) {
     const exists = /already|registered|exists/i.test(created.error?.message ?? "");
     return NextResponse.json(
-      { error: exists ? "An account with this email already exists. Try signing in." : "Could not create your account." },
+      { error: exists ? "An account with this email already exists. Sign in instead." : "Could not create your account." },
       { status: exists ? 409 : 400 }
     );
   }
   const id = created.data.user.id;
-  await db.from("profiles").upsert({ id });
-  await db.from("entitlements").upsert({ user_id: id, active: false, verified: false });
-
+  await ensureMemberRows(db, id);
   try {
-    const url = await createEmailLink(email, "magiclink", "/membership");
-    const mail = verifyEmail(url);
-    await sendEmail(email, mail.subject, mail.html, mail.text);
+    const key = await issueMemberKey(db, id);
+    if (key) await sendKeyEmail({ email, key, planId: "explorer" });
   } catch (e) {
-    console.error("Verification email failed:", e);
+    console.error("Explorer key email failed:", e);
   }
 
   await createClient().auth.signInWithPassword({ email, password });
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, next: "/welcome" });
 }
