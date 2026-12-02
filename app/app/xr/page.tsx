@@ -8,7 +8,9 @@ export const metadata = { title: "XR sessions | Knightide" };
 
 const EXPLORER_SESSIONS = ["first-steps", "boxing-basics", "shuttertack-prep", "mobility-recovery"];
 
-export default async function XRSessions() {
+const GUIDANCE: Guidance[] = ["human", "ai", "mixed"];
+
+export default async function XRSessions({ searchParams }: { searchParams: { session?: string; guidance?: string } }) {
   const { supabase, user } = await getMember();
 
   // These tables come from supabase/migration-003-coaching.sql; until it's run, fall back to starters only.
@@ -26,7 +28,9 @@ export default async function XRSessions() {
   const explorer = !ent.data?.plan_id || ent.data.plan_id === "explorer";
   const starters = explorer ? XR_SESSIONS.filter((s) => EXPLORER_SESSIONS.includes(s.slug)) : XR_SESSIONS;
 
-  const guidance = (profile.data?.guidance_mode as Guidance | undefined) ?? "mixed";
+  // ?guidance=ai and ?session=<slug> let other pages (Training) open a specific session.
+  const asked = GUIDANCE.find((g) => g === searchParams.guidance);
+  const guidance = asked ?? (profile.data?.guidance_mode as Guidance | undefined) ?? "mixed";
   const hasCoach = (links.data?.length ?? 0) > 0;
   const assigned = (assignments.data ?? [])
     .filter((a) => a.program && !(a.program as unknown as ProgramRow).is_archived)
@@ -46,7 +50,7 @@ export default async function XRSessions() {
         title="XR sessions"
         description="Train with a Human Trainer, the AI Trainer or both. Sessions run in VR or AR on a supported headset, or on screen on any device."
       />
-      <XRPlayer groups={groups} signedIn initialGuidance={guidance} hasCoach={hasCoach} />
+      <XRPlayer groups={groups} signedIn initialGuidance={guidance} hasCoach={hasCoach} initialSlug={searchParams.session} />
     </>
   );
 }
