@@ -59,11 +59,16 @@ export const CYCLE: Record<Move, number> = {
   calfRaise: 2.6, birdDog: 5, deadBug: 5, highKnees: 0.6, buttKicks: 0.6, mountainClimber: 0.8, burpee: 4,
   sumoSquat: 3.4, sideLunge: 5, hipHinge: 3.4, singleLegBridge: 3.4, quadStretch: 10, shoulderTaps: 2,
   skaterStep: 1.8, southpawGuard: 1.1,
+  walkingLunge: 6, jockeyStance: 2.4, standingStart: 3.5, decelerate: 4, kickSwing: 3, sideFootPass: 3,
+  cutStep: 3, goalkeeperShuffle: 2.4, jumpLoad: 3, landing: 2.6, pivot: 3.2, shootingPrep: 3, overheadPass: 3,
+  closeOut: 4, reboundReach: 2.8, directionDrill: 6, boxingInOut: 2.2, boxingSideStep: 2.2, guardRecovery: 2.4,
+  maBalance: 8, hipCircles: 6, ankleRocks: 3, openBook: 5, aSkip: 1, repeatedSprint: 5, reactionShuffle: 4,
+  backpedal: 4, multiFootwork: 4, bodyPosition: 5, crossCrawl: 2.4, firstStep: 4, enduranceCircuit: 12,
 };
 
 export const isSeatedMove = (m: Move) => m === "seatedArmRaise" || m === "seatedMarch";
 export const isFloorMove = (m: Move) => m === "pushup" || m === "plank" || m === "gluteBridge" || m === "catCow" || m === "hipEscape" || m === "bridgeRoll" || m === "sitOut"
-  || m === "birdDog" || m === "deadBug" || m === "mountainClimber" || m === "singleLegBridge" || m === "shoulderTaps";
+  || m === "birdDog" || m === "deadBug" || m === "mountainClimber" || m === "singleLegBridge" || m === "shoulderTaps" || m === "openBook";
 
 // Hip height that keeps the lowest foot on the floor.
 function groundHip(p: Pose) {
@@ -647,6 +652,377 @@ export function poseFor(move: Move, time: number, seated: boolean): Pose {
       out.floor = fl;
       return out;
     }
+    case "walkingLunge": {
+      // Side-on: alternating lunges that travel across the stage.
+      p.yaw = Math.PI / 2;
+      const half = t < 0.5, d = wave((t * 2) % 1);
+      const f = half ? 0 : 1, bk = half ? 1 : 0;
+      p.hipX[f] = -1.25 * d; p.kneeX[f] = 1.25 * d;
+      p.hipX[bk] = 0.25 * d; p.kneeX[bk] = 1.2 * d;
+      p.shoulderX = [half ? 0.4 * d : -0.4 * d, half ? -0.4 * d : 0.4 * d]; p.elbowX = [-1.2, -1.2];
+      p.shiftX = -0.45 + 0.9 * t;
+      break;
+    }
+    case "jockeyStance": {
+      // Football defending: low, side-on and staggered, edging backwards with arms out.
+      crouch(p, 0.45);
+      p.hipX[0] -= 0.3; p.hipX[1] += 0.3;
+      p.spineY = 0.5; p.hipZ2 = [0.16, 0.16];
+      p.shoulderX = [-0.3, -0.3]; p.shoulderZ = [0.75, 0.75]; p.elbowX = [-0.5, -0.5];
+      p.hipZ += -0.1 * Math.sin(TAU * t);
+      p.shiftX = 0.06 * Math.sin(TAU * t * 2);
+      break;
+    }
+    case "standingStart": {
+      // Staggered standing start, lean from the ankles, then drive out for a few strides.
+      p.yaw = Math.PI / 2;
+      if (t < 0.4) {
+        p.spineX = 0.5; p.hipX = [-0.55, 0.3]; p.kneeX = [0.75, 0.35];
+        p.shoulderX = [0.6, -0.9]; p.elbowX = [-1.5, -1.5];
+        p.shiftX = -0.3;
+      } else {
+        const k = (t - 0.4) / 0.6, s = Math.sin(TAU * k * 3);
+        const l = Math.max(0, s), r = Math.max(0, -s);
+        p.spineX = 0.5 - 0.3 * smooth(k * 2);
+        p.hipX = [-1.3 * l + 0.35 * r, -1.3 * r + 0.35 * l]; p.kneeX = [1.6 * l + 0.35, 1.6 * r + 0.35];
+        p.shoulderX = [1.0 * s, -1.0 * s]; p.elbowX = [-1.6, -1.6];
+        p.shiftX = -0.3 + 0.75 * smooth(k);
+      }
+      break;
+    }
+    case "decelerate": {
+      // Jog, shorten into choppy steps, then sink into a balanced athletic stance.
+      if (t < 0.7) {
+        const fast = t > 0.45, s = Math.sin(TAU * t * (fast ? 14 : 6));
+        const l = Math.max(0, s), r = Math.max(0, -s), lift = fast ? 0.45 : 0.95;
+        p.hipX = [-lift * l, -lift * r]; p.kneeX = [(lift + 0.4) * l, (lift + 0.4) * r];
+        p.shoulderX = [0.7 * s, -0.7 * s]; p.elbowX = [-1.5, -1.5];
+        p.spineX = fast ? 0.1 : 0.22;
+        if (fast) crouch(p, 0.35 * smooth((t - 0.45) / 0.25));
+        p.hipZ += fast ? 0 : 0.2 * Math.sin(Math.PI * t / 0.45);
+      } else {
+        crouch(p, 0.45);
+        p.hipZ2 = [0.16, 0.16];
+        p.shoulderX = [-0.5, -0.5]; p.shoulderZ = [0.4, 0.4]; p.elbowX = [-1.2, -1.2];
+      }
+      break;
+    }
+    case "kickSwing": {
+      // Plant, swing the kicking leg back, then through slowly with the opposite arm forward.
+      const back = t < 0.35 ? smooth(t / 0.35) : t < 0.5 ? 1 - smooth((t - 0.35) / 0.15) : 0;
+      const thru = t < 0.35 ? 0 : t < 0.55 ? smooth((t - 0.35) / 0.2) : t < 0.85 ? 1 - smooth((t - 0.55) / 0.3) : 0;
+      p.hipX[0] = 0.65 * back - 1.25 * thru; p.kneeX[0] = 1.3 * back + 0.25 * thru;
+      p.kneeX[1] = 0.25;
+      p.shoulderX = [0.3 * thru, -0.8 * thru]; p.shoulderZ = [0.5, 0.6]; p.elbowX = [-0.5, -0.5];
+      p.spineX = 0.1 - 0.15 * thru;
+      break;
+    }
+    case "sideFootPass": {
+      // Open the hips, draw the passing leg back, then sweep it through low with the inside of the foot.
+      p.spineY = -0.25;
+      const back = t < 0.35 ? smooth(t / 0.35) : t < 0.5 ? 1 - smooth((t - 0.35) / 0.15) : 0;
+      const thru = t < 0.35 ? 0 : t < 0.55 ? smooth((t - 0.35) / 0.2) : t < 0.8 ? 1 - smooth((t - 0.55) / 0.25) : 0;
+      p.hipZ2[0] = 0.1 + 0.3 * (back + thru);
+      p.hipX[0] = 0.35 * back - 0.6 * thru; p.kneeX[0] = 0.7 * back + 0.35 * thru;
+      p.kneeX[1] = 0.3;
+      p.shoulderZ = [0.7, 0.7]; p.elbowX = [-0.4, -0.4];
+      break;
+    }
+    case "cutStep": {
+      // Run in place, plant wide on one foot, then push off hard the other way.
+      if (t < 0.4) {
+        const s = Math.sin(TAU * t * 7), l = Math.max(0, s), r = Math.max(0, -s);
+        p.hipX = [-0.9 * l, -0.9 * r]; p.kneeX = [1.3 * l, 1.3 * r];
+        p.shoulderX = [0.7 * s, -0.7 * s]; p.elbowX = [-1.5, -1.5]; p.spineX = 0.2;
+      } else {
+        const plant = t < 0.55 ? smooth((t - 0.4) / 0.15) : 1 - smooth((t - 0.55) / 0.3);
+        const push = t < 0.55 ? 0 : smooth((t - 0.55) / 0.2);
+        crouch(p, 0.45 * plant + 0.1);
+        p.hipZ2 = [0.04 + 0.4 * plant, 0.04 + 0.1 * plant];
+        p.spineY = 0.4 * plant - 0.3 * push;
+        p.shoulderX = [-0.6 * plant, 0.5 * plant]; p.elbowX = [-1.4, -1.4];
+        p.shiftX = 0.18 * plant - 0.45 * push * (1 - smooth((t - 0.8) / 0.2));
+        p.hipX[1] -= 0.6 * push * (1 - push);
+      }
+      break;
+    }
+    case "goalkeeperShuffle": {
+      crouch(p, 0.48);
+      p.shoulderX = [-0.5, -0.5]; p.shoulderZ = [0.95, 0.95]; p.elbowX = [-0.7, -0.7];
+      p.shiftX = 0.4 * Math.sin(TAU * t);
+      const step = Math.abs(Math.cos(TAU * t * 2));
+      p.hipZ2 = [0.12 + 0.14 * step, 0.12 + 0.14 * step];
+      break;
+    }
+    case "jumpLoad": {
+      // Swing the arms back as the hips load, pause, then drive the arms up onto the toes (no jump).
+      const load = t < 0.35 ? smooth(t / 0.35) : t < 0.55 ? 1 : 1 - smooth((t - 0.55) / 0.15);
+      const rise = t < 0.55 ? 0 : t < 0.7 ? smooth((t - 0.55) / 0.15) : 1 - smooth((t - 0.75) / 0.25);
+      crouch(p, 0.55 * load);
+      p.shoulderX = [0.9 * load - 2.6 * rise, 0.9 * load - 2.6 * rise]; p.elbowX = [-0.15, -0.15];
+      break;
+    }
+    case "reboundReach": {
+      // Wide base, hands up ready, load and jump to reach high with both hands, land wide.
+      p.hipZ2 = [0.2, 0.2];
+      const load = t < 0.3 ? smooth(t / 0.3) : t < 0.4 ? 1 - smooth((t - 0.3) / 0.1) : t > 0.65 ? 0.6 * smooth((t - 0.65) / 0.15) * (1 - smooth((t - 0.85) / 0.15)) : 0;
+      const air = t > 0.38 && t < 0.65 ? Math.sin(Math.PI * (t - 0.38) / 0.27) : 0;
+      crouch(p, 0.45 * load);
+      p.shoulderX = [-1.6 - 1.3 * air, -1.6 - 1.3 * air]; p.elbowX = [-1.4 + 1.3 * air, -1.4 + 1.3 * air]; p.shoulderZ = [0.3, 0.3];
+      p.hipY = groundHip(p) + 0.2 * air;
+      return p;
+    }
+    case "landing": {
+      // A small hop, then a soft landing that absorbs into a balanced squat.
+      const air = t < 0.25 ? Math.sin(Math.PI * t / 0.25) : 0;
+      const absorb = t < 0.25 ? 0 : t < 0.4 ? smooth((t - 0.25) / 0.15) : t < 0.65 ? 1 : 1 - smooth((t - 0.65) / 0.3);
+      crouch(p, 0.7 * absorb);
+      p.hipZ2 = [0.1, 0.1];
+      p.shoulderX = [-2.4 * air - 1.0 * absorb, -2.4 * air - 1.0 * absorb]; p.elbowX = [-0.3, -0.3];
+      p.hipY = groundHip(p) + 0.16 * air;
+      return p;
+    }
+    case "pivot": {
+      // Triple threat, turning on the planted lead foot while the free foot steps around.
+      crouch(p, 0.42);
+      p.shoulderX = [-0.75, -0.75]; p.shoulderZ = [0.15, 0.15]; p.elbowX = [-1.5, -1.5];
+      p.yaw = 0.9 * Math.sin(TAU * t);
+      const step = Math.abs(Math.sin(TAU * t * 2));
+      p.hipX[1] += -0.35 * step; p.kneeX[1] += 0.35 * step;
+      p.shiftX = -0.12 * Math.sin(TAU * t);
+      break;
+    }
+    case "shootingPrep": {
+      // Dip the knees with the ball set at the forehead, then rise and extend the shooting arm.
+      const dip = t < 0.35 ? smooth(t / 0.35) : t < 0.5 ? 1 - smooth((t - 0.35) / 0.15) : 0;
+      const rel = t < 0.4 ? 0 : t < 0.55 ? smooth((t - 0.4) / 0.15) : t < 0.75 ? 1 : 1 - smooth((t - 0.75) / 0.25);
+      crouch(p, 0.12 + 0.35 * dip);
+      p.shoulderX = [-1.7 - 0.3 * rel, -2.0 - 0.7 * rel]; p.shoulderZ = [0.35, 0.05];
+      p.elbowX = [-1.6, -2.1 + 1.95 * rel];
+      if (rel > 0) p.hipY = groundHip(p) + 0.04 * rel;
+      if (rel > 0) return p;
+      break;
+    }
+    case "overheadPass": {
+      // Ball overhead with both hands behind the head, step in and extend both arms forward.
+      const set = t < 0.35 ? smooth(t / 0.35) : 1;
+      const pass = t < 0.4 ? 0 : t < 0.55 ? smooth((t - 0.4) / 0.15) : t < 0.75 ? 1 : 1 - smooth((t - 0.75) / 0.25);
+      const back = t > 0.75 ? 1 - smooth((t - 0.75) / 0.25) : 1;
+      p.shoulderX = [(-2.9 * set) * back + 1.2 * pass, (-2.9 * set) * back + 1.2 * pass];
+      p.elbowX = [-1.6 * set * (1 - pass) - 0.05, -1.6 * set * (1 - pass) - 0.05];
+      p.hipX[0] = -0.5 * pass; p.kneeX[0] = 0.35 * pass; p.hipX[1] = 0.25 * pass; p.kneeX[1] = 0.15 * pass;
+      p.spineX = 0.2 * pass;
+      break;
+    }
+    case "closeOut": {
+      // Run a few steps forward, chop the feet to arrive balanced, one hand high to contest.
+      if (t < 0.35) {
+        const s = Math.sin(TAU * t * 6), l = Math.max(0, s), r = Math.max(0, -s);
+        p.hipX = [-1.0 * l + 0.3 * r, -1.0 * r + 0.3 * l]; p.kneeX = [1.4 * l + 0.3, 1.4 * r + 0.3];
+        p.shoulderX = [0.8 * s, -0.8 * s]; p.elbowX = [-1.5, -1.5]; p.spineX = 0.3;
+        p.hipZ = 0.35 * smooth(t / 0.35) - 0.2;
+      } else {
+        const chop = t < 0.55 ? Math.abs(Math.sin(TAU * t * 12)) : 0;
+        crouch(p, 0.45);
+        p.hipX[0] -= 0.25 * chop; p.kneeX[0] += 0.3 * chop;
+        p.hipZ2 = [0.18, 0.18];
+        const up = smooth((t - 0.45) / 0.15);
+        p.shoulderX = [-0.4 - 2.4 * up, -0.35]; p.shoulderZ = [0.3, 1.0]; p.elbowX = [-0.3, -0.4];
+        p.hipZ += 0.15 - 0.35 * smooth((t - 0.8) / 0.2);
+      }
+      break;
+    }
+    case "directionDrill": {
+      // Shuffle one way, stop and balance on one leg, shuffle back, balance on the other.
+      const q = Math.floor(t * 4), k = (t * 4) % 1;
+      if (q === 0 || q === 2) {
+        const dir = q === 0 ? 1 : -1;
+        crouch(p, 0.4);
+        p.shoulderZ = [0.7, 0.7]; p.elbowX = [-0.5, -0.5];
+        p.shiftX = dir * (-0.3 + 0.6 * smooth(k));
+        const step = Math.abs(Math.cos(TAU * k * 2));
+        p.hipZ2 = [0.12 + 0.12 * step, 0.12 + 0.12 * step];
+      } else {
+        const lift = q === 1 ? 1 : 0, stand = lift === 1 ? 0 : 1;
+        const h = smooth(Math.min(1, k * 4)) * (1 - smooth((k - 0.8) / 0.2));
+        p.hipX[lift] = -1.2 * h; p.kneeX[lift] = 1.4 * h; p.kneeX[stand] = 0.12;
+        p.shoulderZ = [0.5 + 0.2 * h, 0.5 + 0.2 * h]; p.elbowX = [-0.3, -0.3];
+        p.shiftX = q === 1 ? 0.3 : -0.3;
+      }
+      break;
+    }
+    case "boxingInOut": {
+      // Step in with the lead foot and follow; step out with the back foot and follow.
+      guard(p);
+      crouch(p, 0.14);
+      p.hipZ += 0.22 * Math.sin(TAU * t);
+      const step = Math.abs(Math.sin(TAU * t * 2));
+      p.hipX[0] -= 0.12 * step; p.hipX[1] += 0.12 * step;
+      break;
+    }
+    case "boxingSideStep": {
+      // Step to the side with the near foot, then bring the other foot back to stance width.
+      guard(p);
+      crouch(p, 0.14);
+      p.shiftX = 0.3 * Math.sin(TAU * t);
+      const step = Math.abs(Math.cos(TAU * t * 2));
+      p.hipZ2 = [0.06 + 0.12 * step, 0.06 + 0.12 * step];
+      break;
+    }
+    case "guardRecovery": {
+      // Extend the lead hand and snap it straight back to the guard; drop both hands and bring them back up.
+      guard(p);
+      crouch(p, 0.12);
+      if (t < 0.5) {
+        const k = wave(t * 2);
+        p.shoulderX[0] = -0.85 - 0.7 * k; p.elbowX[0] = -2.2 + 2.1 * k; p.shoulderZ[0] = 0.3 - 0.15 * k;
+      } else {
+        const k = wave((t - 0.5) * 2);
+        p.shoulderX = [-0.85 + 0.6 * k, -0.95 + 0.6 * k]; p.elbowX = [-2.2 + 1.0 * k, -2.3 + 1.0 * k];
+      }
+      break;
+    }
+    case "maBalance": {
+      // Ready stance, slow knee lift and hold, step down into a front stance, return. Alternates legs.
+      const side = t < 0.5 ? 0 : 1, other = side === 0 ? 1 : 0, k = (t * 2) % 1;
+      p.hipZ2 = [0.12, 0.12];
+      p.shoulderX = [0.1, 0.1]; p.shoulderZ = [0.4, 0.4]; p.elbowX = [-1.5, -1.5];
+      const lift = k < 0.4 ? smooth(k / 0.15) : k < 0.55 ? 1 - smooth((k - 0.4) / 0.15) : 0;
+      const front = k < 0.45 ? 0 : k < 0.6 ? smooth((k - 0.45) / 0.15) : k < 0.8 ? 1 : 1 - smooth((k - 0.8) / 0.2);
+      p.hipX[side] = -1.45 * lift - 0.65 * front; p.kneeX[side] = 1.7 * lift + 0.65 * front;
+      p.hipX[other] = 0.4 * front; p.kneeX[other] = 0.1;
+      p.shoulderX[side] = 0.1 - 1.3 * front; p.elbowX[side] = -1.5 + 1.3 * front;
+      p.hipZ = 0.12 * front;
+      break;
+    }
+    case "hipCircles": {
+      // One hand steadying on a wall, draw slow circles with the knee to open the hip. Alternates legs.
+      const side = t < 0.5 ? 0 : 1, other = side === 0 ? 1 : 0;
+      const a = TAU * ((t * 2) % 1);
+      p.hipX[side] = -0.85 - 0.45 * Math.cos(a); p.kneeX[side] = 1.5;
+      p.hipZ2[side] = 0.04 + 0.45 * (1 + Math.sin(a)) / 2;
+      p.kneeX[other] = 0.08;
+      p.shoulderZ[other] = 1.35; p.elbowX[other] = -0.25;
+      p.shoulderZ[side] = 0.5; p.elbowX[side] = -1.7; p.shoulderX[side] = 0.2;
+      break;
+    }
+    case "ankleRocks": {
+      // Split stance facing a wall: rock the front knee forward over the toes, heel down.
+      p.hipX = [-0.35, 0.35];
+      const k = w;
+      p.kneeX = [0.35 + 0.6 * k, 0.1];
+      p.hipZ = 0.12 * k;
+      p.spineX = 0.1;
+      p.shoulderX = [-1.4, -1.4]; p.elbowX = [-0.7 - 0.3 * k, -0.7 - 0.3 * k];
+      break;
+    }
+    case "openBook": {
+      // Hands and knees, one hand behind the head; rotate that elbow up to the ceiling, then back. Alternates.
+      quadruped(p);
+      const side = t < 0.5 ? 0 : 1;
+      const k = wave((t * 2) % 1);
+      p.shoulderX[side] = -0.4; p.elbowX[side] = -2.4; p.shoulderZ[side] = 0.4 + 1.0 * k;
+      p.spineY = (side === 0 ? 1 : -1) * 0.95 * k;
+      return p;
+    }
+    case "aSkip": {
+      // A-skip: drive the knee up with a skip, opposite arm swinging high, light bouncy rhythm.
+      const l = Math.max(0, s1), r = Math.max(0, -s1);
+      p.hipX = [-1.5 * l, -1.5 * r]; p.kneeX = [1.75 * l + 0.05, 1.75 * r + 0.05];
+      p.shoulderX = [1.1 * s1, -1.1 * s1]; p.elbowX = [-1.6, -1.6];
+      p.spineX = 0.05;
+      break;
+    }
+    case "repeatedSprint": {
+      // A short, fast sprint effort on the spot, then a walking recovery.
+      if (t < 0.45) {
+        const s = Math.sin(TAU * t * 9), l = Math.max(0, s), r = Math.max(0, -s);
+        p.hipX = [-1.3 * l + 0.3 * r, -1.3 * r + 0.3 * l]; p.kneeX = [1.6 * l + 0.4, 1.6 * r + 0.4];
+        p.shoulderX = [1.0 * s, -1.0 * s]; p.elbowX = [-1.6, -1.6]; p.spineX = 0.3;
+      } else {
+        const s = Math.sin(TAU * t * 3), l = Math.max(0, s), r = Math.max(0, -s);
+        p.hipX = [-0.35 * l, -0.35 * r]; p.kneeX = [0.45 * l, 0.45 * r];
+        p.shoulderZ = [0.55, 0.55]; p.shoulderX = [0.25, 0.25]; p.elbowX = [-1.9, -1.9];
+        p.chest = 1 + 0.03 * Math.abs(Math.sin(TAU * t * 2));
+      }
+      break;
+    }
+    case "reactionShuffle": {
+      // Ready stance, then an explosive move left, right, forward and back, returning each time.
+      crouch(p, 0.38);
+      p.hipZ2 = [0.13, 0.13];
+      p.shoulderX = [-0.55, -0.55]; p.shoulderZ = [0.3, 0.3]; p.elbowX = [-1.3, -1.3];
+      const q = Math.floor(t * 4), x = (t * 4) % 1;
+      const k = x < 0.35 ? 0 : x < 0.5 ? smooth((x - 0.35) / 0.15) : x < 0.65 ? 1 : 1 - smooth((x - 0.65) / 0.35);
+      if (q === 0) { p.shiftX = 0.35 * k; p.hipZ2[0] += 0.25 * k; }
+      if (q === 1) { p.shiftX = -0.35 * k; p.hipZ2[1] += 0.25 * k; }
+      if (q === 2) { p.hipZ += 0.3 * k; p.hipX[0] -= 0.6 * k; p.kneeX[0] += 0.3 * k; p.spineX += 0.15 * k; }
+      if (q === 3) { p.hipZ -= 0.3 * k; p.hipX[1] += 0.45 * k; p.kneeX[1] += 0.2 * k; }
+      break;
+    }
+    case "backpedal": {
+      // Run forward, stop, then backpedal under control with short steps and hips low.
+      const fwd = t < 0.5, s = Math.sin(TAU * t * 8), l = Math.max(0, s), r = Math.max(0, -s);
+      if (fwd) {
+        p.hipX = [-1.0 * l + 0.3 * r, -1.0 * r + 0.3 * l]; p.kneeX = [1.3 * l + 0.3, 1.3 * r + 0.3];
+        p.shoulderX = [0.8 * s, -0.8 * s]; p.elbowX = [-1.5, -1.5]; p.spineX = 0.25;
+        p.hipZ = -0.25 + 0.5 * smooth(t / 0.5);
+      } else {
+        crouch(p, 0.3);
+        p.hipX[0] += -0.4 * l; p.hipX[1] += -0.4 * r; p.kneeX[0] += 0.5 * l; p.kneeX[1] += 0.5 * r;
+        p.shoulderX = [0.5 * s, -0.5 * s]; p.elbowX = [-1.4, -1.4];
+        p.hipZ += 0.25 - 0.5 * smooth((t - 0.5) / 0.5);
+      }
+      break;
+    }
+    case "multiFootwork": {
+      // Quick feet around a small square: forward, across, back and across again.
+      const s = Math.sin(TAU * t * 16), l = Math.max(0, s), r = Math.max(0, -s);
+      crouch(p, 0.25);
+      p.hipX[0] += -0.5 * l; p.hipX[1] += -0.5 * r; p.kneeX[0] += 0.7 * l; p.kneeX[1] += 0.7 * r;
+      p.shoulderX = [0.5 * s, -0.5 * s]; p.elbowX = [-1.4, -1.4];
+      const C = [[-0.2, -0.15], [0.2, -0.15], [0.2, 0.15], [-0.2, 0.15]];
+      const q = Math.floor(t * 4), k = smooth((t * 4) % 1), a = C[q], b = C[(q + 1) % 4];
+      p.shiftX = a[0] + (b[0] - a[0]) * k; p.hipZ += a[1] + (b[1] - a[1]) * k;
+      break;
+    }
+    case "bodyPosition": {
+      // Low and wide, arms out, turning and shifting to hold position against an imaginary opponent.
+      crouch(p, 0.45);
+      p.hipZ2 = [0.2, 0.2];
+      p.shoulderX = [-0.4, -0.4]; p.shoulderZ = [1.1, 1.1]; p.elbowX = [-0.4, -0.4];
+      p.yaw = 0.6 * Math.sin(TAU * t);
+      p.shiftX = 0.22 * Math.sin(TAU * t + Math.PI / 2);
+      break;
+    }
+    case "crossCrawl": {
+      // Lift one knee and touch it with the opposite hand, alternating sides.
+      const side = t < 0.5 ? 0 : 1, other = side === 0 ? 1 : 0;
+      const k = wave((t * 2) % 1);
+      p.hipX[side] = -1.3 * k; p.kneeX[side] = 1.5 * k;
+      p.shoulderX[other] = -0.75 * k; p.shoulderZ[other] = 0.12 - 0.35 * k; p.elbowX[other] = -0.15 - 1.0 * k;
+      p.shoulderX[side] = 0.4 * k;
+      p.spineY = (side === 0 ? -0.3 : 0.3) * k; p.spineX = 0.15 * k;
+      break;
+    }
+    case "firstStep": {
+      // Still in a ready stance, then an explosive first step and recovery: left, then right.
+      const side = t < 0.5 ? 0 : 1, x = (t * 2) % 1, dir = side === 0 ? 1 : -1;
+      crouch(p, 0.38 + 0.02 * Math.sin(TAU * x * 2));
+      p.hipZ2 = [0.13, 0.13];
+      p.shoulderX = [-0.55, -0.55]; p.shoulderZ = [0.3, 0.3]; p.elbowX = [-1.3, -1.3];
+      const k = x < 0.45 ? 0 : x < 0.55 ? smooth((x - 0.45) / 0.1) : x < 0.7 ? 1 : 1 - smooth((x - 0.7) / 0.3);
+      p.shiftX = dir * 0.38 * k;
+      p.hipX[side] -= 0.5 * k; p.kneeX[side] += 0.4 * k; p.hipZ2[side] += 0.2 * k;
+      p.spineX += 0.12 * k;
+      p.shoulderX[side] = -0.55 + 0.9 * k; p.shoulderX[side === 0 ? 1 : 0] = -0.55 - 0.7 * k;
+      break;
+    }
+    case "enduranceCircuit": {
+      // A circuit: squats, then alternating lunges, then high knees.
+      const seg = Math.floor(t * 3), local = ((t * 3) % 1) * CYCLE.enduranceCircuit / 3;
+      return poseFor(seg === 0 ? "squat" : seg === 1 ? "lunge" : "highKnees", local, seated);
+    }
     case "pushup": {
       // High plank to chest-near-floor, side-on to the viewer.
       const h = 0.62 - 0.36 * w;
@@ -697,6 +1073,8 @@ export function poseFor(move: Move, time: number, seated: boolean): Pose {
     if (move === "jumpingJacks") p.hipY += 0.06 * Math.abs(s1);
     if (move === "calfRaise") p.hipY += 0.07 * w;
     if (move === "highKnees" || move === "buttKicks") p.hipY += 0.04 * Math.abs(Math.sin(TAU * t * 2));
+    if (move === "aSkip") p.hipY += 0.07 * Math.abs(Math.sin(TAU * t));
+    if (move === "multiFootwork" || move === "repeatedSprint" && t < 0.45) p.hipY += 0.025 * Math.abs(Math.sin(TAU * t * 8));
     if (move === "skaterStep") p.hipY += 0.1 * Math.pow(Math.abs(Math.cos(TAU * t)), 2);
     if (move === "agilityLadder" || move === "boxingFootwork") p.hipY += 0.025 * Math.abs(Math.sin(TAU * t * 2));
   }
