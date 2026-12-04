@@ -5337,5 +5337,6313 @@ export const EXERCISE_DATA: unknown[] = [
     "status": "unvalidated"
    }
   }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "sumo_squat",
+  "name": "Sumo squat",
+  "description": "A wide-stance squat with toes turned out, lowering under control and standing tall.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "strength",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "hamstrings"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand with feet wider than shoulder-width, toes turned out, hands together in front of your chest.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move. Your left side should face the camera."
+  },
+  "requiredLandmarks": [
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "standing",
+    "name": "Start",
+    "description": "Stand tall in a wide stance."
+   },
+   {
+    "id": "descending",
+    "name": "Lowering",
+    "description": "Hips sink straight down."
+   },
+   {
+    "id": "bottom",
+    "name": "Bottom",
+    "description": "Lowest comfortable point."
+   },
+   {
+    "id": "ascending",
+    "name": "Rising",
+    "description": "Drive up to standing."
+   }
+  ],
+  "counting": {
+   "method": "reps_by_joint_angle",
+   "target": {
+    "reps": 12
+   }
+  },
+  "tempo": {
+   "guidance": "Move with control, about two seconds down and two seconds up."
+  },
+  "tracking": {
+   "kind": "reps",
+   "angle": {
+    "from": "hip",
+    "at": "knee",
+    "to": "ankle"
+   },
+   "downThresholdDeg": 110,
+   "upThresholdDeg": 160,
+   "minRepIntervalMs": 600
+  },
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Push your knees out over your toes and keep your chest up."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep your knees tracking over your toes as you lower.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "sumo_squat.demo",
+   "sumo_squat.start"
+  ],
+  "automation": {
+   "level": "partial",
+   "rationale": "The knee angle closes as you lower and opens as you stand, so the engine counts each return to standing.",
+   "limitations": [
+    "Counts depth from the knee angle only. It cannot see how wide your feet are or where your knees point.",
+    "Thresholds are starting values that have not been validated against real camera data.",
+    "Watches one side of the body (left by default) and one joint angle, so it cannot judge the rest of your posture."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "forward_lunge",
+  "name": "Forward lunge",
+  "description": "Step forward into a lunge, lower the back knee towards the floor, then push back to standing.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "strength",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "hamstrings"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall with feet hip-width apart, hands on your hips.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move. Your left side should face the camera."
+  },
+  "requiredLandmarks": [
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "standing",
+    "name": "Start",
+    "description": "Standing tall."
+   },
+   {
+    "id": "descending",
+    "name": "Lowering",
+    "description": "Step forward and lower."
+   },
+   {
+    "id": "bottom",
+    "name": "Bottom",
+    "description": "Back knee just above the floor."
+   },
+   {
+    "id": "ascending",
+    "name": "Rising",
+    "description": "Push back to standing."
+   }
+  ],
+  "counting": {
+   "method": "reps_by_joint_angle",
+   "target": {
+    "reps": 10
+   }
+  },
+  "tempo": {
+   "guidance": "Move with control, about two seconds down and two seconds up."
+  },
+  "tracking": {
+   "kind": "reps",
+   "angle": {
+    "from": "hip",
+    "at": "knee",
+    "to": "ankle"
+   },
+   "downThresholdDeg": 110,
+   "upThresholdDeg": 160,
+   "minRepIntervalMs": 800
+  },
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your front knee over your ankle and your torso upright."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Take a step long enough that your front knee stays behind your toes.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "forward_lunge.demo",
+   "forward_lunge.start"
+  ],
+  "automation": {
+   "level": "partial",
+   "rationale": "The front knee angle closes as you lower, so the engine counts each return to standing.",
+   "limitations": [
+    "Watches the leg nearest the camera. Alternate legs, or face the other way, to count the other side.",
+    "Thresholds are starting values that have not been validated against real camera data.",
+    "Watches one side of the body (left by default) and one joint angle, so it cannot judge the rest of your posture."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "side_lunge",
+  "name": "Side lunge",
+  "description": "Step out to the side, sit back into one hip with the other leg straight, then push back to the middle.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "strength",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "hamstrings"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall with feet together, hands in front of your chest.",
+  "camera": {
+   "view": "front",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "standing",
+    "name": "Start",
+    "description": "Standing tall, feet together."
+   },
+   {
+    "id": "descending",
+    "name": "Lowering",
+    "description": "Step out and sit back."
+   },
+   {
+    "id": "bottom",
+    "name": "Bottom",
+    "description": "Deepest point of the side lunge."
+   },
+   {
+    "id": "ascending",
+    "name": "Rising",
+    "description": "Push back to the middle."
+   }
+  ],
+  "counting": {
+   "method": "reps_by_joint_angle",
+   "target": {
+    "reps": 10
+   }
+  },
+  "tempo": {
+   "guidance": "Move with control, about two seconds down and two seconds up."
+  },
+  "tracking": {
+   "kind": "reps",
+   "angle": {
+    "from": "hip",
+    "at": "knee",
+    "to": "ankle"
+   },
+   "downThresholdDeg": 120,
+   "upThresholdDeg": 165,
+   "minRepIntervalMs": 800
+  },
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Sit your hips back and keep the straight leg's foot flat."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Only step as wide as you can control, and keep both feet flat on the floor.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "side_lunge.demo",
+   "side_lunge.start"
+  ],
+  "automation": {
+   "level": "partial",
+   "rationale": "The bending knee closes as you sit into the lunge, so the engine counts each return to the middle.",
+   "limitations": [
+    "Watches one leg only, so it counts lunges to one side at a time.",
+    "Thresholds are starting values that have not been validated against real camera data.",
+    "Watches one side of the body (left by default) and one joint angle, so it cannot judge the rest of your posture."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "single_leg_glute_bridge",
+  "name": "Single-leg glute bridge",
+  "description": "A glute bridge with one foot lifted, pushing through the other heel to raise your hips.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "strength",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "glutes",
+   "hamstrings",
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Lie on your back, knees bent, one foot flat on the floor and the other leg lifted or crossed over.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move. Your left side should face the camera."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "standing",
+    "name": "Start",
+    "description": "Lying with hips on the floor (counted when you reach the top)."
+   },
+   {
+    "id": "descending",
+    "name": "Lowering",
+    "description": "Lifting."
+   },
+   {
+    "id": "bottom",
+    "name": "Bottom",
+    "description": "Hips on the floor between repetitions."
+   },
+   {
+    "id": "ascending",
+    "name": "Rising",
+    "description": "Hips fully lifted."
+   }
+  ],
+  "counting": {
+   "method": "reps_by_joint_angle",
+   "target": {
+    "reps": 8
+   },
+   "notes": "A repetition is counted when your hips reach the top."
+  },
+  "tempo": {
+   "guidance": "Move with control, about two seconds down and two seconds up."
+  },
+  "tracking": {
+   "kind": "reps",
+   "angle": {
+    "from": "shoulder",
+    "at": "hip",
+    "to": "knee"
+   },
+   "downThresholdDeg": 135,
+   "upThresholdDeg": 165,
+   "minRepIntervalMs": 900
+  },
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your hips level as they rise."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Lift with your glutes rather than arching your lower back.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "single_leg_glute_bridge.demo",
+   "single_leg_glute_bridge.start"
+  ],
+  "automation": {
+   "level": "partial",
+   "rationale": "The hip angle opens as your hips lift, so the engine counts each time they reach the top.",
+   "limitations": [
+    "Counts when the hips reach the top. It cannot tell whether your hips stayed level.",
+    "Thresholds are starting values that have not been validated against real camera data.",
+    "Watches one side of the body (left by default) and one joint angle, so it cannot judge the rest of your posture."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "hip_hinge",
+  "name": "Hip hinge",
+  "description": "Push your hips back with a long, flat back, then stand tall by driving your hips forward.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "strength",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "hamstrings",
+   "glutes",
+   "back"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand with feet hip-width apart, soft knees, hands on your hips or the fronts of your thighs.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move. Your left side should face the camera."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "standing",
+    "name": "Start",
+    "description": "Standing tall."
+   },
+   {
+    "id": "descending",
+    "name": "Lowering",
+    "description": "Hips push back."
+   },
+   {
+    "id": "bottom",
+    "name": "Bottom",
+    "description": "Hinged position with a flat back."
+   },
+   {
+    "id": "ascending",
+    "name": "Rising",
+    "description": "Drive the hips forward to standing."
+   }
+  ],
+  "counting": {
+   "method": "reps_by_joint_angle",
+   "target": {
+    "reps": 12
+   }
+  },
+  "tempo": {
+   "guidance": "Move with control, about two seconds down and two seconds up."
+  },
+  "tracking": {
+   "kind": "reps",
+   "angle": {
+    "from": "shoulder",
+    "at": "hip",
+    "to": "knee"
+   },
+   "downThresholdDeg": 110,
+   "upThresholdDeg": 160,
+   "minRepIntervalMs": 800
+  },
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your back long and push your hips back, not down."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep your spine neutral and only hinge as far as your hamstrings allow.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "hip_hinge.demo",
+   "hip_hinge.start"
+  ],
+  "automation": {
+   "level": "partial",
+   "rationale": "The hip angle closes as you hinge and opens as you stand, so the engine counts each return to standing.",
+   "limitations": [
+    "Measures the hip angle only. It cannot tell whether your back stayed flat.",
+    "Thresholds are starting values that have not been validated against real camera data.",
+    "Watches one side of the body (left by default) and one joint angle, so it cannot judge the rest of your posture."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "walking_lunge",
+  "name": "Walking lunge",
+  "description": "Lunge forward, then bring the back foot through into the next lunge, travelling across the room.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "strength",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "hamstrings"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand at one end of a clear space at least 5 metres long, hands on your hips.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "step",
+    "name": "Step",
+    "description": "Step forward and lower."
+   },
+   {
+    "id": "drive",
+    "name": "Drive",
+    "description": "Push through the front foot and bring the back foot through."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 12
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your torso upright and your front knee over your ankle."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the path ahead is clear before you start.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "walking_lunge.demo",
+   "walking_lunge.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "You travel across the room, so you leave the camera's view. You count the steps yourself.",
+   "limitations": [
+    "You move out of the camera's view, so it cannot be tracked.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mountain_climbers",
+  "name": "Mountain climbers",
+  "description": "From a high plank, drive your knees towards your chest one at a time.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "conditioning",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "core",
+   "shoulders",
+   "hip_flexors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Start in a high plank, hands under your shoulders and body in a straight line.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "plank",
+    "name": "Plank",
+    "description": "Strong high plank."
+   },
+   {
+    "id": "drive",
+    "name": "Drive",
+    "description": "Knees alternate towards the chest."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 30
+   }
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your hips level with your shoulders."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Slow down or step the feet in if your hips start to sag.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mountain_climbers.demo",
+   "mountain_climbers.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The movement is too fast to track, so it is timed instead.",
+   "limitations": [
+    "The movement is too fast to track, so it is timed instead.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "burpees",
+  "name": "Burpees",
+  "description": "Squat down, jump or step your feet back to a plank, return, then stand or jump up.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "conditioning",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "full_body"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall with feet shoulder-width apart.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "squat",
+    "name": "Squat",
+    "description": "Hands to the floor."
+   },
+   {
+    "id": "plank",
+    "name": "Plank",
+    "description": "Feet back to a plank."
+   },
+   {
+    "id": "return",
+    "name": "Return",
+    "description": "Feet in and stand up."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 8
+   }
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Land softly and keep your core braced in the plank."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Step back and forward instead of jumping if you want a lower-impact version.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "burpees.demo",
+   "burpees.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The movement is too fast and changes position too much to track, so you count it yourself.",
+   "limitations": [
+    "The movement is too fast to track with one joint angle.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "calf_raises",
+  "name": "Calf raises",
+  "description": "Rise onto the balls of your feet, pause, then lower your heels with control.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "strength",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "calves"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall with feet hip-width apart, holding a wall or chair for balance if you need to.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "rise",
+    "name": "Rise",
+    "description": "Up onto the balls of your feet."
+   },
+   {
+    "id": "lower",
+    "name": "Lower",
+    "description": "Heels back down with control."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 15
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Rise as high as you can and lower slowly."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Hold onto something steady if your balance is unsure.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "calf_raises.demo",
+   "calf_raises.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The phone pose library can't see your heels or toes, so you count the raises yourself.",
+   "limitations": [
+    "The phone pose library can't see heels or toes, so it cannot detect the raise.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "standing_balance",
+  "name": "Standing balance",
+  "description": "Stand on one leg with control, then switch sides.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "balance_coordination",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "core",
+   "calves"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall next to a wall or chair, then lift one foot just off the floor.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "balance",
+    "name": "Balance",
+    "description": "Hold on one leg."
+   },
+   {
+    "id": "switch",
+    "name": "Switch",
+    "description": "Change legs halfway through."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 40
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Fix your eyes on one point and keep your standing knee soft."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Stand near a wall or chair so you can steady yourself.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "standing_balance.demo",
+   "standing_balance.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "You time this yourself with the on-screen timer.",
+   "limitations": [
+    "Balance is not measured: you time it yourself.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "bird_dog",
+  "name": "Bird dog",
+  "description": "On hands and knees, reach one arm forward and the opposite leg back, then switch.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "core_stability",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "core",
+   "back",
+   "glutes"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Start on your hands and knees on a mat, hands under shoulders and knees under hips.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "reach",
+    "name": "Reach",
+    "description": "Opposite arm and leg extend."
+   },
+   {
+    "id": "return",
+    "name": "Return",
+    "description": "Back to hands and knees, then switch sides."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 10
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your hips square and your back flat."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Move slowly and only lift as far as you can keep your back flat.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "bird_dog.demo",
+   "bird_dog.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The arm and leg move in opposite directions, which one joint angle cannot judge, so you count it yourself.",
+   "limitations": [
+    "Opposite arm and leg movement cannot be counted from one joint angle.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "dead_bug",
+  "name": "Dead bug",
+  "description": "Lie on your back with arms and knees up, then lower the opposite arm and leg towards the floor and switch.",
+  "origin": "knightide_official",
+  "discipline": "general_fitness",
+  "category": "core_stability",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "core",
+   "hip_flexors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Lie on your back with arms pointing to the ceiling and knees bent at 90 degrees above your hips.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "lower",
+    "name": "Lower",
+    "description": "Opposite arm and leg lower towards the floor."
+   },
+   {
+    "id": "return",
+    "name": "Return",
+    "description": "Back to the start, then switch sides."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 10
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Press your lower back gently into the floor throughout."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Only lower as far as you can keep your lower back down.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "dead_bug.demo",
+   "dead_bug.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "Lying flat with opposite limbs moving is not reliably tracked, so you count it yourself.",
+   "limitations": [
+    "Floor movement with opposite limbs cannot be counted from one joint angle.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "fb_defensive_stance",
+  "name": "Football defensive stance",
+  "description": "A low, side-on defending stance ready to jockey an attacker.",
+  "origin": "knightide_official",
+  "discipline": "football",
+  "category": "stance_positioning",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand side-on with feet wider than shoulder-width, knees bent, weight on the balls of your feet, arms out for balance.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move. Your left side should face the camera."
+  },
+  "requiredLandmarks": [
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "hold",
+    "name": "Hold",
+    "description": "Hold the position steadily."
+   }
+  ],
+  "counting": {
+   "method": "hold_by_joint_angle",
+   "target": {
+    "holdSeconds": 20
+   }
+  },
+  "tempo": {
+   "guidance": "Hold steadily and keep breathing."
+  },
+  "tracking": {
+   "kind": "hold",
+   "angle": {
+    "from": "hip",
+    "at": "knee",
+    "to": "ankle"
+   },
+   "minDeg": 100,
+   "maxDeg": 155
+  },
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay low and on your toes, ready to move either way."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep your weight forward and avoid locking your knees.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "fb_defensive_stance.demo",
+   "fb_defensive_stance.start"
+  ],
+  "automation": {
+   "level": "partial",
+   "rationale": "The knee angle shows whether you stay low in the stance, so the engine times how long you hold it.",
+   "limitations": [
+    "Checks knee bend only: not your foot position, body angle or weight distribution.",
+    "Thresholds are starting values that have not been validated against real camera data.",
+    "Watches one side of the body (left by default) and one joint angle, so it cannot judge the rest of your posture."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "fb_acceleration_stance",
+  "name": "Forward acceleration stance",
+  "description": "A forward-leaning start position for quick acceleration over the first few steps.",
+  "origin": "knightide_official",
+  "discipline": "football",
+  "category": "speed_acceleration",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand with one foot slightly ahead, lean forward from the ankles, arms ready to drive.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Lean from the ankles and drive your arms."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "fb_acceleration_stance.demo",
+   "fb_acceleration_stance.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "fb_deceleration",
+  "name": "Deceleration and stopping",
+  "description": "Slow down from a jog in short, controlled steps and stop in a balanced stance.",
+  "origin": "knightide_official",
+  "discipline": "football",
+  "category": "agility_directional",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Start a few metres back with room in front of you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Shorten your steps and sink your hips to stop."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "fb_deceleration.demo",
+   "fb_deceleration.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "fb_kicking_motion",
+  "name": "Controlled kicking motion",
+  "description": "A slow, controlled kicking swing with balance on the standing leg, without a ball.",
+  "origin": "knightide_official",
+  "discipline": "football",
+  "category": "technique_demonstration",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand tall with room in front of you, arms out for balance.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Plant your standing foot beside the imaginary ball."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "fb_kicking_motion.demo",
+   "fb_kicking_motion.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "fb_passing_stance",
+  "name": "Passing preparation stance",
+  "description": "Open your body and set your standing foot ready to pass.",
+  "origin": "knightide_official",
+  "discipline": "football",
+  "category": "stance_positioning",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand side-on to your target, knees soft and arms relaxed.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Point your standing foot at your target."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "fb_passing_stance.demo",
+   "fb_passing_stance.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "fb_change_of_direction",
+  "name": "Change of direction",
+  "description": "Plant, turn and push off in a new direction with control.",
+  "origin": "knightide_official",
+  "discipline": "football",
+  "category": "agility_directional",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Plant on the outside foot and push off low."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "fb_change_of_direction.demo",
+   "fb_change_of_direction.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "fb_goalkeeper_lateral",
+  "name": "Goalkeeper lateral movement",
+  "description": "Side-step across the goal in the goalkeeper ready position without crossing your feet.",
+  "origin": "knightide_official",
+  "discipline": "football",
+  "category": "agility_directional",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in the goalkeeper ready position: feet shoulder-width, knees bent, hands up.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay square and keep your hands ready."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "fb_goalkeeper_lateral.demo",
+   "fb_goalkeeper_lateral.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "bb_jump_preparation",
+  "name": "Jump preparation",
+  "description": "Load your hips and swing your arms ready to jump.",
+  "origin": "knightide_official",
+  "discipline": "basketball",
+  "category": "power_plyometric",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with clear space around you and above you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Sit into your hips and swing your arms back."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly and keep the space clear, including above you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "bb_jump_preparation.demo",
+   "bb_jump_preparation.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "bb_landing_mechanics",
+  "name": "Landing mechanics",
+  "description": "Land softly through the balls of your feet into a balanced squat.",
+  "origin": "knightide_official",
+  "discipline": "basketball",
+  "category": "power_plyometric",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with clear space around you and above you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Land quietly with your knees over your toes."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly and keep the space clear, including above you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "bb_landing_mechanics.demo",
+   "bb_landing_mechanics.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "bb_pivoting",
+  "name": "Pivoting",
+  "description": "Keep one foot planted and turn on the ball of that foot.",
+  "origin": "knightide_official",
+  "discipline": "basketball",
+  "category": "footwork",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with clear space around you and above you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your pivot foot planted and stay low."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly and keep the space clear, including above you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "bb_pivoting.demo",
+   "bb_pivoting.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "bb_shooting_preparation",
+  "name": "Shooting preparation",
+  "description": "Set your feet, bend your knees and line up your shooting arm.",
+  "origin": "knightide_official",
+  "discipline": "basketball",
+  "category": "technique_demonstration",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with clear space around you and above you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Feet set, knees bent, elbow under the imaginary ball."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly and keep the space clear, including above you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "bb_shooting_preparation.demo",
+   "bb_shooting_preparation.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "bb_overhead_pass_prep",
+  "name": "Overhead passing preparation",
+  "description": "Bring the ball overhead with both hands and step into the pass.",
+  "origin": "knightide_official",
+  "discipline": "basketball",
+  "category": "technique_demonstration",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with clear space around you and above you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Step towards your target as your arms extend."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly and keep the space clear, including above you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "bb_overhead_pass_prep.demo",
+   "bb_overhead_pass_prep.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "bb_defensive_closeout",
+  "name": "Defensive close-out",
+  "description": "Sprint a few steps, then chop your feet to arrive balanced with a hand up.",
+  "origin": "knightide_official",
+  "discipline": "basketball",
+  "category": "agility_directional",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with clear space around you and above you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Short, choppy steps as you arrive."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly and keep the space clear, including above you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "bb_defensive_closeout.demo",
+   "bb_defensive_closeout.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "bb_rebound_jump_prep",
+  "name": "Rebounding jump preparation",
+  "description": "Find your position, load your hips and reach both hands up for the ball.",
+  "origin": "knightide_official",
+  "discipline": "basketball",
+  "category": "power_plyometric",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with clear space around you and above you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Get wide, load and reach high with both hands."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly and keep the space clear, including above you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "bb_rebound_jump_prep.demo",
+   "bb_rebound_jump_prep.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "bb_balance_direction_drill",
+  "name": "Balance and direction-change drill",
+  "description": "Move in one direction, stop on balance, then change direction.",
+  "origin": "knightide_official",
+  "discipline": "basketball",
+  "category": "balance_coordination",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with clear space around you and above you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stop on balance before you change direction."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly and keep the space clear, including above you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "bb_balance_direction_drill.demo",
+   "bb_balance_direction_drill.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or multi-step movement that a single joint angle cannot assess.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "boxing_orthodox_stance",
+  "name": "Orthodox stance",
+  "description": "The right-handed boxing stance: left foot forward, hands up.",
+  "origin": "knightide_official",
+  "discipline": "boxing",
+  "category": "stance_positioning",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "shoulders",
+   "core",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand with your left foot forward and right foot back, feet shoulder-width apart.",
+  "camera": {
+   "view": "front",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": true
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Take your stance."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Back to your guard."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Chin down, hands up, weight balanced."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Practise without contact: do not strike a person or an object, and keep a clear space around you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "boxing_orthodox_stance.demo",
+   "boxing_orthodox_stance.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration. Boxing movement is never scored.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "boxing_southpaw_stance",
+  "name": "Southpaw stance",
+  "description": "The left-handed boxing stance: right foot forward, hands up.",
+  "origin": "knightide_official",
+  "discipline": "boxing",
+  "category": "stance_positioning",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "shoulders",
+   "core",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand with your right foot forward and left foot back, feet shoulder-width apart.",
+  "camera": {
+   "view": "front",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": true
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Take your stance."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Back to your guard."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Chin down, hands up, weight balanced."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Practise without contact: do not strike a person or an object, and keep a clear space around you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "boxing_southpaw_stance.demo",
+   "boxing_southpaw_stance.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration. Boxing movement is never scored.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "boxing_forward_backward",
+  "name": "Forward and backward movement",
+  "description": "Step forward and back in your stance without crossing or dragging your feet.",
+  "origin": "knightide_official",
+  "discipline": "boxing",
+  "category": "footwork",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "shoulders",
+   "core",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in your boxing stance with room in front of and behind you.",
+  "camera": {
+   "view": "front",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": true
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Take your stance."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Back to your guard."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Lead foot first going forward, back foot first going back."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Practise without contact: do not strike a person or an object, and keep a clear space around you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "boxing_forward_backward.demo",
+   "boxing_forward_backward.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration. Boxing movement is never scored.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "boxing_lateral_movement",
+  "name": "Lateral movement",
+  "description": "Step side to side in your stance, keeping your feet apart.",
+  "origin": "knightide_official",
+  "discipline": "boxing",
+  "category": "footwork",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "shoulders",
+   "core",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in your boxing stance with room either side.",
+  "camera": {
+   "view": "front",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": true
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Take your stance."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Back to your guard."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Step with the foot nearest the direction you're moving."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Practise without contact: do not strike a person or an object, and keep a clear space around you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "boxing_lateral_movement.demo",
+   "boxing_lateral_movement.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration. Boxing movement is never scored.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "boxing_guard_recovery",
+  "name": "Guard recovery",
+  "description": "Bring your hands straight back to your guard after each movement.",
+  "origin": "knightide_official",
+  "discipline": "boxing",
+  "category": "technique_demonstration",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "shoulders",
+   "core",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in your boxing stance, hands up.",
+  "camera": {
+   "view": "front",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": true
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Take your stance."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Back to your guard."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Hands return to your face every time."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Practise without contact: do not strike a person or an object, and keep a clear space around you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "boxing_guard_recovery.demo",
+   "boxing_guard_recovery.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration. Boxing movement is never scored.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "ma_chambered_kick",
+  "name": "Controlled chambered-kick demonstration",
+  "description": "Lift the knee to the chamber position, extend slowly, re-chamber and place the foot down.",
+  "origin": "knightide_official",
+  "discipline": "martial_arts",
+  "category": "technique_demonstration",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "hip_flexors",
+   "core"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a fighting or ready stance with clear space in front of you.",
+  "camera": {
+   "view": "front",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": true
+  },
+  "phases": [
+   {
+    "id": "chamber",
+    "name": "Chamber",
+    "description": "Knee lifts up."
+   },
+   {
+    "id": "extend",
+    "name": "Extend",
+    "description": "Leg extends slowly."
+   },
+   {
+    "id": "re_chamber",
+    "name": "Re-chamber",
+    "description": "Knee returns, foot down."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Lift the knee first and keep your balance on the standing leg."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Practise without contact: do not strike a person or an object, and keep a clear space around you.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "ma_chambered_kick.demo",
+   "ma_chambered_kick.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration. Martial arts technique is never scored.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "ma_balance_coordination",
+  "name": "Martial arts balance and coordination",
+  "description": "Slow stance changes and single-leg holds that build the balance martial arts needs.",
+  "origin": "knightide_official",
+  "discipline": "martial_arts",
+  "category": "balance_coordination",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "core",
+   "calves",
+   "quadriceps"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "hold",
+    "name": "Hold",
+    "description": "Balance in each position."
+   },
+   {
+    "id": "change",
+    "name": "Change",
+    "description": "Move slowly to the next position."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 45
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Move slowly and find your balance before each change."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Stand near a wall if your balance is unsure.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "ma_balance_coordination.demo",
+   "ma_balance_coordination.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "You time this yourself. Martial arts movement is never assessed by the camera.",
+   "limitations": [
+    "Combat movements are guided demonstrations only: Knightide does not score technique, power, speed or fighting effectiveness.",
+    "Balance is not measured: you time it yourself.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mob_quadriceps",
+  "name": "Quadriceps mobility",
+  "description": "A standing quad stretch: hold one foot towards your glutes with your knees together.",
+  "origin": "knightide_official",
+  "discipline": "mobility_recovery",
+  "category": "mobility",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "hip_flexors"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall next to a wall or chair, then bend one knee and hold that ankle behind you.",
+  "camera": {
+   "view": "side",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, side-on to you. Keep your whole body in frame, head to feet, with room to move. Your left side should face the camera."
+  },
+  "requiredLandmarks": [
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "hold",
+    "name": "Hold",
+    "description": "Hold the position steadily."
+   }
+  ],
+  "counting": {
+   "method": "hold_by_joint_angle",
+   "target": {
+    "holdSeconds": 20
+   }
+  },
+  "tempo": {
+   "guidance": "Hold steadily and keep breathing."
+  },
+  "tracking": {
+   "kind": "hold",
+   "angle": {
+    "from": "hip",
+    "at": "knee",
+    "to": "ankle"
+   },
+   "minDeg": 20,
+   "maxDeg": 80
+  },
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your knees together and stand tall."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Hold a wall or chair for balance and ease off if you feel pain in the knee.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mob_quadriceps.demo",
+   "mob_quadriceps.start"
+  ],
+  "automation": {
+   "level": "partial",
+   "rationale": "The knee angle shows whether your heel is held towards your glutes, so the engine times the hold.",
+   "limitations": [
+    "Watches the leg nearest the camera. Turn round to time the other leg.",
+    "Thresholds are starting values that have not been validated against real camera data.",
+    "Watches one side of the body (left by default) and one joint angle, so it cannot judge the rest of your posture."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mob_hip",
+  "name": "Hip mobility",
+  "description": "Controlled hip circles and knee lifts to loosen the hips.",
+  "origin": "knightide_official",
+  "discipline": "mobility_recovery",
+  "category": "mobility",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "back",
+   "hip_flexors",
+   "hamstrings"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall with a wall or chair nearby for balance.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer through the range."
+   },
+   {
+    "id": "switch",
+    "name": "Switch",
+    "description": "Change sides halfway through."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 45
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Move slowly through a comfortable range."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Move slowly, stay within a comfortable range and never force a stretch.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mob_hip.demo",
+   "mob_hip.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "You time this yourself with the on-screen timer.",
+   "limitations": [
+    "Range of motion is not measured: you time it yourself.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mob_ankle",
+  "name": "Ankle mobility",
+  "description": "Ankle circles and knee-to-wall rocks to loosen the ankles.",
+  "origin": "knightide_official",
+  "discipline": "mobility_recovery",
+  "category": "mobility",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "back",
+   "core"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand facing a wall, or sit on a chair.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer through the range."
+   },
+   {
+    "id": "switch",
+    "name": "Switch",
+    "description": "Change sides halfway through."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 45
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Keep your heel down as your knee moves forward."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Move slowly, stay within a comfortable range and never force a stretch.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mob_ankle.demo",
+   "mob_ankle.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "You time this yourself with the on-screen timer.",
+   "limitations": [
+    "Range of motion is not measured: you time it yourself.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mob_torso_rotation",
+  "name": "Controlled torso rotation",
+  "description": "Slow standing rotations to the left and right, hips facing forward.",
+  "origin": "knightide_official",
+  "discipline": "mobility_recovery",
+  "category": "mobility",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "back",
+   "core"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall with feet hip-width apart, arms crossed over your chest.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer through the range."
+   },
+   {
+    "id": "switch",
+    "name": "Switch",
+    "description": "Change sides halfway through."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 45
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Turn from your middle and keep your hips facing forward."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Move slowly, stay within a comfortable range and never force a stretch.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mob_torso_rotation.demo",
+   "mob_torso_rotation.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "You time this yourself with the on-screen timer.",
+   "limitations": [
+    "Range of motion is not measured: you time it yourself.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mob_standing_hamstring",
+  "name": "Standing hamstring mobility",
+  "description": "Hinge forward over a straight front leg to ease the hamstrings.",
+  "origin": "knightide_official",
+  "discipline": "mobility_recovery",
+  "category": "mobility",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "back",
+   "hip_flexors",
+   "hamstrings"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand with one heel slightly forward, toes up, hands on your thighs.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer through the range."
+   },
+   {
+    "id": "switch",
+    "name": "Switch",
+    "description": "Change sides halfway through."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 45
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Hinge from your hips with a long back."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Move slowly, stay within a comfortable range and never force a stretch.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mob_standing_hamstring.demo",
+   "mob_standing_hamstring.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "You time this yourself with the on-screen timer.",
+   "limitations": [
+    "Range of motion is not measured: you time it yourself.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "mob_thoracic_rotation",
+  "name": "Thoracic rotation",
+  "description": "Open-book rotations to move the upper back.",
+  "origin": "knightide_official",
+  "discipline": "mobility_recovery",
+  "category": "mobility",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "back",
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Kneel on all fours, or lie on your side with knees bent.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "slow",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer through the range."
+   },
+   {
+    "id": "switch",
+    "name": "Switch",
+    "description": "Change sides halfway through."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 45
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Follow your hand with your eyes as you rotate."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Move slowly, stay within a comfortable range and never force a stretch.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "mob_thoracic_rotation.demo",
+   "mob_thoracic_rotation.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "You time this yourself with the on-screen timer.",
+   "limitations": [
+    "Range of motion is not measured: you time it yourself.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "ac_high_knees",
+  "name": "High knees",
+  "description": "Run on the spot, driving your knees up to hip height.",
+  "origin": "knightide_official",
+  "discipline": "athletic_conditioning",
+  "category": "conditioning",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "calves",
+   "hip_flexors"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Keep a steady rhythm."
+   },
+   {
+    "id": "recover",
+    "name": "Recover",
+    "description": "Slow down and breathe at the end."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 30
+   }
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Drive your arms and stay tall."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly, and march or step instead of jumping for a lower-impact version.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "ac_high_knees.demo",
+   "ac_high_knees.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The movement is too fast to track, so it is timed instead.",
+   "limitations": [
+    "The movement is too fast to track, so it is timed instead.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "ac_butt_kicks",
+  "name": "Butt kicks",
+  "description": "Run on the spot, flicking your heels up towards your glutes.",
+  "origin": "knightide_official",
+  "discipline": "athletic_conditioning",
+  "category": "conditioning",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "calves",
+   "hip_flexors"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Keep a steady rhythm."
+   },
+   {
+    "id": "recover",
+    "name": "Recover",
+    "description": "Slow down and breathe at the end."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 30
+   }
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay on the balls of your feet."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly, and march or step instead of jumping for a lower-impact version.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "ac_butt_kicks.demo",
+   "ac_butt_kicks.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The movement is too fast to track, so it is timed instead.",
+   "limitations": [
+    "The movement is too fast to track, so it is timed instead.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "ac_skater_steps",
+  "name": "Skater steps",
+  "description": "Bound side to side, landing on one foot like a speed skater.",
+  "origin": "knightide_official",
+  "discipline": "athletic_conditioning",
+  "category": "conditioning",
+  "difficulty": "beginner",
+  "muscleGroups": [
+   "quadriceps",
+   "calves",
+   "hip_flexors"
+  ],
+  "equipment": [
+   "none"
+  ],
+  "startingPosition": "Stand tall with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Keep a steady rhythm."
+   },
+   {
+    "id": "recover",
+    "name": "Recover",
+    "description": "Slow down and breathe at the end."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 30
+   }
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Land softly and pause briefly on each side."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Land softly, and march or step instead of jumping for a lower-impact version.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "ac_skater_steps.demo",
+   "ac_skater_steps.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The movement is too fast to track, so it is timed instead.",
+   "limitations": [
+    "The movement is too fast to track, so it is timed instead.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "ac_sprint_preparation",
+  "name": "Sprint preparation",
+  "description": "Drills that rehearse the start position and first steps of a sprint.",
+  "origin": "knightide_official",
+  "discipline": "athletic_conditioning",
+  "category": "speed_acceleration",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with a clear path of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "ballistic",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Walk back to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Lean from the ankles and drive your arms."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "ac_sprint_preparation.demo",
+   "ac_sprint_preparation.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: fast, travelling movement that the camera cannot track.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "ac_acceleration_drills",
+  "name": "Acceleration drills",
+  "description": "Short, controlled build-ups over a few steps.",
+  "origin": "knightide_official",
+  "discipline": "athletic_conditioning",
+  "category": "speed_acceleration",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with a clear path of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "ballistic",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Walk back to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Push the ground back and stay low for the first steps."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "ac_acceleration_drills.demo",
+   "ac_acceleration_drills.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: fast, travelling movement that the camera cannot track.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "ac_reaction_direction",
+  "name": "Reaction and direction-change drill",
+  "description": "React to a call or signal by moving quickly in a new direction.",
+  "origin": "knightide_official",
+  "discipline": "athletic_conditioning",
+  "category": "reaction_responsiveness",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in an athletic stance with a clear path of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Walk back to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay light on your feet and ready to move."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "ac_reaction_direction.demo",
+   "ac_reaction_direction.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: fast, travelling movement that the camera cannot track.",
+   "limitations": [
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_short_acceleration",
+  "name": "Short-distance acceleration",
+  "description": "Explosive acceleration over two to five metres.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "speed_acceleration",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with a clear space of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "ballistic",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_short_acceleration.demo",
+   "st_short_acceleration.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or travelling movement that a single joint angle cannot assess.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_sprint_mechanics",
+  "name": "Sprint mechanics",
+  "description": "Arm drive, posture and foot strike rehearsed at controlled speed.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "speed_acceleration",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with a clear space of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_sprint_mechanics.demo",
+   "st_sprint_mechanics.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or travelling movement that a single joint angle cannot assess.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_repeated_sprint_prep",
+  "name": "Repeated sprint preparation",
+  "description": "Short sprints with planned recoveries to build repeat-sprint ability.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "speed_acceleration",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with a clear space of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "ballistic",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_repeated_sprint_prep.demo",
+   "st_repeated_sprint_prep.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or travelling movement that a single joint angle cannot assess.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_forward_backward",
+  "name": "Forward and backward transitions",
+  "description": "Move forward, stop and backpedal under control.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "agility_directional",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with a clear space of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_forward_backward.demo",
+   "st_forward_backward.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or travelling movement that a single joint angle cannot assess.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_multidirectional_footwork",
+  "name": "Multi-directional footwork",
+  "description": "Quick steps forward, back and sideways in a small space.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "footwork",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with a clear space of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_multidirectional_footwork.demo",
+   "st_multidirectional_footwork.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or travelling movement that a single joint angle cannot assess.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_attacking_cut",
+  "name": "Attacking cut drill",
+  "description": "A sharp attacking cut past an imaginary defender.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "agility_directional",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with a clear space of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_attacking_cut.demo",
+   "st_attacking_cut.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or travelling movement that a single joint angle cannot assess.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  },
+  "tracks": [
+   "shuttertack_slinger"
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_body_positioning",
+  "name": "Body positioning drill",
+  "description": "Practise holding and adjusting your body position relative to space and opponents.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "stance_positioning",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with a clear space of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_body_positioning.demo",
+   "st_body_positioning.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or travelling movement that a single joint angle cannot assess.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_coordination",
+  "name": "Coordination drill",
+  "description": "Combined arm and foot patterns that build coordination.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "balance_coordination",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with a clear space of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_coordination.demo",
+   "st_coordination.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or travelling movement that a single joint angle cannot assess.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_movement_initiation",
+  "name": "Movement initiation",
+  "description": "Start moving from a still ready stance as quickly as you can.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "reaction_responsiveness",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "equipment": [
+   "open_space"
+  ],
+  "startingPosition": "Stand in a ready stance with a clear space of several metres.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "set",
+    "name": "Set",
+    "description": "Get into position."
+   },
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "none"
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Make sure the space is clear and build speed gradually.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_movement_initiation.demo",
+   "st_movement_initiation.start"
+  ],
+  "automation": {
+   "level": "demonstration_only",
+   "rationale": "Watch and practise with the trainer's demonstration: whole-body or travelling movement that a single joint angle cannot assess.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "Demonstration only: the trainer does not track or score this movement."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_plank_shoulder_taps",
+  "name": "Plank shoulder taps",
+  "description": "From a high plank, tap each shoulder with the opposite hand while keeping your hips still.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "core_stability",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "core",
+   "shoulders"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Get into position with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "manual_reps",
+   "target": {
+    "reps": 20
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep the area clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_plank_shoulder_taps.demo",
+   "st_plank_shoulder_taps.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The engine cannot reliably count this with one joint angle, so you count or time it yourself.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_endurance_circuit",
+  "name": "Muscular endurance circuit",
+  "description": "A timed circuit of squats, lunges and plank work to build endurance for match play.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "conditioning",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "full_body"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "startingPosition": "Get into position with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 120
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep the area clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_endurance_circuit.demo",
+   "st_endurance_circuit.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The engine cannot reliably count this with one joint angle, so you count or time it yourself.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_directional_response",
+  "name": "Directional response",
+  "description": "Move in the direction a partner points or calls.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "reaction_responsiveness",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "full_body"
+  ],
+  "equipment": [
+   "partner"
+  ],
+  "startingPosition": "Get into position with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 45
+   }
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep the area clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_directional_response.demo",
+   "st_directional_response.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The engine cannot reliably count this with one joint angle, so you count or time it yourself.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_reaction_footwork",
+  "name": "Reaction-based footwork",
+  "description": "Change your footwork pattern when a partner calls.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "reaction_responsiveness",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "full_body"
+  ],
+  "equipment": [
+   "partner"
+  ],
+  "startingPosition": "Get into position with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "fast",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 45
+   }
+  },
+  "tempo": {
+   "guidance": "Controlled and steady; build speed only when the movement feels comfortable."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep the area clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_reaction_footwork.demo",
+   "st_reaction_footwork.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The engine cannot reliably count this with one joint angle, so you count or time it yourself.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_visual_cue_response",
+  "name": "Controlled response to visual cues",
+  "description": "Respond to a partner's hand signal with a controlled movement.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "reaction_responsiveness",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "full_body"
+  ],
+  "equipment": [
+   "partner"
+  ],
+  "startingPosition": "Get into position with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 45
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep the area clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_visual_cue_response.demo",
+   "st_visual_cue_response.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The engine cannot reliably count this with one joint angle, so you count or time it yourself.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "st_team_coordination",
+  "name": "Team movement coordination",
+  "description": "Move and call with teammates to keep your shape.",
+  "origin": "knightide_official",
+  "discipline": "shuttertack",
+  "category": "stance_positioning",
+  "difficulty": "intermediate",
+  "muscleGroups": [
+   "full_body"
+  ],
+  "equipment": [
+   "partner"
+  ],
+  "startingPosition": "Get into position with clear space around you.",
+  "camera": {
+   "view": "either",
+   "distanceMeters": {
+    "min": 2,
+    "max": 3.5
+   },
+   "framing": "full_body",
+   "instructions": "Place the camera at hip height, facing you or side-on. Keep your whole body in frame, head to feet, with room to move."
+  },
+  "requiredLandmarks": [
+   "shoulder",
+   "hip",
+   "knee",
+   "ankle"
+  ],
+  "movement": {
+   "speed": "moderate",
+   "combatTechnique": false
+  },
+  "phases": [
+   {
+    "id": "move",
+    "name": "Move",
+    "description": "Follow the trainer's demonstration."
+   },
+   {
+    "id": "reset",
+    "name": "Reset",
+    "description": "Return to the start."
+   }
+  ],
+  "counting": {
+   "method": "timed",
+   "target": {
+    "durationSeconds": 60
+   }
+  },
+  "tempo": {
+   "guidance": "Slow and controlled."
+  },
+  "tracking": null,
+  "confidence": {
+   "minVisibility": 0.5
+  },
+  "formCues": [
+   {
+    "id": "point_1",
+    "text": "Stay balanced and in control."
+   }
+  ],
+  "safety": {
+   "instructions": [
+    "Keep the area clear and move only as fast as you can control.",
+    "Warm up first and move within a range that feels comfortable.",
+    "Clear the space around you and use a non-slip surface."
+   ],
+   "contraindications": [
+    "If you have an injury or a health condition that affects this movement, check with a qualified professional before trying it."
+   ],
+   "stopIf": [
+    "Stop if you feel pain, dizziness or unusual breathlessness."
+   ]
+  },
+  "variations": {
+   "easier": [],
+   "harder": []
+  },
+  "assets": [
+   "st_team_coordination.demo",
+   "st_team_coordination.start"
+  ],
+  "automation": {
+   "level": "manual",
+   "rationale": "The engine cannot reliably count this with one joint angle, so you count or time it yourself.",
+   "limitations": [
+    "A Shuttertack training exercise: it prepares the movement demands of the sport and is not an official rule or drill of Shuttertack.",
+    "The trainer does not track this movement: counting or timing comes from you."
+   ],
+   "validation": {
+    "status": "unvalidated"
+   }
+  },
+  "tracks": [
+   "shuttertack_fierver"
+  ]
  }
 ];
