@@ -3,7 +3,7 @@ import PageTitle from "@/components/app/PageTitle";
 import EmptyState from "@/components/ui/EmptyState";
 import { getMember } from "@/lib/member";
 import { XR_SESSIONS, totalSeconds } from "@/lib/xr/sessions";
-import { getExercise, DISCIPLINE_LABEL } from "@/lib/xr/library";
+import { getExercise, DISCIPLINE_LABEL, isComingSoon } from "@/lib/xr/library";
 
 export const metadata = { title: "Training | Knightide" };
 
@@ -11,7 +11,7 @@ export const metadata = { title: "Training | Knightide" };
 const AI_SESSIONS = XR_SESSIONS.map((s) => ({
   ...s,
   tracked: s.steps.filter((st) => st.exerciseId && getExercise(st.exerciseId)?.tracking === "camera").length,
-})).filter((s) => s.tracked > 0);
+})).filter((s) => s.tracked > 0 && !isComingSoon(s.discipline));
 
 export default async function Training() {
   const { supabase } = await getMember();

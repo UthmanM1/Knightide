@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { totalSeconds, type Guidance, type XRSessionPlan } from "@/lib/xr/sessions";
-import { DISCIPLINE_LABEL, getExercise } from "@/lib/xr/library";
+import { DISCIPLINE_LABEL, getExercise, isComingSoon } from "@/lib/xr/library";
 import type { PlayerState, SessionEngine, XRMode } from "./engine";
 import type { AIState, AITrainer, StepResult } from "./aiTrainer";
 import CameraMirror from "./CameraMirror";
@@ -138,7 +138,7 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
 }) {
   const support = useXRSupport();
   const all = useMemo(() => groups.flatMap((g) => g.sessions), [groups]);
-  const [plan, setPlan] = useState<XRSessionPlan>(() => all.find((s) => s.slug === initialSlug) ?? all[0]);
+  const [plan, setPlan] = useState<XRSessionPlan>(() => all.find((s) => s.slug === initialSlug && !isComingSoon(s.discipline)) ?? all.find((s) => !isComingSoon(s.discipline)) ?? all[0]);
   const [guidance, setGuidanceState] = useState<Guidance>(initialGuidance);
   const [cameraOk, setCameraOk] = useState(false);
   const [ack, setAck] = useState(false);
@@ -292,6 +292,7 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
 
   async function start(mode: XRMode | null) {
     setError(null);
+    if (isComingSoon(plan.discipline)) return;
     let session: XRSession | undefined;
     if (mode) {
       // Request the headset session straight from the click; browsers refuse it otherwise.
@@ -391,7 +392,8 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
     setPainNotice(true);
   }
 
-  const canStart = ack && (!usesCamera || cameraOk);
+  const locked = isComingSoon(plan.discipline);
+  const canStart = !locked && ack && (!usesCamera || cameraOk);
   const visible = discipline === "all" ? null : discipline;
 
   if (finished) {
@@ -428,6 +430,17 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
                 <div className="mt-4 grid gap-3">
                   {list.map((s) => {
                     const coachNote = s.source?.kind === "program" ? s.source.coachNote : null;
+                    if (isComingSoon(s.discipline)) {
+                      return (
+                        <div key={s.slug} aria-disabled="true" className="card cursor-not-allowed text-left opacity-60">
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h3 className="font-display text-lg uppercase">{s.title}</h3>
+                            <span className="rounded-full border border-amber-500 px-2.5 py-0.5 text-xs font-semibold text-amber-500">Locked · Coming soon</span>
+                          </div>
+                          <p className="mt-2 text-sm text-mist-400">{DISCIPLINE_LABEL[s.discipline ?? ""] ?? "This"} training is coming soon. We&apos;re building it as its own sport.</p>
+                        </div>
+                      );
+                    }
                     return (
                       <button key={s.slug} type="button" onClick={() => setPlan(s)} aria-pressed={plan.slug === s.slug}
                         className={`card text-left transition ${plan.slug === s.slug ? "border-lime-500" : "hover:border-ink-500"}`}>
@@ -499,11 +512,12 @@ export default function XRPlayer({ groups, signedIn, initialGuidance = "mixed", 
           </label>
 
           <div className="mt-5 flex flex-col gap-3">
+            {locked && <p className="text-sm text-amber-500">This training is locked and coming soon.</p>}
             <button type="button" disabled={!canStart} onClick={() => start(null)} className="btn-primary w-full disabled:opacity-50">
               Start on screen{usesCamera ? " with AI tracking" : ""}
             </button>
-            {support.vr && <button type="button" disabled={!ack} onClick={() => start("immersive-vr")} className="btn-secondary w-full disabled:opacity-50">Enter VR</button>}
-            {support.ar && <button type="button" disabled={!ack} onClick={() => start("immersive-ar")} className="btn-secondary w-full disabled:opacity-50">Enter AR (see your room)</button>}
+            {support.vr && <button type="button" disabled={!ack || locked} onClick={() => start("immersive-vr")} className="btn-secondary w-full disabled:opacity-50">Enter VR</button>}
+            {support.ar && <button type="button" disabled={!ack || locked} onClick={() => start("immersive-ar")} className="btn-secondary w-full disabled:opacity-50">Enter AR (see your room)</button>}
           </div>
           {usesCamera && !cameraOk && <p className="mt-2 text-xs text-mist-500">Tick the camera box to start with AI tracking, or choose Human Trainer.</p>}
           {support.checked && !support.vr && !support.ar && (

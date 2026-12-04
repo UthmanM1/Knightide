@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { DISCIPLINE_LABEL, LIBRARY, LIBRARY_DISCIPLINES, type LibraryExercise } from "@/lib/xr/library";
+import { DISCIPLINE_LABEL, LIBRARY, LIBRARY_DISCIPLINES, isComingSoon, type LibraryExercise } from "@/lib/xr/library";
 import { REST_ID, type Guidance, type Step } from "@/lib/xr/sessions";
 
 type Draft = {
@@ -41,7 +41,7 @@ export default function ProgramBuilder({ programId, initial }: { programId?: str
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return LIBRARY.filter((e) => (filter === "all" || e.discipline === filter) && (!q || e.name.toLowerCase().includes(q) || e.category.includes(q)));
+    return LIBRARY.filter((e) => !isComingSoon(e.discipline) && (filter === "all" || e.discipline === filter) && (!q || e.name.toLowerCase().includes(q) || e.category.includes(q)));
   }, [query, filter]);
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => { setD((x) => ({ ...x, [k]: v })); setSaved(false); };
@@ -92,7 +92,7 @@ export default function ProgramBuilder({ programId, initial }: { programId?: str
             <div>
               <label htmlFor="pb-disc" className="mb-1 block text-xs font-semibold text-mist-400">Discipline</label>
               <select id="pb-disc" value={d.discipline} onChange={(e) => set("discipline", e.target.value)} className={input}>
-                {LIBRARY_DISCIPLINES.map((x) => <option key={x} value={x}>{DISCIPLINE_LABEL[x] ?? x}</option>)}
+                {LIBRARY_DISCIPLINES.map((x) => <option key={x} value={x} disabled={isComingSoon(x)}>{DISCIPLINE_LABEL[x] ?? x}{isComingSoon(x) ? " (coming soon)" : ""}</option>)}
               </select>
             </div>
             <div>
@@ -180,10 +180,16 @@ export default function ProgramBuilder({ programId, initial }: { programId?: str
         <input aria-label="Search exercises" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search" className={`${input} mt-3`} />
         <div className="mt-3 flex flex-wrap gap-1.5">
           {["all", ...LIBRARY_DISCIPLINES].map((x) => (
+            isComingSoon(x) ? (
+              <span key={x} aria-disabled="true" title="Coming soon" className="cursor-not-allowed rounded-full border border-ink-700 px-2.5 py-0.5 text-xs text-mist-500">
+                {DISCIPLINE_LABEL[x] ?? x} · Coming soon
+              </span>
+            ) : (
             <button key={x} type="button" onClick={() => setFilter(x)} aria-pressed={filter === x}
               className={`rounded-full border px-2.5 py-0.5 text-xs ${filter === x ? "border-lime-500 text-lime-400" : "border-ink-600 text-mist-400"}`}>
               {x === "all" ? "All" : DISCIPLINE_LABEL[x] ?? x}
             </button>
+            )
           ))}
         </div>
         <ul className="mt-3 max-h-[55vh] space-y-1 overflow-y-auto pr-1">

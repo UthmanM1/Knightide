@@ -25,6 +25,10 @@ export const DISCIPLINE_LABEL: Record<string, string> = {
   martial_arts: "Martial arts", mobility_recovery: "Mobility and recovery", athletic_conditioning: "Athletic conditioning", shuttertack: "Shuttertack", mma: "MMA", grappling: "Grappling",
 };
 
+/** Disciplines whose training is locked while it's being built. Shown with a "Coming soon" label. */
+export const COMING_SOON_DISCIPLINES: readonly string[] = ["shuttertack"];
+export const isComingSoon = (discipline?: string | null) => !!discipline && COMING_SOON_DISCIPLINES.includes(discipline);
+
 export type Tracking = "camera" | "self" | "demo";
 
 export type LibraryExercise = {

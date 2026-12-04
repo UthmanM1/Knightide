@@ -6,7 +6,7 @@ import { getMember } from "@/lib/member";
 
 export const metadata = { title: "XR sessions | Knightide" };
 
-const EXPLORER_SESSIONS = ["first-steps", "boxing-basics", "shuttertack-prep", "mobility-recovery"];
+const EXPLORER_SESSIONS = ["first-steps", "boxing-basics", "mobility-recovery", "shuttertack-prep"];
 
 const GUIDANCE: Guidance[] = ["human", "ai", "mixed"];
 
