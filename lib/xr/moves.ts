@@ -14,5 +14,8 @@ export const MOVES = [
   "mmaStance", "levelChange", "sprawl", "kneeStrike", "teep", "hipEscape",
   // grappling
   "grapplingStance", "penetrationStep", "bridgeRoll", "technicalStandup", "sitOut",
+  // conditioning, strength, mobility and stance additions
+  "calfRaise", "birdDog", "deadBug", "highKnees", "buttKicks", "mountainClimber", "burpee", "sumoSquat",
+  "sideLunge", "hipHinge", "singleLegBridge", "quadStretch", "shoulderTaps", "skaterStep", "southpawGuard",
 ] as const;
 export type Move = (typeof MOVES)[number];
