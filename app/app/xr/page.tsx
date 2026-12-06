@@ -6,7 +6,7 @@ import { getMember } from "@/lib/member";
 
 export const metadata = { title: "XR sessions | Knightide" };
 
-const EXPLORER_SESSIONS = ["first-steps", "boxing-basics", "shuttertack-prep", "mobility-recovery"];
+const EXPLORER_SESSIONS = ["first-steps", "boxing-basics", "mobility-recovery"];
 
 const GUIDANCE: Guidance[] = ["human", "ai", "mixed"];
 
@@ -41,7 +41,7 @@ export default async function XRSessions({ searchParams: searchParamsPromise }: 
   if (assigned.length) groups.push({ title: "From your trainer", description: "Sessions your Human Trainer has set for you.", sessions: assigned });
   groups.push({
     title: "Starter sessions",
-    description: explorer ? "Explorer includes these sessions. Upgrade in Membership for every discipline, including MMA, grappling, Taekwondo, football and basketball." : "Built-in sessions across every discipline.",
+    description: explorer ? "Explorer includes these sessions. Upgrade in Membership for every discipline, including MMA, grappling, Taekwondo, football, basketball and Shuttertack." : "Built-in sessions across every discipline.",
     sessions: starters,
   });
 
