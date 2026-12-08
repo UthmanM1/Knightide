@@ -6,7 +6,7 @@ export const metadata = {
   description: "Try free guided Knightide sessions with a 3D trainer and AI camera tracking, in your VR or AR headset or on screen.",
 };
 
-const DEMO = ["first-steps", "boxing-basics", "grappling-foundations", "shuttertack-prep"];
+const DEMO = ["first-steps", "boxing-basics", "grappling-foundations", "mobility-recovery"];
 
 // Public demo: a few starter sessions, no account needed.
 export default function XRDemoPage() {
