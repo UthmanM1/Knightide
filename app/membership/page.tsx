@@ -12,30 +12,13 @@ const plans = [
     price: "£0",
     body: "Preview the platform before subscribing.",
     features: [
-      "Public training previews and the free XR demo",
+      "Starter sessions with the 3D trainer: fundamentals, boxing and mobility",
+      "The free XR demo and public training previews",
       "Safety, accessibility and device guides",
       "Create an account and save preferences",
-      "Starter XR sessions with the 3D trainer",
     ],
     cta: "Join free",
     variant: "secondary" as const,
-  },
-  {
-    name: "Complete",
-    price: "£29 / mo",
-    badge: "Best value",
-    body: "The connected Knightide membership for regular training.",
-    features: [
-      "Everything in Flex",
-      "Work with a verified Human Trainer",
-      "Trainer-assigned sessions, check-ins and results",
-      "Projector and TV mode for group training",
-      "First access to Knightide events",
-      "Any browser and supported VR/AR headsets",
-    ],
-    cta: TRIAL_DAYS ? `Try Complete free for ${TRIAL_DAYS} days` : "Choose Complete",
-    variant: "amber" as const,
-    highlight: true,
   },
   {
     name: "Flex",
@@ -51,6 +34,23 @@ const plans = [
     cta: TRIAL_DAYS ? `Try Flex free for ${TRIAL_DAYS} days` : "Choose Flex",
     variant: "secondary" as const,
   },
+  {
+    name: "Complete",
+    price: "£29 / mo",
+    badge: "Most complete",
+    body: "The connected Knightide membership for regular training.",
+    features: [
+      "Everything in Flex",
+      "A verified Human Trainer: messaging, assigned sessions, check-ins and results",
+      "One-to-one trainer sessions are priced separately, shown before you book",
+      "Projector and TV mode for group training",
+      "First access to Knightide events",
+      "Any browser and supported VR/AR headsets",
+    ],
+    cta: TRIAL_DAYS ? `Try Complete free for ${TRIAL_DAYS} days` : "Choose Complete",
+    variant: "amber" as const,
+    highlight: true,
+  },
 ];
 
 const foundations = [
@@ -64,7 +64,7 @@ const foundations = [
 
 const faqs = [
   { q: "Can I use Knightide without camera access?", a: "Yes. Core sessions, demonstrations, text/audio guidance and Human Trainer options remain available. Camera-assisted movement checks are optional." },
-  { q: "Are Human Trainer sessions included?", a: "Discovery and Communication are included in Complete. Appointments may have separate prices shown before booking." },
+  { q: "Are Human Trainer sessions included?", a: "Complete includes messaging with your Human Trainer and the sessions they assign you, with check-ins and results. One-to-one sessions with a trainer are priced separately, and you see the price before you book." },
   ...(TRIAL_DAYS ? [{ q: "Is there a free trial?", a: `Yes. New members get ${TRIAL_DAYS} days free on Complete or Flex. You add a card at checkout but aren't charged until the trial ends, and Stripe emails you before then. Cancel any time during the trial from Membership and you won't pay anything. The trial is once per member.` }] : []),
   { q: "Can I change or cancel?", a: "Yes. Manage renewal or plan changes from the signed-in Membership destination. Access continues through the paid period." },
   { q: "What happens after I sign up?", a: "You get a one-time member key on screen and by email. Enter it to verify your account, complete a short setup, then go to your Dashboard. Explorer is free; Flex and Complete start with a free trial for new members." },
@@ -131,6 +131,10 @@ export default function MembershipPage() {
             Human Trainer appointments, in-person venue admission, some live broadcasts,
             third-party devices and connectivity may cost extra. Exact pricing is shown
             before purchase.
+          </p>
+          <p className="mt-3 text-sm text-mist-300">
+            Coaches, gyms, clinics and clubs: trainer tools are £19/month for verified Human Trainers.{" "}
+            <Link href="/trainers" className="font-semibold text-lime-500 hover:text-lime-400">See coach tools</Link>
           </p>
         </div>
       </section>
