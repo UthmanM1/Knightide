@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { CLUB_COOKIE, isClubCode } from "@/lib/club";
 import PageTitle from "@/components/app/PageTitle";
 import EmptyState from "@/components/ui/EmptyState";
 import { fmtDate, getMember, PLAN_NAMES } from "@/lib/member";
@@ -16,6 +18,9 @@ export default async function Dashboard() {
     supabase.from("entitlements").select("plan_id").eq("user_id", user.id).maybeSingle(),
     supabase.from("subscriptions").select("current_period_end, cancel_at_period_end").order("created_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
+  // Set by /club/<code>/start when someone signs up from a coach's club link.
+  const cookieCode = (await cookies()).get(CLUB_COOKIE)?.value;
+  const pendingClub = isClubCode(cookieCode) ? cookieCode : null;
   const count = week.data?.length ?? 0;
   const minutes = Math.round((week.data ?? []).reduce((s, r) => s + (r.duration_seconds ?? 0), 0) / 60);
   const lastTitle = (last.data?.training_plans as unknown as { title: string } | null)?.title;
@@ -24,6 +29,12 @@ export default async function Dashboard() {
   return (
     <>
       <PageTitle title="Dashboard" description={`Your ${PLAN_NAMES[ent.data?.plan_id ?? ""] ?? "Knightide"} membership at a glance.`} />
+      {pendingClub && (
+        <div className="card mb-6 flex flex-wrap items-center justify-between gap-4 border-lime-500/40">
+          <div><span className="eyebrow">Almost there</span><h2 className="mt-1 font-display text-xl">Finish joining your coach&apos;s club</h2><p className="text-xs text-mist-400">Your free club trial starts when you join.</p></div>
+          <Link href={`/club/${encodeURIComponent(pendingClub)}`} className="btn-primary">Join the club</Link>
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="card !bg-lime-500 text-ink-950">
           <div className="font-display text-base uppercase">This week</div>
