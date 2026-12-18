@@ -17,7 +17,7 @@ export default async function Training() {
   const { supabase } = await getMember();
   const [plans, trainers] = await Promise.all([
     supabase.from("training_plans").select("id, slug, title, level, duration_minutes, impact, safety_notes").eq("is_active", true).order("title"),
-    supabase.from("trainers").select("id, full_name, disciplines, languages, qualifications, is_verified").eq("is_active", true).order("full_name"),
+    supabase.from("trainers").select("id, full_name, disciplines, languages, qualifications, is_verified").eq("is_active", true).eq("is_listed", true).order("full_name"),
   ]);
   return (
     <>
