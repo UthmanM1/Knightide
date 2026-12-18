@@ -1,6 +1,8 @@
 import Link from "next/link";
 import PageTitle from "@/components/app/PageTitle";
-import { InviteForm } from "@/components/coach/Actions";
+import QRCode from "qrcode";
+import { ClubLinkActions, InviteForm } from "@/components/coach/Actions";
+import { siteUrl } from "@/lib/site";
 import { getMember, fmtDate } from "@/lib/member";
 import { getCoach } from "@/lib/coach";
 import { DISCIPLINE_LABEL } from "@/lib/xr/library";
@@ -50,12 +52,17 @@ export default async function CoachHome() {
     );
   }
 
-  const [programs, clients, recent, billing] = await Promise.all([
+  const [programs, clients, recent, billing, clubCode, clubMembers] = await Promise.all([
     supabase.from("xr_programs").select("id, title, discipline, level, steps, updated_at").eq("coach_id", user.id).eq("is_archived", false).order("updated_at", { ascending: false }),
     supabase.from("coach_clients").select("id, client_id, invite_email, status, created_at, accepted_at").eq("coach_id", user.id).neq("status", "ended").order("created_at", { ascending: false }),
     supabase.from("xr_completions").select("id, user_id, title, guidance, rpe, pain, steps_completed, steps_total, created_at").order("created_at", { ascending: false }).limit(10),
     supabase.from("trainer_applications").select("stripe_customer_id").eq("user_id", user.id).maybeSingle(),
+    supabase.from("club_codes").select("code, trial_days, max_uses, uses, expires_at").eq("coach_id", user.id).eq("is_active", true).gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("club_members").select("id", { count: "exact", head: true }).eq("coach_id", user.id).gt("trial_ends_at", new Date().toISOString()),
   ]);
+  const club = clubCode.data;
+  const clubUrl = club ? `${siteUrl()}/club/${club.code}` : null;
+  const clubQr = clubUrl ? await QRCode.toString(clubUrl, { type: "svg", margin: 1, color: { dark: "#0b0d10", light: "#ffffff" } }) : null;
   const emailFor = new Map((clients.data ?? []).filter((c) => c.client_id).map((c) => [c.client_id as string, c.invite_email]));
 
   return (
@@ -81,6 +88,30 @@ export default async function CoachHome() {
         ) : (
           <p className="mt-3 text-sm text-mist-400">No sessions yet. Create one from the exercise library.</p>
         )}
+      </section>
+
+      <section className="mb-10">
+        <h2 className="font-display text-2xl">Club trial link</h2>
+        <p className="mt-2 max-w-2xl text-sm text-mist-400">
+          One link or QR code for your whole club. Members who join get every session free for {club?.trial_days ?? 14} days and are connected to you, so
+          anything you assign appears in their XR sessions and you see how it went. Share it in your members&apos; group chat or put the QR code on the gym wall.
+        </p>
+        <div className="card mt-4">
+          {club && clubUrl ? (
+            <div className="grid gap-5 sm:grid-cols-[160px_1fr] sm:items-center">
+              <div className="w-40 rounded-sm bg-white p-2 [&>svg]:h-auto [&>svg]:w-full" role="img" aria-label="QR code for your club link" dangerouslySetInnerHTML={{ __html: clubQr ?? "" }} />
+              <div>
+                <div className="break-all font-mono text-sm text-mist-100">{clubUrl}</div>
+                <p className="mt-1 text-xs text-mist-500">
+                  {club.uses} of {club.max_uses} places used · {clubMembers.count ?? 0} on a trial now · link works until {fmtDate(club.expires_at)}
+                </p>
+                <div className="mt-4"><ClubLinkActions url={clubUrl} /></div>
+              </div>
+            </div>
+          ) : (
+            <ClubLinkActions url={null} />
+          )}
+        </div>
       </section>
 
       <section className="mb-10">

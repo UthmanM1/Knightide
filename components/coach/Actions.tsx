@@ -96,3 +96,34 @@ export function AcceptInvite({ token }: { token: string }) {
     </div>
   );
 }
+
+export function ClubLinkActions({ url }: { url: string | null }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const run = async (method: "POST" | "DELETE", confirmText?: string) => {
+    if (confirmText && !window.confirm(confirmText)) return;
+    setBusy(true); setMsg(null);
+    const r = await call("/api/coach/club-code", method);
+    setBusy(false);
+    if (!r.ok) return setMsg({ ok: false, text: r.data.error ?? "Something went wrong." });
+    setMsg({ ok: true, text: method === "POST" ? "Your club link is ready." : "Link turned off." });
+    router.refresh();
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      {url ? (
+        <>
+          <button type="button" className="btn-primary" onClick={async () => {
+            try { await navigator.clipboard.writeText(url); setMsg({ ok: true, text: "Link copied." }); } catch { setMsg({ ok: false, text: "Couldn't copy. Select the link and copy it instead." }); }
+          }}>Copy link</button>
+          <button type="button" className="btn-secondary" disabled={busy} onClick={() => run("POST", "Make a new link? The current link and QR code will stop working. Members who already joined keep their trial.")}>New link</button>
+          <button type="button" className="text-xs font-semibold text-mist-400 underline hover:text-mist-100" disabled={busy} onClick={() => run("DELETE", "Turn off this link? Members who already joined keep their trial.")}>Turn off</button>
+        </>
+      ) : (
+        <button type="button" className="btn-primary" disabled={busy} onClick={() => run("POST")}>{busy ? "Creating…" : "Create club link"}</button>
+      )}
+      {msg && <p role="status" className={`text-sm basis-full ${msg.ok ? "text-lime-400" : "text-danger-text"}`}>{msg.text}</p>}
+    </div>
+  );
+}

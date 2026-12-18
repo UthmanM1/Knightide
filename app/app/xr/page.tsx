@@ -2,7 +2,8 @@ import PageTitle from "@/components/app/PageTitle";
 import XRPlayer, { type SessionGroup } from "@/components/xr/XRPlayer";
 import { XR_SESSIONS, type Guidance } from "@/lib/xr/sessions";
 import { programToPlan, type ProgramRow } from "@/lib/xr/programs";
-import { getMember } from "@/lib/member";
+import { fmtDate, getMember } from "@/lib/member";
+import { activeClubTrial } from "@/lib/club";
 
 export const metadata = { title: "XR sessions | Knightide" };
 
@@ -26,7 +27,9 @@ export default async function XRSessions({ searchParams: searchParamsPromise }: 
       .order("created_at", { ascending: false }),
     supabase.from("entitlements").select("plan_id").eq("user_id", user.id).maybeSingle(),
   ]);
-  const explorer = !ent.data?.plan_id || ent.data.plan_id === "explorer";
+  // A club trial (from a coach's club link) opens the full library while it lasts.
+  const clubTrialEnds = await activeClubTrial(supabase, user.id).catch(() => null);
+  const explorer = (!ent.data?.plan_id || ent.data.plan_id === "explorer") && !clubTrialEnds;
   const starters = explorer ? XR_SESSIONS.filter((s) => EXPLORER_SESSIONS.includes(s.slug)) : XR_SESSIONS;
 
   // ?guidance=ai and ?session=<slug> let other pages (Training) open a specific session.
@@ -41,7 +44,11 @@ export default async function XRSessions({ searchParams: searchParamsPromise }: 
   if (assigned.length) groups.push({ title: "From your trainer", description: "Sessions your Human Trainer has set for you.", sessions: assigned });
   groups.push({
     title: "Starter sessions",
-    description: explorer ? "Explorer includes these sessions. Upgrade in Membership for every discipline, including MMA, grappling, Taekwondo, football, basketball and Shuttertack." : "Built-in sessions across every discipline.",
+    description: explorer
+      ? "Explorer includes these sessions. Upgrade in Membership for every discipline, including MMA, grappling, Taekwondo, football, basketball and Shuttertack."
+      : clubTrialEnds && (!ent.data?.plan_id || ent.data.plan_id === "explorer")
+        ? `Your club trial includes every session until ${fmtDate(clubTrialEnds)}.`
+        : "Built-in sessions across every discipline.",
     sessions: starters,
   });
 
